@@ -9,8 +9,8 @@
 
 直接開 GitHub Pages 連結即可使用；手機瀏覽器可「加入主畫面」安裝成 App，離線也能上課。
 家長 PIN 預設為 000000（六個 0），首次使用請家長盡快到家長專區改掉，並可改孩子名字。
-進度先存在瀏覽器本機；
-使用 Google 登入後同步到 Firebase Firestore，換裝置可接續。
+進度先存在瀏覽器本機；按學園上方「用 Google 登入綁定進度」後同步到 Firebase Firestore，
+首次登入會合併本機進度、不遺失，換裝置登入同一帳號可接續。
 
 ## 檔案結構
 
@@ -21,20 +21,23 @@
 - `.nojekyll` — 讓 GitHub Pages 直接照原樣發布（隱藏檔，勿刪）
 - `firestore.rules` — Firebase Firestore 規則範本（選配同步時使用）
 
-## Firebase 設定（Google 登入同步）
+## Firebase 設定（Google 登入綁定）
 
-1. 到 console.firebase.google.com 建專案，啟用 Authentication 的 Google 登入，建立 Firestore。
-2. 把 Web 應用程式的 firebaseConfig 填入 `index.html` 開頭的 `FIREBASE_CONFIG`。
-3. Authentication → 已授權網域：加入 `<你的帳號>.github.io`。
-4. Firestore 規則只允許使用者讀寫自己的 `users/{uid}` 文件（規則範本見學園「上架 GitHub」頁）。
+已設定完成：`index.html` 開頭的 `FIREBASE_CONFIG` 已填入專案 `happy-campus-28301`，
+Authentication 已啟用 Google 登入、授權網域 `coguly71.github.io` 已加入、Firestore 已建立。
+使用者按學園上方「用 Google 登入綁定進度」即可綁定；首次登入會合併本機進度、不遺失，之後換裝置登入同一帳號自動同步。
+Firestore 規則只允許使用者讀寫自己的 `users/{uid}` 文件（規則範本見學園「上架 GitHub」頁，發布後生效）。
+若要換成自己的 Firebase 專案：到 console.firebase.google.com 建專案、啟用 Google 登入與 Firestore，
+把 Web 應用程式的 firebaseConfig 換進 `FIREBASE_CONFIG`，並在 Authentication 已授權網域加入你的 GitHub Pages 網域。
 
 Web 版 apiKey 是公開識別碼、不是密碼；不要把服務帳戶私鑰放進倉庫。
 
 ## 版本管理
 
-目前版本 v4（共 81 堂課）。每次改版：覆蓋檔案 → Commit（寫清楚改了什麼）→ 重要版本打 Tag（例如 v1.0.0）。
+目前版本 v5（共 81 堂課）。每次改版：覆蓋檔案 → Commit（寫清楚改了什麼）→ 重要版本打 Tag（例如 v1.0.0）。
 改版時同步提高 `sw.js` 的 VERSION 與 `index.html` 的 APP_VERSION，使用者下次開啟自動更新。
 
 ## 授權
 
 MIT License，自由使用與修改，保留授權聲明即可。
+

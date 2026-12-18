@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ff8a3d">
-<meta name="description" content="快樂學習學院：兩兄弟共用的學習學園，國語、數學、英語、自然、社會五間學院，小四、小五緩衝、小六（含國一先修 10 堂）共 81 堂課，課程測驗、體力制、寵物進化、點數商店與家長專區。">
+<meta name="description" content="快樂學習學院：兩兄弟共用的學習學園，國語、數學、英語、自然、社會五間學院，小四、小五緩衝、小六（含國一先修 10 堂）共 81 堂課，課程測驗、體力制、寵物收藏與進化圖鑑、學習成就、每月登入禮包、季節節日商店與家長專區。">
 <title>快樂學習學院</title>
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
@@ -105,11 +105,194 @@ details.dlmore summary{font-weight:900;color:#3d6a8f;cursor:pointer;padding:10px
 .bob{animation:bob 2.6s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.bob{animation:none}}
 .hidden{display:none!important}
+/* ---- v7：手機不溢出、動態寵物、季節裝飾、圖鑑／成就／收藏 ---- */
+html,body{max-width:100%;overflow-x:clip}
+img,svg,video,canvas{max-width:100%}
+img{height:auto}
+button,input,select,textarea,summary{max-width:100%;min-width:0}
+p,h1,h2,h3,li,span,button,summary,label,td,th{overflow-wrap:break-word}
+pre{white-space:pre-wrap;word-break:break-word}
+.hero{background:#bfe9ff}
+.hero .hero-img{position:relative;line-height:0}
+.hero img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+.hero .decor-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .decor{top:10px;left:10px;right:10px;z-index:2}
+.hero .acads{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;padding:10px;background:rgba(255,255,255,.92)}
+.hero .acads button{width:100%;padding:10px 8px}
+@media(max-width:560px){.hero .acads{grid-template-columns:repeat(2,1fr)}.hero .acads button:last-child{grid-column:span 2}.wrap{padding:10px 10px 56px}.card{padding:14px}.logo img{width:44px;height:44px}nav.tabs button{padding:8px 13px;font-size:14px}table{font-size:13px}th,td{padding:7px 5px}.chip{font-size:13px;padding:6px 11px}.chip .bar{width:56px}}
+.tab-badge{display:inline-block;min-width:20px;text-align:center;background:#d94f3d;color:#fff;border-radius:999px;padding:0 6px;font-size:11px;line-height:20px;margin-left:5px;vertical-align:2px}
+.pet-stage{position:relative;display:block;width:min(62vw,230px);aspect-ratio:1;margin:0 auto;border:0;border-radius:26px;padding:4px;overflow:hidden;background:radial-gradient(circle at 18% 22%,rgba(255,201,60,.4) 0 7px,transparent 8px),radial-gradient(circle at 84% 16%,rgba(255,143,171,.45) 0 6px,transparent 7px),radial-gradient(circle at 76% 84%,rgba(126,200,247,.45) 0 7px,transparent 8px),radial-gradient(circle at 12% 82%,rgba(87,196,106,.35) 0 6px,transparent 7px),#eef8ff;box-shadow:inset 0 0 0 3px rgba(255,255,255,.8)}
+.pet-stage.small{width:min(46vw,168px)}
+.pet-stage-inner{display:block;width:100%;height:100%}
+.pet-stage-inner>svg{width:100%;height:100%}
+.pet-speech{position:absolute;left:50%;top:6px;z-index:3;max-width:calc(100% - 12px);transform:translateX(-50%);border-radius:999px;background:rgba(255,255,255,.95);color:#8a3b12;padding:3px 10px;font-size:12.5px;font-weight:900;line-height:1.35;text-align:center;box-shadow:0 3px 10px rgba(18,60,74,.18);pointer-events:none;animation:pet-speech-pop .32s ease-out both}
+.pet-tap-heart{position:absolute;z-index:2;color:#ff5f8f;pointer-events:none;animation:pet-heart-burst .95s ease-out both}
+.pet-reacting .pet-stage-inner{animation:pet-jump .78s cubic-bezier(.28,.84,.42,1) both}
+.pet-celebrating .pet-stage-inner{animation:pet-celebrate-hop .72s ease-in-out infinite}
+@keyframes pet-jump{0%{transform:translateY(0) scale(1,1)}22%{transform:translateY(5px) scale(1.08,.88)}48%{transform:translateY(-24px) scale(.96,1.07) rotate(-2deg)}68%{transform:translateY(-8px) scale(1.02,.98) rotate(2deg)}84%{transform:translateY(3px) scale(1.05,.93)}100%{transform:translateY(0) scale(1,1)}}
+@keyframes pet-celebrate-hop{0%,100%{transform:translateY(0) scale(1,1) rotate(-1.5deg)}45%{transform:translateY(-15px) scale(.97,1.05) rotate(2deg)}72%{transform:translateY(2px) scale(1.05,.94)}}
+@keyframes pet-heart-burst{0%{transform:translateY(8px) scale(.45);opacity:0}22%{opacity:1}100%{transform:translateY(-48px) scale(1.15) rotate(var(--heart-tilt,10deg));opacity:0}}
+@keyframes pet-speech-pop{from{transform:translateX(-50%) translateY(5px) scale(.86);opacity:0}to{transform:translateX(-50%) translateY(0) scale(1);opacity:1}}
+.pet-figure{display:block;height:auto}
+.pet-breathe{animation:pet-breathe 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 92%}
+@keyframes pet-breathe{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-2.5px) scale(1.018,.992)}}
+.pet-eye{animation:pet-blink 4.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pet-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+.pet-tail{animation:pet-tail-wag 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom left}
+@keyframes pet-tail-wag{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(7deg)}}
+.pet-ear-left,.pet-ear-right{animation:pet-ear-twitch 4.6s ease-in-out infinite;transform-box:fill-box}
+.pet-ear-left{transform-origin:82% 8%}.pet-ear-right{transform-origin:18% 8%;animation-delay:-2.3s}
+@keyframes pet-ear-twitch{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-7deg)}94%{transform:rotate(5deg)}97%{transform:rotate(0)}}
+.pet-wing-left,.pet-wing-right{animation:pet-wing-flap 1.9s ease-in-out infinite;transform-box:fill-box}
+.pet-wing-left{transform-origin:92% 78%}.pet-wing-right{transform-origin:8% 78%;animation-delay:-.95s;animation-name:pet-wing-flap-right}
+@keyframes pet-wing-flap{0%,100%{transform:rotate(0) scaleY(1)}50%{transform:rotate(-7deg) scaleY(1.06)}}
+@keyframes pet-wing-flap-right{0%,100%{transform:rotate(0) scaleY(1)}50%{transform:rotate(7deg) scaleY(1.06)}}
+.pet-crest{animation:pet-crest-sway 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes pet-crest-sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
+.pet-aura-pulse{animation:pet-aura-pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pet-aura-pulse{0%,100%{transform:scale(.985);opacity:.72}50%{transform:scale(1.025);opacity:1}}
+.pet-level-burst{animation:pet-level-burst 1.15s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pet-level-burst{0%{transform:scale(.72) rotate(-5deg);opacity:.25}45%{transform:scale(1.08) rotate(4deg);opacity:1}100%{transform:scale(.92) rotate(0);opacity:.55}}
+.egg-wiggle{animation:egg-wiggle 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+@keyframes egg-wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.twinkle{animation:twinkle 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes twinkle{0%,100%{transform:scale(.72) rotate(0);opacity:.45}50%{transform:scale(1.15) rotate(18deg);opacity:1}}
+.pet-silhouette-body{filter:brightness(0) saturate(0) drop-shadow(0 0 3px rgba(255,201,60,.55));opacity:.92}
+.decor-fall{animation:decor-fall 4.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes decor-fall{0%{transform:translate(0,-26px) rotate(0);opacity:0}14%{opacity:1}55%{transform:translate(-30px,90px) rotate(150deg);opacity:1}100%{transform:translate(14px,196px) rotate(310deg);opacity:0}}
+.segs i{flex:1;min-width:0}
+.segwrap{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px}
+.segwrap i{width:100%}
+.segwrap .gate-mark{font-size:9px;font-weight:900;line-height:1;color:transparent}
+.segwrap .gate-mark.on{color:#b56f12}.segwrap .gate-mark.pending{color:#d94f3d}
+.pending-box{background:#fff0c2;color:#6b4a00;border:3px solid #ffc93c;border-radius:18px;padding:13px 15px;margin:12px 0;text-align:left;line-height:1.65}
+.award-claimable{animation:evo-ready-glow 1.6s ease-in-out infinite}
+.evo-ready-glow{animation:evo-ready-glow 1.5s ease-in-out infinite}
+@keyframes evo-ready-glow{0%,100%{box-shadow:0 0 0 0 rgba(255,201,60,.55)}50%{box-shadow:0 0 0 9px rgba(255,201,60,0)}}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.btnrow .btn{flex:0 1 auto}
+.collect-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.collect-chip{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:999px;padding:3px 10px 3px 4px;font-size:12.5px;font-weight:900;background:#eef4fb;color:#64748b}
+.collect-chip.on{background:#ffe3de;color:#b83a2a;box-shadow:inset 0 0 0 2px var(--orange)}
+.collect-chip svg{width:24px;height:24px}
+.awards-entry{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:3px solid;border-radius:22px;padding:14px 16px;margin-bottom:16px;box-shadow:0 8px 24px rgba(23,58,94,.14)}
+.awards-entry .ae-ic{display:flex;align-items:center;justify-content:center;width:48px;height:48px;flex-shrink:0;font-size:26px;border-radius:38%;color:#fff;transform:rotate(-3deg)}
+.awards-entry .ae-main{flex:1;min-width:0}
+.awards-entry .ae-title{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:18px;font-weight:900}
+.awards-entry .ae-sub{display:block;margin-top:2px;font-size:14px;font-weight:700;line-height:1.5}
+.awards-entry .ae-go{flex-shrink:0;color:#fff;border-radius:999px;padding:8px 14px;font-weight:900}
+.claim-badge{background:#d94f3d;color:#fff;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:900}
+.shop-groups{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.shop-groups button{border:2px solid transparent;border-radius:999px;padding:8px 15px;font-weight:900}
+.shop-groups button.on{border-color:var(--orange);box-shadow:0 3px 10px rgba(23,58,94,.16)}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+@media(max-width:430px){.shop-grid{grid-template-columns:repeat(2,1fr);gap:10px}.shopitem{padding:12px 8px}.shopitem .ic{font-size:36px}}
+.shopitem .theme{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:900;margin-bottom:4px}
+.shopitem .btn{width:100%}
+.gem-banner{background:#fff0c2;border:3px solid #ffc93c;color:#6b4a00;border-radius:18px;padding:12px 15px;margin-bottom:14px;font-weight:800;line-height:1.65}
+.species-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.species-tabs button{border:3px solid var(--line);background:#fff;border-radius:18px;padding:8px 4px;font-weight:900;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px}
+.species-tabs button.on{border-color:var(--orange);background:#fff7e8}
+.species-tabs svg{width:44px;height:44px}
+.species-tabs .sp-sub{font-size:11.5px;color:var(--muted)}
+.dex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+@media(max-width:430px){.dex-grid{grid-template-columns:repeat(3,1fr);gap:8px}}
+.dex-cell{position:relative;border:3px solid var(--line);background:#fff;border-radius:18px;padding:8px 4px 10px;text-align:center;font-weight:800}
+.dex-cell svg{width:76px;height:76px;max-width:100%}
+.dex-cell .dx-lv{font-weight:900;font-size:13px}
+.dex-cell .dx-name{font-size:13px;line-height:1.35}
+.dex-cell .dx-trait{font-size:11px;color:var(--muted);line-height:1.35}
+.dex-cell .dx-xp{font-size:11.5px;color:#3d6a8f}
+.dex-cell .dx-gem{font-size:11px;color:#b56f12;font-weight:900}
+.dex-cell.current{border-color:var(--pink);background:#ffe9f2;box-shadow:0 0 0 3px rgba(255,93,143,.25)}
+.dex-cell.selected{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,184,0,.35)}
+.dex-cell.pending{border-color:var(--yellow);background:#fff8e1}
+.dex-cell .dx-flag{position:absolute;top:6px;left:6px;background:var(--green);color:#fff;border-radius:999px;font-size:11px;font-weight:900;padding:1px 8px;z-index:1}
+.dex-cell .dx-flag.cur{background:var(--pink)}.dex-cell .dx-flag.pend{background:var(--yellow);color:#7a5200}
+.reward-pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:900;background:#eef4fb;color:#64748b;margin-top:4px}
+.reward-pill.claimable{background:#d94f3d;color:#fff}
+.reward-pill.claimed{background:#dcf5e2;color:#1e7a38}
+.dex-preview{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.dex-preview .dp-pet{flex:0 0 auto;margin:0 auto}
+.dex-preview .dp-main{flex:1;min-width:min(260px,100%)}
+.dex-complete{border:3px solid var(--line);border-radius:20px;padding:15px;margin-top:14px;background:#fff;line-height:1.65}
+.dex-complete.claimable{border-color:var(--yellow);background:#fff8e1}
+.dex-complete.claimed{border-color:#8ee06a;background:#f0fbf3}
+.collect-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.collect-card{text-align:center}
+.collect-card.active-pet{box-shadow:0 0 0 4px var(--orange),0 8px 24px rgba(23,58,94,.12)}
+.collect-card svg.pet-figure{margin:0 auto}
+.rename-row{display:flex;gap:8px;margin:10px 0}
+.rename-row input{flex:1;min-width:0}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-width:420px;margin:12px auto}
+.calendar .cal-h{text-align:center;font-weight:900;font-size:12.5px;opacity:.75}
+.calendar .cal-d{position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:12px;background:rgba(255,255,255,.65);font-weight:800;font-size:13.5px}
+.calendar .cal-d.checked{color:#fff}
+.calendar .cal-d.today{box-shadow:0 0 0 3px #d94f3d}
+.milestones{list-style:none;margin:12px 0;padding:0;display:grid;gap:9px}
+.milestones li{display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.78);border-radius:16px;padding:10px 13px}
+.milestones .ms-ic{width:40px;height:40px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;color:#fff}
+.milestones .ms-main{flex:1;min-width:0;line-height:1.45}
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px;margin-bottom:16px}
+@media(max-width:430px){.ach-grid{grid-template-columns:1fr 1fr;gap:9px}.ach-card{padding:12px 9px}}
+.ach-card{position:relative;text-align:center}
+.ach-card .ach-ic{width:52px;height:52px;margin:0 auto;border-radius:38%;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff}
+.ach-card.claimed{background:#fff7dd;box-shadow:0 0 0 3px #ffc93c,0 8px 24px rgba(23,58,94,.10)}
+.ach-card .ach-done{position:absolute;top:8px;right:8px;background:#ffb800;color:#7a5200;border-radius:999px;font-size:11px;font-weight:900;padding:2px 9px}
+.frag-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.frag-row .frag-main{flex:1;min-width:min(240px,100%)}
+.modal-overlay{position:fixed;inset:0;z-index:80;background:rgba(13,39,51,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px;padding-bottom:max(12px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+@media(min-width:640px){.modal-overlay{align-items:center}}
+.modal-sheet{background:#fff;border-radius:24px;padding:20px 18px;width:100%;max-width:430px;max-height:calc(100dvh - 24px);overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:modal-up .28s ease-out both}
+@keyframes modal-up{from{transform:translateY(36px);opacity:.4}to{transform:translateY(0);opacity:1}}
+.modal-sheet h2{margin:0 0 10px;font-size:20px;color:#173a5e}
+.modal-body{line-height:1.7;font-weight:700}
+.modal-body .kv{font-weight:700}
+.modal-err{color:var(--red);font-weight:900;min-height:22px;margin:8px 0 0}
+.modal-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.modal-btns .btn{width:100%;padding:13px 8px}
+.modal-hint{text-align:center;font-size:12.5px;color:var(--muted);font-weight:700;margin:10px 0 0}
+.modal-pet{text-align:center;margin:6px 0}
+.modal-pet svg{margin:0 auto}
+.modal-vs{display:flex;align-items:flex-start;justify-content:center;gap:14px;text-align:center;font-weight:900}
+.evo-overlay{position:fixed;inset:0;z-index:90;background:rgba(13,39,51,.87);display:flex;align-items:center;justify-content:center;padding:12px;padding-bottom:max(12px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.evo-card{background:#fff;border-radius:26px;padding:20px 18px;width:100%;max-width:400px;max-height:calc(100dvh - 24px);overflow-y:auto;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.evo-stage{position:relative;width:min(72vw,300px);aspect-ratio:1;margin:6px auto}
+.evo-ring{position:absolute;inset:4%;border-radius:999px;border:6px dashed rgba(255,201,60,.9);animation:spin-slow 7s linear infinite}
+.evo-ring-inner{position:absolute;inset:13%;border-radius:999px;border:4px dotted rgba(255,143,171,.9);animation:spin-slow 4.5s linear infinite reverse}
+@keyframes spin-slow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.evo-glow{position:absolute;inset:8%;border-radius:999px;background:radial-gradient(circle,rgba(255,227,140,.95) 0%,rgba(255,201,60,.45) 55%,transparent 72%);animation:evo-glow-pulse .9s ease-in-out infinite}
+@keyframes evo-glow-pulse{0%,100%{transform:scale(.92);opacity:.75}50%{transform:scale(1.08);opacity:1}}
+.evo-pet{position:absolute;inset:10%;display:flex;align-items:center;justify-content:center}
+.evo-pet>svg{width:100%;height:100%}
+.evo-charging .evo-pet{animation:evo-shake .16s linear infinite;filter:brightness(1.25) saturate(1.3) drop-shadow(0 0 18px rgba(255,201,60,.95))}
+@keyframes evo-shake{0%,100%{transform:translate(0,0) rotate(0) scale(1)}25%{transform:translate(-4px,2px) rotate(-2deg) scale(1.02)}50%{transform:translate(4px,-3px) rotate(2deg) scale(.99)}75%{transform:translate(-3px,-2px) rotate(1deg) scale(1.03)}}
+.evo-reveal .evo-pet{animation:evo-burst-in .85s cubic-bezier(.2,1.4,.36,1) both;filter:drop-shadow(0 0 22px rgba(255,201,60,.9))}
+@keyframes evo-burst-in{0%{transform:scale(.35) rotate(-8deg);opacity:0}55%{transform:scale(1.16) rotate(3deg);opacity:1}78%{transform:scale(.96) rotate(-1deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+.evo-flash{position:absolute;inset:0;border-radius:999px;background:radial-gradient(circle,#fff 0%,rgba(255,240,190,.9) 45%,transparent 72%);animation:evo-flash .7s ease-out both;pointer-events:none}
+@keyframes evo-flash{0%{transform:scale(.4);opacity:0}30%{opacity:1}100%{transform:scale(1.5);opacity:0}}
+.evo-particle,.evo-converge{position:absolute;left:50%;top:50%;pointer-events:none;line-height:1}
+.evo-particle{animation:evo-particle-fly 1.25s ease-out both}
+@keyframes evo-particle-fly{0%{transform:translate(-50%,-50%) rotate(var(--evo-angle)) translateY(0) scale(.5);opacity:1}100%{transform:translate(-50%,-50%) rotate(var(--evo-angle)) translateY(calc(-1 * var(--evo-dist))) scale(1.15);opacity:0}}
+.evo-converge{animation:evo-converge 1.1s ease-in infinite}
+@keyframes evo-converge{0%{transform:translate(-50%,-50%) rotate(var(--evo-angle)) translateY(calc(-1 * var(--evo-dist))) scale(1);opacity:0}25%{opacity:1}100%{transform:translate(-50%,-50%) rotate(var(--evo-angle)) translateY(-14px) scale(.35);opacity:.9}}
+.evo-name-pop{animation:evo-name-pop .7s cubic-bezier(.2,1.5,.36,1) both}
+@keyframes evo-name-pop{0%{transform:translateY(16px) scale(.7);opacity:0}60%{transform:translateY(-4px) scale(1.08);opacity:1}100%{transform:translateY(0) scale(1);opacity:1}}
+.parent-dex-card{display:flex;align-items:center;gap:13px;width:100%;text-align:left;border:3px solid #ffc93c;background:#fff8e1;color:#6b4a00;border-radius:22px;padding:15px 16px;margin-bottom:16px;line-height:1.6}
+.parent-dex-card .pd-ic{font-size:30px;flex-shrink:0}
+.parent-dex-card .pd-main{flex:1;min-width:0}
+@media(prefers-reduced-motion:reduce){
+.bob,.pet-breathe,.pet-eye,.pet-tail,.pet-ear-left,.pet-ear-right,.pet-wing-left,.pet-wing-right,.pet-crest,.pet-aura-pulse,.egg-wiggle,.twinkle,.pet-level-burst,.pet-reacting .pet-stage-inner,.pet-celebrating .pet-stage-inner,.pet-tap-heart,.pet-speech,.decor-fall,.evo-ring,.evo-ring-inner,.evo-glow,.evo-charging .evo-pet,.evo-reveal .evo-pet,.evo-flash,.evo-particle,.evo-converge,.evo-name-pop,.evo-ready-glow,.award-claimable,.modal-sheet{animation:none!important}
+}
+.heart-float{animation:heart-float 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes heart-float{0%{transform:translateY(4px) scale(.8);opacity:0}25%{opacity:1}100%{transform:translateY(-16px) scale(1.05);opacity:0}}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
 <div id="toast" role="status"></div>
+<div id="modal-root"></div>
+<div id="evo-root"></div>
 <script>
 "use strict";
 /* ================================================================
@@ -118,10 +301,12 @@ details.dlmore summary{font-weight:900;color:#3d6a8f;cursor:pointer;padding:10px
    中間加小五緩衝課程（每科 5 堂），弟弟先挑戰打底、哥哥複習鞏固。
    國一先修共 10 堂（負數、代數、正負數四則、一元一次方程式、核心單字、
    There is/are、現在進行式、細胞、顯微鏡、養分酵素與光合作用）。
+   v7：寵物收藏制、進化寶石門檻、進化圖鑑與獎勵、學習成就、
+   每月登入禮包、季節節日裝飾、動態寵物（與手機版同步）。
    進度先存瀏覽器本機（localStorage）；用 Google 登入綁定後同步到
    Firestore，換裝置登入同一帳號可接續。首次登入會合併本機進度，不遺失。
    ================================================================ */
-var APP_VERSION = 6;
+var APP_VERSION = 7;
 /* Firebase 設定（已設定完成：Google 登入已啟用、Firestore 已建立、
    授權網域 coguly71.github.io 已加入。Web 版 apiKey 是公開識別碼、不是密碼；
    每位使用者只能讀寫自己進度的 Firestore 規則見「上架 GitHub」頁） */
@@ -150,11 +335,59 @@ var PET_EVO = {
   dog:["小奶狗","搖尾狗","勇敢小犬","星光犬","疾風獵犬","雷霆犬","烈焰戰犬","鋼鐵守護犬","天空騎士犬","烈焰戰犬・傳說"],
   dino:["小恐龍寶寶","跳跳龍","小獵龍","星光龍","迅猛龍","岩石巨龍","遠古霸主","熔岩暴龍","蒼穹飛龍","蒼穹龍帝・傳說"]};
 var SHOP_ICON = {scarf:"🧣",bowtie:"🎀",cap:"🧢",glasses:"👓",flag:"🚩",flowers:"🌸",rainbow:"🌈",crown:"👑",wings:"🪽"};
+/* 商店全表（與手機版一致）：經典＋季節（春櫻/夏海/秋楓/冬雪）＋
+   節日（聖誕/新年/萬聖/中秋/端午）各主題寵物飾品＋學園裝飾，
+   圖鑑限定裝飾不販售，進化寶石 Lv.3/6/9/10 為 80/200/350/500 點。 */
+SHOP=[
+ {id:"scarf",name:"暖暖圍巾",kind:"accessory",group:"classic",theme:"經典",price:60,blurb:"圍在脖子上，冬天也不怕冷"},
+ {id:"bowtie",name:"紳士領結",kind:"accessory",group:"classic",theme:"經典",price:70,blurb:"戴上立刻變得有精神"},
+ {id:"cap",name:"探險鴨舌帽",kind:"accessory",group:"classic",theme:"經典",price:80,blurb:"出門探險必備"},
+ {id:"glasses",name:"博士眼鏡",kind:"accessory",group:"classic",theme:"經典",price:100,blurb:"看起來更聰明了"},
+ {id:"flag",name:"學園旗幟",kind:"decor",group:"classic",theme:"經典",price:90,blurb:"插在學園廣場中央"},
+ {id:"flowers",name:"彩虹花圃",kind:"decor",group:"classic",theme:"經典",price:120,blurb:"讓學園開滿花"},
+ {id:"rainbow",name:"彩虹拱門",kind:"decor",group:"classic",theme:"經典",price:200,blurb:"橫跨學園的大彩虹"},
+ {id:"crown",name:"學霸皇冠",kind:"accessory",group:"classic",theme:"經典",price:250,blurb:"努力學習的最高榮譽"},
+ {id:"wings",name:"夢想翅膀",kind:"accessory",group:"classic",theme:"經典",price:300,blurb:"背上翅膀，飛向夢想"},
+ {id:"sakura-clip",name:"櫻花髮夾",kind:"accessory",group:"season",theme:"春・櫻花",price:70,blurb:"粉嫩櫻花別在耳朵旁，春天來了"},
+ {id:"sakura-trees",name:"櫻花樹海",kind:"decor",group:"season",theme:"春・櫻花",price:120,blurb:"學園兩旁開滿櫻花，花瓣輕輕飄"},
+ {id:"beach-hat",name:"海灘草帽",kind:"accessory",group:"season",theme:"夏・海洋",price:80,blurb:"寬邊草帽加貝殼，夏日海邊風"},
+ {id:"beach",name:"海浪沙灘",kind:"decor",group:"season",theme:"夏・海洋",price:130,blurb:"學園門口變沙灘，海浪一波一波來"},
+ {id:"maple-cape",name:"楓葉披風",kind:"accessory",group:"season",theme:"秋・楓葉",price:90,blurb:"火紅楓葉披風，走路都有風"},
+ {id:"maple-path",name:"楓紅步道",kind:"decor",group:"season",theme:"秋・楓葉",price:130,blurb:"楓葉鋪滿步道，秋天散步最舒服"},
+ {id:"snow-hat",name:"雪花毛帽",kind:"accessory",group:"season",theme:"冬・雪花",price:80,blurb:"毛茸茸雪花帽，耳朵暖呼呼"},
+ {id:"snowfall",name:"雪花飄飄",kind:"decor",group:"season",theme:"冬・雪花",price:140,blurb:"學園下起雪，地上積了薄薄一層"},
+ {id:"santa-hat",name:"聖誕帽",kind:"accessory",group:"festival",theme:"聖誕節",price:90,blurb:"紅通通聖誕帽，鈴鐺叮叮噹"},
+ {id:"christmas-tree",name:"聖誕樹",kind:"decor",group:"festival",theme:"聖誕節",price:160,blurb:"掛滿彩球和星星的大聖誕樹"},
+ {id:"red-envelope",name:"紅包掛飾",kind:"accessory",group:"festival",theme:"新年",price:100,blurb:"金字紅包掛胸前，恭喜發財"},
+ {id:"lanterns",name:"新春燈籠",kind:"decor",group:"festival",theme:"新年",price:150,blurb:"一整排紅燈籠高高掛，過年囉"},
+ {id:"wizard-hat",name:"巫師帽",kind:"accessory",group:"festival",theme:"萬聖節",price:90,blurb:"尖尖巫師帽，變個小魔法吧"},
+ {id:"pumpkin-lanterns",name:"南瓜燈",kind:"decor",group:"festival",theme:"萬聖節",price:140,blurb:"笑瞇瞇南瓜燈排排站，不給糖就搗蛋"},
+ {id:"bunny-ears",name:"玉兔耳朵",kind:"accessory",group:"festival",theme:"中秋節",price:90,blurb:"長長玉兔耳，跟月亮上的兔子做朋友"},
+ {id:"full-moon",name:"中秋明月",kind:"decor",group:"festival",theme:"中秋節",price:150,blurb:"又大又圓的月亮升起，玉兔在旁邊"},
+ {id:"sachet",name:"端午香包",kind:"accessory",group:"festival",theme:"端午節",price:80,blurb:"香香的香包掛胸前，平安健康"},
+ {id:"dragon-boat",name:"龍舟",kind:"decor",group:"festival",theme:"端午節",price:150,blurb:"學園前面划龍舟，鼓聲咚咚咚"},
+ {id:"dex-cat-moon-garden",name:"月影星光花園",kind:"decor",group:"dex",theme:"圖鑑限定・小貓",rewardOnly:true,price:300,blurb:"集滿小貓 10 階圖鑑限定：月亮門與星光花圃出現在學園"},
+ {id:"dex-dog-knight-plaza",name:"烈焰騎士廣場",kind:"decor",group:"dex",theme:"圖鑑限定・小狗",rewardOnly:true,price:300,blurb:"集滿小狗 10 階圖鑑限定：烈焰旗幟與騎士盾徽廣場"},
+ {id:"dex-dino-sky-peak",name:"蒼穹龍峰",kind:"decor",group:"dex",theme:"圖鑑限定・小恐龍",rewardOnly:true,price:300,blurb:"集滿小恐龍 10 階圖鑑限定：雲海龍峰與龍珠守護學園"},
+ {id:"dex-legendary-aurora-castle",name:"傳說三獸極光城堡",kind:"decor",group:"dex",theme:"圖鑑限定・全圖鑑",rewardOnly:true,price:600,blurb:"三隻寵物全圖鑑傳說裝飾：極光下的傳說城堡"},
+ {id:"evo-gem-3",name:"萌芽進化寶石",kind:"evolution",group:"evolution",theme:"進化 Lv.3",gate:3,price:80,blurb:"經驗夠了之後使用，進化到 Lv.3"},
+ {id:"evo-gem-6",name:"星輝進化寶石",kind:"evolution",group:"evolution",theme:"進化 Lv.6",gate:6,price:200,blurb:"經驗夠了之後使用，進化到 Lv.6"},
+ {id:"evo-gem-9",name:"銀河進化寶石",kind:"evolution",group:"evolution",theme:"進化 Lv.9",gate:9,price:350,blurb:"經驗夠了之後使用，進化到 Lv.9"},
+ {id:"evo-gem-10",name:"傳說進化寶石",kind:"evolution",group:"evolution",theme:"進化 Lv.10",gate:10,price:500,blurb:"經驗夠了之後使用，進化到最高級 Lv.10"}
+];
+var SHOP_BY_ID={};SHOP.forEach(function(i){SHOP_BY_ID[i.id]=i;});
+SHOP_ICON={"scarf":"🧣","bowtie":"🎀","cap":"🧢","glasses":"👓","flag":"🚩","flowers":"🌸","rainbow":"🌈","crown":"👑","wings":"🪽","sakura-clip":"🌸","sakura-trees":"🌸","beach-hat":"👒","beach":"🌊","maple-cape":"🍁","maple-path":"🍂","snow-hat":"❄️","snowfall":"🌨️","santa-hat":"🎅","christmas-tree":"🎄","red-envelope":"🧧","lanterns":"🏮","wizard-hat":"🧙","pumpkin-lanterns":"🎃","bunny-ears":"🐰","full-moon":"🌕","sachet":"🪡","dragon-boat":"🛶","dex-cat-moon-garden":"🌙","dex-dog-knight-plaza":"🛡️","dex-dino-sky-peak":"⛰️","dex-legendary-aurora-castle":"🏰","evo-gem-3":"💎","evo-gem-6":"💎","evo-gem-9":"💎","evo-gem-10":"💎"};
+var SHOP_GROUPS=[["all","全部","#eef8ff","#4d7282"],["evolution","進化道具","#fff0c2","#8a5a00"],["season","季節裝飾","#dcf5e2","#1e7a38"],["festival","節日裝飾","#ffe3de","#b83a2a"],["classic","經典","#fdeed3","#b56f12"],["dex","圖鑑限定","#ece2ff","#5b2ea6"]];
+var PET_TRAITS={
+ cat:["奶貓幼體・大眼睛小小隻","尾巴條紋・紅鈴鐺項圈","耳簇＋胸毛・機靈登場","額頭月亮印・星光閃爍","銀紫毛色・臉頰鬃毛・長耳簇","銀月毛色・蓬鬆頸圈・大尾巴","星光披風＋第二條尾巴","幻影靛藍・星翼展開","銀河深紫・三條尾巴・額頭寶石","銀白傳說・月亮光環＋皇冠"],
+ dog:["奶狗幼體・圓滾滾小小隻","眼罩斑紋・紅項圈","胸毛＋勇氣領巾","星光金毛・額頭星印","疾風圍巾飄揚・金鬃萌芽","雷霆閃電印・騎士披風","火焰金鬃・火焰尾巴","鋼鐵鎧甲護胸・威風凜凜","天空羽翼＋藍色騎士披風","烈焰金傳說・火焰羽翼＋皇冠"],
+ dino:["恐龍寶寶・圓潤可愛","背板長大・肚皮紋路","獵龍利爪・頭冠＋小角","翡翠鱗色・額頭水晶","青綠迅猛・尾刃＋兇眉","岩石鎧甲・彎曲巨角","遠古青銅・背帆展開","熔岩黑鱗・裂紋發光","蒼穹藍鱗・龍翼張開","龍帝金角・寶珠＋光環"]};
+
 
 /* ---------------- 狀態 ---------------- */
 var LS_KEY="happy-academy-v1", LS_CFG="happy-academy-firebase-config";
-function freshProfile(name,grade){return{name:name,grade:grade,points:0,xp:0,petType:null,petName:"",owned:[],equipped:[],streak:0,lastCheckin:null,totalCheckins:0,progress:{},wrong:{},stamina:{date:"",used:0,bonus:0,lifted:false},activity:[]};}
-function freshState(){return{v:1,active:"elder",setupDone:false,updatedAt:0,pin:null,profiles:{elder:freshProfile("哥哥",6),younger:freshProfile("弟弟",4)}};}
+function freshProfile(name,grade){return{name:name,grade:grade,points:0,xp:0,petType:null,petName:"",petLevel:1,pets:{},owned:[],equipped:[],streak:0,lastCheckin:null,totalCheckins:0,checkinDates:[],progress:{},wrong:{},stamina:{date:"",used:0,bonus:0,lifted:false},activity:[],gemFragments:0,achievementClaims:[],loginGiftClaims:{},dexClaims:[],stats:{maxStreak:0,perfectCount:0,wrongFixed:0}};}
+function freshState(){return{v:2,active:"elder",setupDone:false,updatedAt:0,pin:null,profiles:{elder:freshProfile("哥哥",6),younger:freshProfile("弟弟",4)}};}
 var S=freshState();
 try{var raw=localStorage.getItem(LS_KEY);if(raw){var p=JSON.parse(raw);if(p&&p.profiles&&p.profiles.elder&&p.profiles.younger)S=p;}}catch(e){}
 function save(){S.updatedAt=Date.now();try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){}queueSync();}
@@ -165,117 +398,1427 @@ function $all(s,r){return Array.prototype.slice.call((r||document).querySelector
 var toastTimer=null;
 function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},3200);}
 function taipeiDate(d){d=d||new Date();var parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Taipei",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(d);var g=function(t){var x=parts.filter(function(p){return p.type===t;})[0];return x?x.value:"01";};return g("year")+"-"+g("month")+"-"+g("day");}
-function levelFromXp(xp){return Math.min(10,Math.floor(Math.sqrt(Math.max(0,xp)/25))+1);}
-function xpForLevel(l){return (l-1)*(l-1)*25;}
+function levelFromXp(xp){return Math.min(10,Math.floor(Math.sqrt(Math.max(0,xp)/55))+1);}
+function xpForLevel(l){return (l-1)*(l-1)*55;}
 function staminaOf(p){var today=taipeiDate();if(p.stamina.date!==today)return{date:today,used:0,bonus:0,lifted:false,remaining:STAMINA_MAX};var rem=p.stamina.lifted?STAMINA_MAX:Math.max(0,STAMINA_MAX-p.stamina.used+p.stamina.bonus);return{date:today,used:p.stamina.used,bonus:p.stamina.bonus,lifted:p.stamina.lifted,remaining:rem};}
 function spendStamina(p,cost){var st=staminaOf(p);if(st.lifted){p.stamina={date:st.date,used:st.used,bonus:st.bonus,lifted:true};return true;}if(st.remaining<cost)return false;p.stamina={date:st.date,used:st.used+cost,bonus:st.bonus,lifted:false};return true;}
 function lessonCost(p,l){if(l.grade===p.grade)return COST.own;return l.grade>p.grade?COST.cross:COST.review;}
-function addActivity(p,kind,label,points){p.activity.unshift({t:Date.now(),kind:kind,label:label,points:points});p.activity=p.activity.slice(0,60);}
+function addActivity(p,kind,label,points){p.activity.unshift({t:Date.now(),kind:kind,label:label,points:points});p.activity=p.activity.slice(0,120);}
 function trackBadge(p,l){if(l.grade===4)return '<span class="badge b-elem">小四課程</span>';if(l.grade===5)return '<span class="badge b-buffer">小五緩衝</span>';var t=TRACK[l.track];return '<span class="badge '+t[1]+'">'+t[0]+"</span>";}
 function stars(best,total){var s="";for(var i=0;i<total;i++)s+=i<best?"★":"☆";return '<span class="stars">'+s+"</span>";}
-
-/* ---------------- 寵物圖（SVG，10 級進化） ---------------- */
-function petSVG(type,level,equipped,size){
-  var lvl=Math.min(10,Math.max(1,level||1)),grow=0.78+(lvl-1)*0.035;
-  var body={cat:"#ffb35c",dog:"#e8a56b",dino:"#6fce62"}[type]||"#ffb35c";
-  var belly={cat:"#fff1de",dog:"#fff4e6",dino:"#eaffd9"}[type]||"#fff1de";
-  var dark={cat:"#e07f2e",dog:"#b06a35",dino:"#3f9e4d"}[type]||"#e07f2e";
-  var g="";
-  if(lvl>=8)g+='<circle cx="100" cy="105" r="88" fill="#ffe9a8" opacity="0.55"/><circle cx="100" cy="105" r="76" fill="none" stroke="#ffb800" stroke-width="3" stroke-dasharray="6 8" opacity="0.8"/>';
-  if(equipped.indexOf("wings")>=0)g+='<path d="M38 105 Q5 80 14 48 Q38 62 46 92Z" fill="#bfe9ff" stroke="#2f9df4" stroke-width="3"/><path d="M162 105 Q195 80 186 48 Q162 62 154 92Z" fill="#bfe9ff" stroke="#2f9df4" stroke-width="3"/>';
-  g+='<g transform="translate(100 112) scale('+grow+') translate(-100 -112)">';
-  if(type==="cat"){
-    g+='<path d="M52 150 Q22 140 30 108" fill="none" stroke="'+dark+'" stroke-width="11" stroke-linecap="round"/>';
-    g+='<path d="M58 62 L50 26 L86 44Z" fill="'+body+'"/><path d="M142 62 L150 26 L114 44Z" fill="'+body+'"/>';
-    g+='<path d="M60 56 L56 36 L78 47Z" fill="#ffb3c6"/><path d="M140 56 L144 36 L122 47Z" fill="#ffb3c6"/>';
-  }else if(type==="dog"){
-    g+='<path d="M50 148 Q24 138 34 112" fill="none" stroke="'+dark+'" stroke-width="11" stroke-linecap="round"/>';
-    g+='<ellipse cx="46" cy="82" rx="17" ry="34" fill="'+dark+'" transform="rotate(14 46 82)"/><ellipse cx="154" cy="82" rx="17" ry="34" fill="'+dark+'" transform="rotate(-14 154 82)"/>';
-  }else{
-    g+='<path d="M148 152 Q186 148 184 118 Q166 132 146 130Z" fill="'+body+'"/>';
-    for(var i=0;i<3+Math.floor(lvl/3);i++){var x=72+i*24;g+='<path d="M'+x+' 40 L'+(x+11)+' '+(16-Math.min(8,lvl))+' L'+(x+22)+' 40Z" fill="'+dark+'"/>';}
+/* ---------------- v7 新系統：收藏／進化寶石／成就／禮包／圖鑑 ----------------
+   與手機版一致：Lv.3/6/9/10 需進化寶石、經驗門檻 (等級-1)^2*55
+   （Lv.10 共 4455，約 3 週滿級）、舊等級永遠不降級。 */
+var MAX_PET_LEVEL=10, EVOLUTION_GATES=[3,6,9,10], PET_TYPES=["cat","dog","dino"], PET_CHANGE_COST=150, FRAGMENTS_PER_GEM=3;
+var DEX_STAGE_POINTS={1:10,2:15,3:25,4:35,5:45,6:60,7:80,8:100,9:130,10:180};
+var DEX_COMPLETE_ITEM={cat:"dex-cat-moon-garden",dog:"dex-dog-knight-plaza",dino:"dex-dino-sky-peak"};
+var DEX_ALL_COMPLETE_ITEM="dex-legendary-aurora-castle";
+var ACHIEVEMENTS=[
+ {id:"streak-3",name:"小火苗",desc:"連續打卡 3 天",icon:"🔥",metric:"streak",target:3,reward:{kind:"stamina",amount:50}},
+ {id:"streak-7",name:"一週全勤",desc:"連續打卡 7 天",icon:"📅",metric:"streak",target:7,reward:{kind:"fragment",amount:1}},
+ {id:"streak-14",name:"兩週堅持",desc:"連續打卡 14 天",icon:"🔥",metric:"streak",target:14,reward:{kind:"points",amount:100}},
+ {id:"streak-30",name:"一個月全勤王",desc:"連續打卡 30 天",icon:"👑",metric:"streak",target:30,reward:{kind:"gem"}},
+ {id:"lessons-10",name:"初出茅廬",desc:"完成 10 堂課",icon:"📖",metric:"lessons",target:10,reward:{kind:"points",amount:50}},
+ {id:"lessons-25",name:"勤學小將",desc:"完成 25 堂課",icon:"📖",metric:"lessons",target:25,reward:{kind:"fragment",amount:1}},
+ {id:"lessons-50",name:"學園探險家",desc:"完成 50 堂課",icon:"🏆",metric:"lessons",target:50,reward:{kind:"points",amount:200}},
+ {id:"subject-chinese",name:"國語文學家",desc:"自己的國語課全部完成",icon:"📖",metric:"subject",subject:"chinese",target:0,reward:{kind:"item",itemId:"glasses"}},
+ {id:"subject-math",name:"數學星象師",desc:"自己的數學課全部完成",icon:"🔢",metric:"subject",subject:"math",target:0,reward:{kind:"item",itemId:"cap"}},
+ {id:"subject-english",name:"英語領航員",desc:"自己的英語課全部完成",icon:"🔤",metric:"subject",subject:"english",target:0,reward:{kind:"item",itemId:"bowtie"}},
+ {id:"subject-science",name:"自然觀察家",desc:"自己的自然課全部完成",icon:"🔬",metric:"subject",subject:"science",target:0,reward:{kind:"item",itemId:"flowers"}},
+ {id:"subject-social",name:"社會小市長",desc:"自己的社會課全部完成",icon:"🗺️",metric:"subject",subject:"social",target:0,reward:{kind:"item",itemId:"flag"}},
+ {id:"perfect-5",name:"全對高手",desc:"測驗全對 5 次",icon:"⭐",metric:"perfect",target:5,reward:{kind:"fragment",amount:1}},
+ {id:"wrong-20",name:"訂正達人",desc:"訂正錯題 20 題",icon:"🎯",metric:"wrongFixed",target:20,reward:{kind:"fragment",amount:2}}
+];
+var ACHIEVEMENT_GROUPS=[["打卡成就","streak-"],["課程成就","lessons-"],["單科成就","subject-"],["挑戰成就","perfect-"]];
+var MONTH_THEMES=[
+ {month:1,name:"新年禮包",tagline:"新的一年，紅燈籠高高掛，學習也紅紅火火",icon:"🏮",color:"#b83a2a",bg:"#ffe3de",decorItemId:"lanterns",accessoryItemId:"red-envelope"},
+ {month:2,name:"春節開學禮包",tagline:"過完年收心囉，雪花陪你迎接新學期",icon:"❄️",color:"#2c5f8a",bg:"#e3f0fb",decorItemId:"snowfall",accessoryItemId:"snow-hat"},
+ {month:3,name:"櫻花禮包",tagline:"櫻花開滿學園，春天一起長大",icon:"🌸",color:"#b83a6b",bg:"#ffe3ef",decorItemId:"sakura-trees",accessoryItemId:"sakura-clip"},
+ {month:4,name:"兒童節禮包",tagline:"屬於你的節日，彩虹下面盡情玩耍學習",icon:"🌈",color:"#7a4fb8",bg:"#ece2ff",decorItemId:"rainbow",accessoryItemId:"cap"},
+ {month:5,name:"母親節感恩禮包",tagline:"學園開滿花，把努力當禮物送給媽媽",icon:"🌷",color:"#b83a6b",bg:"#ffe9f3",decorItemId:"flowers",accessoryItemId:"bowtie"},
+ {month:6,name:"畢業・端午禮包",tagline:"龍舟划向新階段，香包保平安",icon:"🛶",color:"#0f6b66",bg:"#d9f2f0",decorItemId:"dragon-boat",accessoryItemId:"sachet"},
+ {month:7,name:"暑假探險禮包",tagline:"暑假探險開始，體力獎勵加倍",icon:"🌊",color:"#14618a",bg:"#dcf0fb",decorItemId:"beach",accessoryItemId:"beach-hat"},
+ {month:8,name:"暑假探險禮包",tagline:"探險繼續，體力獎勵加倍，開學前衝刺",icon:"🚩",color:"#b56f12",bg:"#fdeed3",decorItemId:"flag",accessoryItemId:"wings"},
+ {month:9,name:"開學・中秋禮包",tagline:"新學期開始，月亮圓圓人團圓",icon:"🌕",color:"#5b4a8a",bg:"#e8e2fb",decorItemId:"full-moon",accessoryItemId:"bunny-ears"},
+ {month:10,name:"萬聖禮包",tagline:"南瓜燈亮起來，不給糖就搗蛋",icon:"🎃",color:"#8a4a12",bg:"#fdeeda",decorItemId:"pumpkin-lanterns",accessoryItemId:"wizard-hat"},
+ {month:11,name:"感恩禮包",tagline:"楓紅步道散步，謝謝陪你學習的人",icon:"🍁",color:"#a34a12",bg:"#fdeeda",decorItemId:"maple-path",accessoryItemId:"maple-cape"},
+ {month:12,name:"聖誕禮包",tagline:"聖誕樹點亮學園，一整年的努力有禮物",icon:"🎄",color:"#1e7a38",bg:"#dcf5e2",decorItemId:"christmas-tree",accessoryItemId:"santa-hat"}
+];
+var LOGIN_MILESTONES=[1,3,7,14,21,28];
+function monthTheme(m){for(var i=0;i<MONTH_THEMES.length;i++)if(MONTH_THEMES[i].month===m)return MONTH_THEMES[i];return MONTH_THEMES[11];}
+function loginReward(month,milestone){
+  var theme=monthTheme(month);
+  if(milestone===1)return{kind:"points",amount:30};
+  if(milestone===3)return{kind:"stamina",amount:(month===7||month===8)?100:50};
+  if(milestone===7)return{kind:"fragment",amount:1};
+  if(milestone===14)return{kind:"item",itemId:theme.decorItemId};
+  if(milestone===21)return{kind:"points",amount:150};
+  if(milestone===28)return{kind:"gem"};
+  return{kind:"points",amount:0};
+}
+function shopItem(id){return SHOP_BY_ID[id]||null;}
+function gateItem(gate){for(var i=0;i<SHOP.length;i++)if(SHOP[i].kind==="evolution"&&SHOP[i].gate===gate)return SHOP[i];return null;}
+function nextGate(petLevel){for(var i=0;i<EVOLUTION_GATES.length;i++)if(EVOLUTION_GATES[i]>petLevel)return EVOLUTION_GATES[i];return null;}
+function effectiveLevel(xp,petLevel){
+  petLevel=Math.min(MAX_PET_LEVEL,Math.max(1,petLevel||1));
+  var gate=nextGate(petLevel),cap=gate===null?MAX_PET_LEVEL:gate-1;
+  return Math.max(Math.min(levelFromXp(xp),cap),Math.min(petLevel,cap));
+}
+function pendingGate(xp,petLevel){var gate=nextGate(petLevel||1);return gate!==null&&levelFromXp(xp)>=gate?gate:null;}
+function oldLevelFromXp(xp){return Math.min(10,Math.floor(Math.sqrt(Math.max(0,xp||0)/25))+1);}
+function petLevelOf(pet){return pet?effectiveLevel(pet.xp,pet.petLevel):0;}
+function activePet(p){return p&&p.petType&&p.pets?p.pets[p.petType]||null:null;}
+function profileLevel(p){var pet=activePet(p);return pet?petLevelOf(pet):effectiveLevel(p.xp,p.petLevel||1);}
+function profilePendingGate(p){var pet=activePet(p);return pet?pendingGate(pet.xp,pet.petLevel):pendingGate(p.xp,p.petLevel||1);}
+function collectedTypes(p){return PET_TYPES.filter(function(t){return p.pets&&p.pets[t];});}
+function finalFormRevealed(p,type){var pet=p.pets&&p.pets[type];return !!pet&&petLevelOf(pet)>=MAX_PET_LEVEL;}
+function evoDisplayName(p,type,level,revealed){
+  if(level>=MAX_PET_LEVEL&&!revealed&&!finalFormRevealed(p,type))return"???傳說";
+  return PET_EVO[type][Math.min(10,Math.max(1,level))-1];
+}
+function evoDisplayTrait(p,type,level,revealed){
+  if(level>=MAX_PET_LEVEL&&!revealed&&!finalFormRevealed(p,type))return"傳說剪影・實際進化到 Lv.10 才揭曉";
+  return PET_TRAITS[type][Math.min(10,Math.max(1,level))-1];
+}
+function accessoryIds(ids){return (ids||[]).filter(function(id){var it=shopItem(id);return it&&it.kind==="accessory";});}
+function decorIds(ids){return (ids||[]).filter(function(id){var it=shopItem(id);return it&&it.kind==="decor";});}
+function uniq(arr){var out=[];(arr||[]).forEach(function(x){if(out.indexOf(x)<0)out.push(x);});return out;}
+function num(v,d){v=Number(v);return isFinite(v)?v:(d||0);}
+/* 舊版（v6 以前）進度無痛遷移：舊單隻寵物成為收藏第一隻，
+   等級以舊經驗曲線換算為保底等級（不降級），點數／課程／錯題／
+   打卡／PIN／商店全部保留，新系統欄位給預設值，過去紀錄計入成就。 */
+function normalizeProfile(p,defaultName,grade){
+  if(!p||typeof p!=="object")p=freshProfile(defaultName,grade);
+  p.name=p.name||defaultName;p.grade=p.grade||grade;
+  p.points=num(p.points);p.xp=num(p.xp);
+  p.owned=uniq((Array.isArray(p.owned)?p.owned:[]).filter(function(id){return !!shopItem(id);}));
+  p.equipped=uniq((Array.isArray(p.equipped)?p.equipped:[]).filter(function(id){return p.owned.indexOf(id)>=0;}));
+  p.streak=num(p.streak);p.totalCheckins=num(p.totalCheckins);
+  p.lastCheckin=p.lastCheckin||null;
+  if(!p.progress||typeof p.progress!=="object")p.progress={};
+  if(!p.wrong||typeof p.wrong!=="object")p.wrong={};
+  if(!p.stamina||typeof p.stamina!=="object")p.stamina={date:"",used:0,bonus:0,lifted:false};
+  if(!Array.isArray(p.activity))p.activity=[];
+  p.gemFragments=num(p.gemFragments);
+  p.achievementClaims=uniq(Array.isArray(p.achievementClaims)?p.achievementClaims:[]);
+  p.dexClaims=uniq(Array.isArray(p.dexClaims)?p.dexClaims:[]);
+  if(!p.loginGiftClaims||typeof p.loginGiftClaims!=="object")p.loginGiftClaims={};
+  Object.keys(p.loginGiftClaims).forEach(function(k){p.loginGiftClaims[k]=uniq(Array.isArray(p.loginGiftClaims[k])?p.loginGiftClaims[k].map(Number):[]);});
+  if(!p.pets||typeof p.pets!=="object")p.pets={};
+  PET_TYPES.forEach(function(t){
+    var pet=p.pets[t];
+    if(pet&&typeof pet==="object"){
+      pet.name=pet.name||PET_LABEL[t];pet.xp=num(pet.xp);
+      pet.petLevel=pet.petLevel==null?oldLevelFromXp(pet.xp):Math.min(10,Math.max(1,num(pet.petLevel,1)));
+      pet.equipped=uniq(accessoryIds(Array.isArray(pet.equipped)?pet.equipped:[]).filter(function(id){return p.owned.indexOf(id)>=0;}));
+    }else delete p.pets[t];
+  });
+  if(PET_TYPES.indexOf(p.petType)<0)p.petType=null;
+  if(p.petType&&!p.pets[p.petType]){
+    p.pets[p.petType]={name:p.petName||PET_LABEL[p.petType],xp:p.xp,
+      petLevel:p.petLevel==null?oldLevelFromXp(p.xp):Math.min(10,Math.max(1,num(p.petLevel,1))),
+      equipped:accessoryIds(p.equipped)};
   }
-  g+='<ellipse cx="100" cy="112" rx="56" ry="58" fill="'+body+'"/>';
-  g+='<ellipse cx="100" cy="132" rx="34" ry="34" fill="'+belly+'"/>';
-  if(type==="cat"&&lvl>=3)g+='<path d="M84 58 q4 10 0 18M100 55 q4 10 0 18M116 58 q-4 10 0 18" stroke="'+dark+'" stroke-width="5" fill="none" stroke-linecap="round"/>';
-  if(type==="dog")g+='<ellipse cx="100" cy="104" rx="26" ry="19" fill="'+belly+'"/>';
-  if(type==="dino")g+='<path d="M78 118 h44M80 134 h40M84 150 h32" stroke="'+dark+'" stroke-width="4" stroke-linecap="round" opacity="0.55"/>';
-  g+='<circle cx="79" cy="94" r="7.5" fill="#243447"/><circle cx="121" cy="94" r="7.5" fill="#243447"/>';
-  g+='<circle cx="82" cy="91" r="2.6" fill="#fff"/><circle cx="124" cy="91" r="2.6" fill="#fff"/>';
-  g+='<ellipse cx="62" cy="110" rx="10" ry="6" fill="#ffb3c6" opacity="0.85"/><ellipse cx="138" cy="110" rx="10" ry="6" fill="#ffb3c6" opacity="0.85"/>';
-  if(type==="dog")g+='<ellipse cx="100" cy="99" rx="9" ry="7" fill="#243447"/><path d="M100 106 q0 9 -11 8M100 106 q0 9 11 8" stroke="#243447" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M92 118 q8 12 16 0 q-2 14 -8 14 q-6 0 -8 -14Z" fill="#ff8fab"/>';
-  else if(type==="cat")g+='<path d="M94 105 h12 l-6 7Z" fill="#ff5d8f"/><path d="M100 112 q0 8 -10 7M100 112 q0 8 10 7" stroke="#243447" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M40 102 h26M42 114 l24 -4M160 102 h-26M158 114 l-24 -4" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>';
-  else g+='<path d="M84 108 q16 14 32 0 q-3 16 -16 16 q-13 0 -16 -16Z" fill="#7a3b2e"/><path d="M90 112 l4 7 4 -7M104 112 l4 7 4 -7" fill="#fff"/><circle cx="93" cy="100" r="2.6" fill="'+dark+'"/><circle cx="107" cy="100" r="2.6" fill="'+dark+'"/>';
-  g+='<ellipse cx="72" cy="168" rx="16" ry="9" fill="'+body+'"/><ellipse cx="128" cy="168" rx="16" ry="9" fill="'+body+'"/>';
-  if(lvl>=6)g+='<path d="M100 66 l4.5 9 10 1.4 -7.2 7 1.7 9.9 -9 -4.7 -9 4.7 1.7 -9.9 -7.2 -7 10 -1.4Z" fill="#ffd93d" stroke="#ffb800" stroke-width="2"/>';
-  if(equipped.indexOf("scarf")>=0)g+='<path d="M58 128 q42 18 84 0 l-4 17 q-38 14 -76 0Z" fill="#ff5d8f"/><rect x="122" y="140" width="15" height="34" rx="6" fill="#ff5d8f"/><path d="M122 162 h15M122 169 h15" stroke="#fff" stroke-width="3"/>';
-  if(equipped.indexOf("bowtie")>=0)g+='<path d="M100 132 L72 118 v28Z" fill="#2f9df4"/><path d="M100 132 L128 118 v28Z" fill="#2f9df4"/><circle cx="100" cy="132" r="8" fill="#173a5e"/>';
-  if(equipped.indexOf("glasses")>=0)g+='<circle cx="79" cy="94" r="17" fill="rgba(191,233,255,.35)" stroke="#243447" stroke-width="4"/><circle cx="121" cy="94" r="17" fill="rgba(191,233,255,.35)" stroke="#243447" stroke-width="4"/><path d="M96 94 h8" stroke="#243447" stroke-width="4"/>';
-  if(equipped.indexOf("cap")>=0)g+='<path d="M56 66 a46 40 0 0 1 88 0Z" fill="#35b26f"/><path d="M118 62 q44 -6 52 10 q-26 8 -52 2Z" fill="#2c9459"/><circle cx="100" cy="30" r="7" fill="#ffb800"/>';
-  if(equipped.indexOf("crown")>=0)g+='<path d="M66 52 L60 18 L86 38 L100 10 L114 38 L140 18 L134 52Z" fill="#ffd93d" stroke="#ffb800" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="40" r="6" fill="#ff5d8f"/><circle cx="76" cy="44" r="4.5" fill="#2f9df4"/><circle cx="124" cy="44" r="4.5" fill="#35b26f"/>';
-  g+="</g>";
-  if(lvl>=4){var sp=[[26,44],[174,38],[20,140],[182,132],[100,14]];sp.forEach(function(pt,i){if(i<2+Math.floor(lvl/2))g+='<path d="M'+pt[0]+' '+(pt[1]-11)+' l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3Z" fill="#ffd93d"/>';});}
-  return '<svg viewBox="0 0 200 200" width="'+(size||230)+'" role="img" aria-label="'+esc(PET_LABEL[type]||"寵物")+' Lv.'+lvl+'">'+g+"</svg>";
+  if(!p.petType){var types=collectedTypes(p);if(types.length)p.petType=types[0];}
+  var pet=activePet(p);
+  if(pet){
+    pet.xp=Math.max(pet.xp,p.xp===pet.xp?p.xp:pet.xp);
+    if(p.petLevel!=null)pet.petLevel=Math.max(pet.petLevel,Math.min(10,num(p.petLevel,1)));
+    p.petName=pet.name;p.xp=pet.xp;p.petLevel=pet.petLevel;
+    p.equipped=uniq(decorIds(p.equipped).concat(pet.equipped));
+  }else{
+    p.petName=p.petName||"";
+    if(p.petLevel==null)p.petLevel=oldLevelFromXp(p.xp);
+    p.petLevel=Math.min(10,Math.max(1,num(p.petLevel,1)));
+  }
+  if(!p.stats||typeof p.stats!=="object")p.stats={};
+  var derivedStreak=p.streak,derivedPerfect=0,derivedWrong=0,dates={};
+  (p.checkinDates||[]).forEach(function(d){if(/^\d{4}-\d{2}-\d{2}$/.test(d))dates[d]=1;});
+  p.activity.forEach(function(a){
+    if(!a)return;
+    if(a.kind==="checkin"){
+      var m=/連續 (\d+) 天/.exec(a.label||"");if(m)derivedStreak=Math.max(derivedStreak,Number(m[1]));
+      if(a.t)dates[taipeiDate(new Date(a.t))]=1;
+    }else if(a.kind==="lesson"){
+      var s=/答對 (\d+)\/(\d+)$/.exec(a.label||"");
+      if(s&&Number(s[1])===Number(s[2])&&Number(s[2])>0)derivedPerfect++;
+    }else if(a.kind==="wrong"||a.kind==="wrong-fix")derivedWrong++;
+  });
+  if(p.lastCheckin)dates[p.lastCheckin]=1;
+  p.checkinDates=Object.keys(dates).sort();
+  p.stats={maxStreak:Math.max(num(p.stats.maxStreak),derivedStreak),
+           perfectCount:Math.max(num(p.stats.perfectCount),derivedPerfect),
+           wrongFixed:Math.max(num(p.stats.wrongFixed),derivedWrong)};
+  return p;
+}
+function normalizeState(state){
+  if(!state||typeof state!=="object")state=freshState();
+  if(!state.profiles)state.profiles={};
+  state.profiles.elder=normalizeProfile(state.profiles.elder,"哥哥",6);
+  state.profiles.younger=normalizeProfile(state.profiles.younger,"弟弟",4);
+  if(state.active!=="elder"&&state.active!=="younger")state.active="elder";
+  state.v=2;
+  return state;
+}
+function syncPetMirror(p){
+  var pet=activePet(p);
+  if(pet){p.petName=pet.name;p.xp=pet.xp;p.petLevel=pet.petLevel;
+    p.equipped=uniq(decorIds(p.equipped).concat(pet.equipped));}
+}
+function addXp(p,amount){
+  if(!amount)return;
+  var pet=activePet(p);
+  if(pet){pet.xp+=amount;pet.petLevel=Math.max(pet.petLevel,effectiveLevel(pet.xp,pet.petLevel));}
+  else{p.xp+=amount;p.petLevel=Math.max(p.petLevel||1,effectiveLevel(p.xp,p.petLevel||1));}
+  syncPetMirror(p);
+}
+function ownedEvolutionGems(p){
+  return SHOP.filter(function(i){return i.kind==="evolution"&&p.owned.indexOf(i.id)>=0;})
+    .sort(function(a,b){return a.gate-b.gate;});
+}
+function ownedGemsLabel(p){
+  var gems=ownedEvolutionGems(p);
+  return gems.length?gems.map(function(g){return"「"+g.name+"」（Lv."+g.gate+"）";}).join("、"):"還沒有進化寶石";
+}
+/* ---- 成就／禮包／圖鑑狀態（過去紀錄自動計入） ---- */
+function profileStats(p){
+  var month=taipeiDate().slice(0,7),loginDays=[];
+  (p.checkinDates||[]).forEach(function(d){if(d.indexOf(month)===0)loginDays.push(Number(d.slice(8,10)));});
+  var subjectDone={},subjectTotal={};
+  SUBJECTS.forEach(function(s){
+    var lessons=LESSONS.filter(function(l){return l.grade===p.grade&&l.subject===s.id;});
+    subjectTotal[s.id]=lessons.length;
+    subjectDone[s.id]=lessons.filter(function(l){return p.progress[l.id];}).length;
+  });
+  var completions=0;Object.keys(p.progress).forEach(function(id){completions+=num(p.progress[id].completions);});
+  return{maxStreak:p.stats.maxStreak,lessonsCompleted:completions,perfectCount:p.stats.perfectCount,
+    wrongFixed:p.stats.wrongFixed,subjectDone:subjectDone,subjectTotal:subjectTotal,
+    loginDaysThisMonth:loginDays.sort(function(a,b){return a-b;})};
+}
+function resolveReward(p,reward,fallbackItemId){
+  var base={label:"",points:0,fragments:0,stamina:0,itemId:null,equip:false};
+  function itemGrant(itemId,equip){
+    var item=shopItem(itemId);
+    if(!item)return{label:"100 點",points:100,fragments:0,stamina:0,itemId:null,equip:false};
+    if(p.owned.indexOf(item.id)>=0)return{label:item.name+"（已擁有，改給 "+item.price+" 點）",points:item.price,fragments:0,stamina:0,itemId:null,equip:false};
+    return{label:item.name,points:0,fragments:0,stamina:0,itemId:item.id,equip:equip};
+  }
+  if(reward.kind==="points")return{label:reward.amount+" 點",points:reward.amount,fragments:0,stamina:0,itemId:null,equip:false};
+  if(reward.kind==="stamina")return{label:"體力藥水 +"+reward.amount+" 體力",points:0,fragments:0,stamina:reward.amount,itemId:null,equip:false};
+  if(reward.kind==="fragment")return{label:"進化寶石碎片 ×"+reward.amount,points:0,fragments:reward.amount,stamina:0,itemId:null,equip:false};
+  if(reward.kind==="item")return itemGrant(reward.itemId,true);
+  if(reward.kind==="gem"){
+    var gate=nextGate(p.petLevel||1);
+    if(gate===null)return{label:"200 點（寵物已滿級）",points:200,fragments:0,stamina:0,itemId:null,equip:false};
+    var gem=gateItem(gate);
+    if(gem&&p.owned.indexOf(gem.id)<0)return{label:gem.name,points:0,fragments:0,stamina:0,itemId:gem.id,equip:false};
+    if(fallbackItemId&&p.owned.indexOf(fallbackItemId)<0)return itemGrant(fallbackItemId,true);
+    return{label:"進化寶石碎片 ×2（已擁有"+(gem?gem.name:"進化寶石")+"）",points:0,fragments:2,stamina:0,itemId:null,equip:false};
+  }
+  return base;
+}
+function grantReward(p,reward,fallbackItemId){
+  var grant=resolveReward(p,reward,fallbackItemId);
+  p.points+=grant.points;
+  if(grant.points)addXp(p,grant.points);
+  p.gemFragments+=grant.fragments;
+  if(grant.itemId&&p.owned.indexOf(grant.itemId)<0)p.owned.push(grant.itemId);
+  if(grant.itemId&&grant.equip){
+    var item=shopItem(grant.itemId),pet=activePet(p);
+    if(item&&item.kind==="accessory"&&pet&&pet.equipped.indexOf(grant.itemId)<0)pet.equipped.push(grant.itemId);
+    if(p.equipped.indexOf(grant.itemId)<0)p.equipped.push(grant.itemId);
+    syncPetMirror(p);
+  }
+  if(grant.stamina>0){
+    var st=staminaOf(p);
+    p.stamina={date:st.date,used:st.used,bonus:st.bonus+grant.stamina,lifted:st.lifted};
+  }
+  return grant;
+}
+function achievementStates(p){
+  var stats=profileStats(p);
+  return ACHIEVEMENTS.map(function(a){
+    var current,target;
+    if(a.metric==="streak"){current=stats.maxStreak;target=a.target;}
+    else if(a.metric==="lessons"){current=stats.lessonsCompleted;target=a.target;}
+    else if(a.metric==="perfect"){current=stats.perfectCount;target=a.target;}
+    else if(a.metric==="wrongFixed"){current=stats.wrongFixed;target=a.target;}
+    else{current=stats.subjectDone[a.subject]||0;target=stats.subjectTotal[a.subject]||0;}
+    var claimed=p.achievementClaims.indexOf(a.id)>=0;
+    return{def:a,current:Math.min(current,target),target:target,claimed:claimed,
+      claimable:!claimed&&target>0&&current>=target,rewardLabel:resolveReward(p,a.reward).label};
+  });
+}
+function loginGiftState(p){
+  var today=taipeiDate(),month=today.slice(0,7),monthNumber=Number(today.slice(5,7)),year=Number(today.slice(0,4));
+  var theme=monthTheme(monthNumber),stats=profileStats(p),loginCount=stats.loginDaysThisMonth.length;
+  var claimedList=p.loginGiftClaims[month]||[];
+  return{month:month,year:year,monthNumber:monthNumber,today:Number(today.slice(8,10)),
+    daysInMonth:new Date(year,monthNumber,0).getDate(),theme:theme,
+    loginDays:stats.loginDaysThisMonth,loginCount:loginCount,checkedInToday:p.lastCheckin===today,
+    milestones:LOGIN_MILESTONES.map(function(day){
+      var claimed=claimedList.indexOf(day)>=0;
+      return{day:day,claimed:claimed,claimable:!claimed&&loginCount>=day,
+        rewardLabel:resolveReward(p,loginReward(monthNumber,day),day===28?theme.accessoryItemId:null).label};
+    })};
+}
+function dexCompleteGrant(p,petType){
+  var decor=shopItem(DEX_COMPLETE_ITEM[petType]),label,points=0,fragments=0,itemIds=[],equipIds=[];
+  if(decor&&p.owned.indexOf(decor.id)<0){label=decor.name;itemIds.push(decor.id);equipIds.push(decor.id);}
+  else{label=(decor?decor.name:"限定裝飾")+"（已擁有，改給 "+(decor?decor.price:300)+" 點）";points=decor?decor.price:300;}
+  var gates={};
+  PET_TYPES.forEach(function(t){
+    if(t===petType)return;
+    var pet=p.pets[t];
+    if(pet){var g=nextGate(pet.petLevel);if(g!==null)gates[g]=1;}
+  });
+  if(collectedTypes(p).length<PET_TYPES.length)gates[3]=1;
+  var gateList=Object.keys(gates).map(Number).sort(function(a,b){return a-b;}),gemLabel=null;
+  for(var i=0;i<gateList.length;i++){
+    var gem=gateItem(gateList[i]);
+    if(gem&&p.owned.indexOf(gem.id)<0){gemLabel=gem.name;itemIds.push(gem.id);break;}
+  }
+  if(!gemLabel){
+    fragments=FRAGMENTS_PER_GEM;
+    gemLabel="進化寶石碎片 ×"+FRAGMENTS_PER_GEM+(gateList.length===0?"（其他寵物也滿級了）":"（需要的寶石都備齊了）");
+  }
+  return{label:label+"＋"+gemLabel,points:points,fragments:fragments,itemIds:itemIds,equipItemIds:equipIds};
+}
+function dexState(p){
+  var claimableCount=0;
+  var species=PET_TYPES.map(function(type){
+    var pet=p.pets[type],level=pet?petLevelOf(pet):0;
+    var stages=[];
+    for(var lvl=1;lvl<=10;lvl++){
+      var claimed=p.dexClaims.indexOf("stage:"+type+":"+lvl)>=0;
+      var unlocked=level>=lvl,claimable=unlocked&&!claimed;
+      if(claimable)claimableCount++;
+      stages.push({level:lvl,points:DEX_STAGE_POINTS[lvl],unlocked:unlocked,claimed:claimed,claimable:claimable});
+    }
+    var completeClaimed=p.dexClaims.indexOf("complete:"+type)>=0;
+    var completeUnlocked=level>=10,completeClaimable=completeUnlocked&&!completeClaimed;
+    if(completeClaimable)claimableCount++;
+    return{petType:type,collected:!!pet,level:level,stages:stages,
+      complete:{unlocked:completeUnlocked,claimed:completeClaimed,claimable:completeClaimable,
+        itemId:DEX_COMPLETE_ITEM[type],itemName:shopItem(DEX_COMPLETE_ITEM[type]).name,
+        rewardLabel:dexCompleteGrant(p,type).label}};
+  });
+  var completedSpecies=species.filter(function(s){return s.level>=10;}).length;
+  var allClaimed=p.dexClaims.indexOf("complete:all")>=0;
+  var allUnlocked=completedSpecies>=3,allClaimable=allUnlocked&&!allClaimed;
+  if(allClaimable)claimableCount++;
+  var allItem=shopItem(DEX_ALL_COMPLETE_ITEM);
+  var allLabel=p.owned.indexOf(allItem.id)>=0?allItem.name+"（已擁有，改給 "+allItem.price+" 點）":allItem.name;
+  return{claimableCount:claimableCount,species:species,
+    allComplete:{unlocked:allUnlocked,claimed:allClaimed,claimable:allClaimable,
+      completedSpecies:completedSpecies,itemId:DEX_ALL_COMPLETE_ITEM,itemName:allItem.name,rewardLabel:allLabel}};
+}
+function awardsClaimableCount(p){
+  return achievementStates(p).filter(function(a){return a.claimable;}).length
+    +loginGiftState(p).milestones.filter(function(m){return m.claimable;}).length;
+}
+/* ---- 領獎／購買／進化／收藏操作 ---- */
+function claimAchievement(id){
+  var p=prof(),st=achievementStates(p).filter(function(a){return a.def.id===id;})[0];
+  if(!st)return;
+  if(st.claimed){toast("這個成就的獎勵已經領過囉");return;}
+  if(!st.claimable){toast("還沒達成「"+st.def.name+"」：目前 "+st.current+"/"+st.target+"，繼續加油！");return;}
+  var grant=grantReward(p,st.def.reward);
+  p.achievementClaims.push(id);
+  addActivity(p,"achievement","達成成就「"+st.def.name+"」，領取 "+grant.label,grant.points);
+  save();render();toast("成就達成「"+st.def.name+"」！領取 "+grant.label);
+}
+function claimLoginGift(milestone){
+  var p=prof(),gift=loginGiftState(p);
+  var m=gift.milestones.filter(function(x){return x.day===milestone;})[0];
+  if(!m)return;
+  if(m.claimed){toast("這個月的這份禮包已經領過囉");return;}
+  if(!m.claimable){toast("本月已登入 "+gift.loginCount+" 天，累計 "+milestone+" 天才能領這份禮包（每天記得打卡）");return;}
+  var grant=grantReward(p,loginReward(gift.monthNumber,milestone),milestone===28?gift.theme.accessoryItemId:null);
+  if(!p.loginGiftClaims[gift.month])p.loginGiftClaims[gift.month]=[];
+  p.loginGiftClaims[gift.month].push(milestone);
+  addActivity(p,"login-gift","領取"+gift.theme.name+"（本月登入 "+milestone+" 天）："+grant.label,grant.points);
+  save();render();toast(gift.theme.name+"領取成功！登入 "+milestone+" 天獎勵："+grant.label);
+}
+function claimDexReward(kind,petType,level){
+  var p=prof(),key,title,grant;
+  if(kind==="stage"){
+    var pet=p.pets[petType];
+    if(!pet){toast("還沒收藏"+PET_LABEL[petType]+"喔，收藏並升級後就能解鎖圖鑑獎勵。");return;}
+    var actual=petLevelOf(pet);
+    if(actual<level){toast("「"+pet.name+"」目前 Lv."+actual+"，實際進化到 Lv."+level+" 後才能領這一階的圖鑑獎勵。");return;}
+    key="stage:"+petType+":"+level;title=PET_LABEL[petType]+"圖鑑 Lv."+level+" 解鎖";
+    grant={label:DEX_STAGE_POINTS[level]+" 點",points:DEX_STAGE_POINTS[level],fragments:0,itemIds:[],equipItemIds:[]};
+  }else if(kind==="complete"){
+    var pet2=p.pets[petType];
+    if(!pet2||petLevelOf(pet2)<10){toast("集滿"+PET_LABEL[petType]+" 10 階圖鑑後才能領限定裝飾＋進化寶石。");return;}
+    key="complete:"+petType;title=PET_LABEL[petType]+"圖鑑集滿";grant=dexCompleteGrant(p,petType);
+  }else{
+    var done=PET_TYPES.filter(function(t){return p.pets[t]&&petLevelOf(p.pets[t])>=10;}).length;
+    if(done<3){toast("三隻全圖鑑還沒集滿：目前 "+done+"/3 隻到 Lv.10，全部集滿就能領傳說裝飾。");return;}
+    key="complete:all";title="三隻全圖鑑集滿";
+    var item=shopItem(DEX_ALL_COMPLETE_ITEM);
+    grant=p.owned.indexOf(item.id)>=0
+      ?{label:item.name+"（已擁有，改給 "+item.price+" 點）",points:item.price,fragments:0,itemIds:[],equipItemIds:[]}
+      :{label:item.name,points:0,fragments:0,itemIds:[item.id],equipItemIds:[item.id]};
+  }
+  if(p.dexClaims.indexOf(key)>=0){toast("這個圖鑑獎勵已經領過囉");return;}
+  p.points+=grant.points;p.gemFragments+=grant.fragments;
+  grant.itemIds.forEach(function(id){if(p.owned.indexOf(id)<0)p.owned.push(id);});
+  grant.equipItemIds.forEach(function(id){if(p.equipped.indexOf(id)<0)p.equipped.push(id);});
+  p.dexClaims.push(key);
+  addActivity(p,"dex-reward","圖鑑獎勵「"+title+"」：領取 "+grant.label,grant.points);
+  save();render();toast("圖鑑獎勵領取成功「"+title+"」："+grant.label+"！");
+}
+function buyItem(id){
+  var p=prof(),item=shopItem(id);
+  if(!item)return"找不到這個商品";
+  if(item.rewardOnly)return"這是圖鑑限定裝飾，不能用點數買，集滿進化圖鑑就能領取！";
+  if(p.owned.indexOf(id)>=0)return"已經擁有這個物品了";
+  if(item.kind==="evolution"&&(p.petLevel||1)>=item.gate)
+    return"目前出戰的寵物已經進化到 Lv."+item.gate+" 了，不用再買這個道具（其他收藏寵物需要時，先切換出戰再買）";
+  if(p.points<item.price)return"點數還不夠，還差 "+(item.price-p.points)+" 點，再完成幾堂課吧";
+  p.points-=item.price;p.owned.push(id);
+  if(item.kind!=="evolution"){
+    if(p.equipped.indexOf(id)<0)p.equipped.push(id);
+    var pet=activePet(p);
+    if(item.kind==="accessory"&&pet&&pet.equipped.indexOf(id)<0)pet.equipped.push(id);
+    syncPetMirror(p);
+  }
+  addActivity(p,"shop","購買「"+item.name+"」",-item.price);
+  save();
+  return null;
+}
+function toggleEquip(id){
+  var p=prof(),item=shopItem(id);
+  if(!item||p.owned.indexOf(id)<0){toast("還沒有這個物品");return;}
+  if(item.kind==="evolution"){toast("進化道具不能穿戴，經驗夠了在寵物卡或商店裡使用它");return;}
+  var i=p.equipped.indexOf(id),pet=activePet(p);
+  if(i>=0){p.equipped.splice(i,1);
+    if(pet){var j=pet.equipped.indexOf(id);if(j>=0)pet.equipped.splice(j,1);}}
+  else{p.equipped.push(id);
+    if(item.kind==="accessory"&&pet&&pet.equipped.indexOf(id)<0)pet.equipped.push(id);}
+  syncPetMirror(p);save();render();
+}
+function useEvolution(itemId){
+  var p=prof(),item=shopItem(itemId);
+  if(!item||item.kind!=="evolution")return;
+  if(p.owned.indexOf(itemId)<0){toast("還沒有「"+item.name+"」，先去商店用點數買吧");return;}
+  var pet=activePet(p);
+  var curXp=pet?pet.xp:p.xp,curFloor=pet?pet.petLevel:(p.petLevel||1);
+  var gate=nextGate(curFloor);
+  if(gate===null||curFloor>=item.gate){toast("已經進化到 Lv."+item.gate+" 了，這個道具用不到");return;}
+  if(item.gate!==gate){var first=gateItem(gate);toast("要先進化到 Lv."+gate+(first?"，使用「"+first.name+"」":"")+"，才能用這個道具");return;}
+  if(levelFromXp(curXp)<item.gate){toast("經驗還不夠進化到 Lv."+item.gate+"，多上幾堂課累積經驗再來使用「"+item.name+"」");return;}
+  var fromLevel=effectiveLevel(curXp,curFloor);
+  var toLevel=effectiveLevel(curXp,item.gate);
+  var newFloor=Math.max(item.gate,toLevel);
+  if(pet)pet.petLevel=newFloor;else p.petLevel=newFloor;
+  p.owned=p.owned.filter(function(id){return id!==itemId;});
+  syncPetMirror(p);
+  addActivity(p,"evolution","使用「"+item.name+"」進化到 Lv."+toLevel,0);
+  save();render();
+  showEvolution({petType:p.petType,petName:p.petName||PET_LABEL[p.petType],
+    equipped:pet?pet.equipped.slice():[],fromLevel:fromLevel,toLevel:toLevel,gate:item.gate,itemName:item.name});
+}
+function adoptOrAddPet(type,name){
+  var p=prof();
+  name=(name||"").trim();
+  if(!name)return"先幫新寵物取個名字";
+  if(name.length>12)return"名字最多 12 個字";
+  if(p.pets[type])return"已經收藏"+PET_LABEL[type]+"了";
+  var isFirst=collectedTypes(p).length===0,cost=isFirst?0:PET_CHANGE_COST;
+  if(p.points<cost)return"點數還不夠新增收藏寵物：需要 "+cost+" 點，你有 "+p.points+" 點，還差 "+(cost-p.points)+" 點。完成課程賺點數再來收藏吧！";
+  p.points-=cost;
+  p.pets[type]={name:name,xp:isFirst?p.xp:0,petLevel:isFirst?(p.petLevel||1):1,
+    equipped:isFirst?accessoryIds(p.equipped):[]};
+  p.petType=type;syncPetMirror(p);
+  addActivity(p,isFirst?"pet-adopt":"pet-collect",
+    isFirst?"領養第一隻寵物："+PET_LABEL[type]+"「"+name+"」（免費）"
+           :"新增收藏寵物："+PET_LABEL[type]+"「"+name+"」加入收藏並出戰（舊寵物留著，可免費切換）",-cost);
+  save();
+  return null;
+}
+function switchPetTo(type){
+  var p=prof(),pet=p.pets[type];
+  if(!pet){toast("還沒收藏"+PET_LABEL[type]+"喔，先用 "+PET_CHANGE_COST+" 點新增收藏才能切換。");return;}
+  var old=activePet(p);
+  p.petType=type;syncPetMirror(p);
+  addActivity(p,"pet-switch","切換出戰寵物："+PET_LABEL[type]+"「"+pet.name+"」上場（免費切換，舊寵物留在收藏裡）",0);
+  save();render();
+  toast("換"+pet.name+"出戰了！之後的經驗給"+pet.name+(old?"，"+old.name+"留在收藏裡，隨時免費切回來。":""));
+}
+function renamePet(type,name){
+  var p=prof(),pet=p.pets[type];
+  name=(name||"").trim();
+  if(!pet||!name)return;
+  pet.name=name;syncPetMirror(p);save();render();
+  toast("名字更新好了（改名免費）："+name);
+}
+/* ---- 確認對話框（手機底部彈出式；取消／點框外／Esc 都不變更） ---- */
+var modalOnConfirm=null;
+function closeModal(){var r=$("#modal-root");if(r)r.innerHTML="";modalOnConfirm=null;}
+function openConfirm(opts){
+  var root=$("#modal-root");if(!root)return;
+  modalOnConfirm=opts.onConfirm;
+  root.innerHTML='<div class="modal-overlay" id="modal-overlay"><div class="modal-sheet" role="dialog" aria-modal="true" aria-label="'+esc(opts.label||opts.title)+'">'
+    +'<h2>'+esc(opts.title)+'</h2><div class="modal-body">'+opts.body+'</div>'
+    +'<p class="modal-err" id="modal-err" role="alert"></p>'
+    +'<div class="modal-btns"><button type="button" class="btn ghost" id="modal-cancel">取消，先不要</button>'
+    +'<button type="button" class="btn green" id="modal-confirm" '+(opts.confirmDisabled?"disabled":"")+'>'+esc(opts.confirmLabel)+'</button></div>'
+    +(opts.hint?'<p class="modal-hint">'+esc(opts.hint)+'</p>':"")
+    +'</div></div>';
+  $("#modal-overlay").onclick=function(e){if(e.target.id==="modal-overlay")closeModal();};
+  $("#modal-cancel").onclick=closeModal;
+  $("#modal-confirm").onclick=function(){
+    var err=modalOnConfirm?modalOnConfirm():null;
+    if(err){$("#modal-err").textContent=err;return;}
+    closeModal();
+  };
+  var cancel=$("#modal-cancel");if(cancel)cancel.focus();
+}
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){
+    if($("#modal-overlay"))closeModal();
+    else if(evoState&&evoState.phase==="reveal")closeEvolution();
+  }
+});
+function gemBuyConfirm(item){
+  var p=prof(),lvl=profileLevel(p),pending=profilePendingGate(p);
+  var afford=p.points>=item.price;
+  var xpLine=(pending===item.gate)
+    ?"經驗已經達標，買了就能馬上使用進化！"
+    :"經驗還差 "+Math.max(0,xpForLevel(item.gate)-p.xp)+"（目前 "+p.xp+" 經驗），可以先買放背包，達標後再使用。";
+  var body='<p>💎 將購買：「'+esc(item.name)+'」（進化 Lv.'+item.gate+' 用）</p>'
+    +'<p>'+(p.petType
+      ?'給目前出戰的「'+esc(p.petName)+'」（'+PET_LABEL[p.petType]+'・目前 Lv.'+lvl+'）進化到 Lv.'+item.gate+' 用。想給收藏中的其他寵物，先取消、切換牠出戰再買，才不會搞錯階級。'
+      :'你還沒領養寵物，寶石會先放進背包，領養後經驗達標就能進化到 Lv.'+item.gate+'。')+'</p>'
+    +'<p>'+xpLine+'</p>'
+    +'<div class="'+(afford?"pending-box":"feedback no")+'" style="margin:10px 0">'
+    +'<div class="kv"><span>費用</span><b>'+item.price+' 點</b></div>'
+    +'<div class="kv"><span>'+esc(p.name)+'目前有</span><b>'+p.points+' 點</b></div>'
+    +'<div class="kv"><span>'+(afford?"確定購買後剩下":"還差")+'</span><b>'+(afford?(p.points-item.price)+" 點":(item.price-p.points)+" 點，點數不夠不能購買")+'</b></div></div>'
+    +'<p>背包現有進化寶石：'+esc(ownedGemsLabel(p))+'。這顆「'+esc(item.name)+'」目前還沒擁有，不會重複購買。</p>';
+  openConfirm({label:"確認購買進化寶石",title:"💎 確定要買這顆進化寶石嗎？",body:body,
+    confirmLabel:afford?"確定購買・扣 "+item.price+" 點":"點數不夠，不能購買",
+    confirmDisabled:!afford,hint:"按取消不會扣點數、也不會消耗碎片。",
+    onConfirm:function(){
+      var err=buyItem(item.id);
+      if(err)return err;
+      render();toast("買到「"+item.name+"」了，放進背包！經驗達標後就能使用進化。");
+      return null;
+    }});
+}
+function fragmentExchangeConfirm(){
+  var p=prof(),gate=nextGate(p.petLevel||1),gem=gate!==null?gateItem(gate):null;
+  if(!gem)return;
+  var body='<p>💎 將合成：「'+esc(gem.name)+'」（進化 Lv.'+gate+' 用）</p>'
+    +'<p>'+(p.petType
+      ?'給目前出戰的「'+esc(p.petName)+'」（'+PET_LABEL[p.petType]+'・目前 Lv.'+profileLevel(p)+'）進化到 Lv.'+gate+' 用，這是牠下一個還沒進化的階級。想幫收藏中的其他寵物合成，先取消、切換牠出戰再合成，才不會搞錯。'
+      :'你還沒領養寵物，寶石會先放進背包，領養後經驗達標就能進化到 Lv.'+gate+'。')+'</p>'
+    +'<div class="pending-box" style="margin:10px 0">'
+    +'<div class="kv"><span>消耗碎片</span><b>'+FRAGMENTS_PER_GEM+' 個</b></div>'
+    +'<div class="kv"><span>'+esc(p.name)+'目前有</span><b>'+p.gemFragments+' 個碎片</b></div>'
+    +'<div class="kv"><span>確定合成後剩下</span><b>'+(p.gemFragments-FRAGMENTS_PER_GEM)+' 個</b></div></div>'
+    +'<p>背包現有進化寶石：'+esc(ownedGemsLabel(p))+'。這顆「'+esc(gem.name)+'」目前還沒擁有，不會重複合成同一顆。</p>';
+  openConfirm({label:"確認合成進化寶石",title:"💎 確定要合成這顆進化寶石嗎？",body:body,
+    confirmLabel:"確定合成・消耗 "+FRAGMENTS_PER_GEM+" 碎片",
+    hint:"按取消不會扣點數、也不會消耗碎片。",
+    onConfirm:function(){
+      if(p.gemFragments<FRAGMENTS_PER_GEM)return"碎片還不夠：需要 "+FRAGMENTS_PER_GEM+" 個，你有 "+p.gemFragments+" 個。";
+      if(p.owned.indexOf(gem.id)>=0)return"已經有「"+gem.name+"」了，先使用它進化，再合成下一階的寶石";
+      p.gemFragments-=FRAGMENTS_PER_GEM;p.owned.push(gem.id);
+      addActivity(p,"fragment-exchange","用 "+FRAGMENTS_PER_GEM+" 個碎片合成「"+gem.name+"」",0);
+      save();render();toast("合成成功！得到「"+gem.name+"」，經驗夠了就能進化");
+      return null;
+    }});
+}
+/* ---- 全屏進化特效 ---- */
+var evoState=null,evoTimer=null;
+function closeEvolution(){var r=$("#evo-root");if(r)r.innerHTML="";evoState=null;clearTimeout(evoTimer);}
+function showEvolution(result){
+  var root=$("#evo-root");if(!root)return;
+  evoState={result:result,phase:"charge"};
+  var colors=["#ffc93c","#ff8fab","#7ec8f7","#57c46a","#b388ff","#ff9f43"],particles="";
+  for(var i=0;i<18;i++){
+    var angle=i*20+(i%3)*7,dist=118+(i%4)*26,size=15+(i%3)*7;
+    particles+='<span class="evo-converge" aria-hidden="true" style="color:'+colors[i%6]+';font-size:'+size+'px;animation-delay:'+((i%5)*0.07)+'s;--evo-angle:'+angle+'deg;--evo-dist:'+dist+'px">★</span>';
+  }
+  root.innerHTML='<div class="evo-overlay"><div class="evo-card" role="dialog" aria-modal="true" aria-label="'+esc(result.petName)+' 正在進化">'
+    +'<p style="font-weight:900;color:#b56f12;margin:0">💎 使用了「'+esc(result.itemName)+'」</p>'
+    +'<div class="evo-stage evo-charging"><span class="evo-glow" aria-hidden="true"></span><span class="evo-ring" aria-hidden="true"></span><span class="evo-ring-inner" aria-hidden="true"></span>'
+    +'<span class="evo-pet">'+petSVG(result.petType,result.fromLevel,result.equipped,240)+'</span>'+particles+'</div>'
+    +'<div role="status"><h2 style="margin:4px 0">進化能量聚集中…</h2><p class="muted" style="font-weight:700">'+esc(result.petName)+' 全身發光，要變身了！</p></div>'
+    +'</div></div>';
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  evoTimer=setTimeout(function(){
+    if(!evoState)return;
+    evoState.phase="reveal";
+    var newName=PET_EVO[result.petType][result.toLevel-1],burst="";
+    for(var i=0;i<18;i++){
+      var angle=i*20+(i%3)*7,dist=118+(i%4)*26,size=15+(i%3)*7;
+      burst+='<span class="evo-particle" aria-hidden="true" style="color:'+colors[i%6]+';font-size:'+size+'px;animation-delay:'+((i%5)*0.07)+'s;--evo-angle:'+angle+'deg;--evo-dist:'+dist+'px">★</span>';
+    }
+    root.innerHTML='<div class="evo-overlay"><div class="evo-card" role="dialog" aria-modal="true" aria-label="進化成功，'+esc(result.petName)+' 變成 Lv.'+result.toLevel+' '+esc(newName)+'">'
+      +'<p style="font-weight:900;color:#b56f12;margin:0">💎 使用了「'+esc(result.itemName)+'」</p>'
+      +'<div class="evo-stage evo-reveal"><span class="evo-glow" aria-hidden="true"></span><span class="evo-ring" aria-hidden="true"></span><span class="evo-ring-inner" aria-hidden="true"></span>'
+      +'<span class="evo-pet">'+petSVG(result.petType,result.toLevel,result.equipped,240,{celebrating:true})+'</span><span class="evo-flash" aria-hidden="true"></span>'+burst+'</div>'
+      +'<div role="status"><h2 class="evo-name-pop" style="margin:4px 0;color:#b56f12;font-size:30px">進化成功！</h2>'
+      +'<p class="evo-name-pop" style="font-weight:900;font-size:18px;margin:4px 0;animation-delay:.12s">'+esc(result.petName)+' Lv.'+result.fromLevel+' → Lv.'+result.toLevel+'/10</p>'
+      +'<p class="evo-name-pop" style="font-weight:900;font-size:21px;color:var(--pink);margin:4px 0;animation-delay:.24s">「'+esc(newName)+'」'+(result.toLevel>=10?"（最高級！）":"")+'</p>'
+      +(result.toLevel>result.gate?'<p class="muted" style="font-weight:700">經驗滿滿，一口氣衝到 Lv.'+result.toLevel+'！</p>':"")
+      +'<button type="button" class="btn" id="evo-close" style="width:100%;padding:14px;font-size:18px;margin-top:12px">太棒了！</button></div>'
+      +'</div></div>';
+    var btn=$("#evo-close");btn.onclick=closeEvolution;btn.focus();
+  },reduced?400:1800);
+}
+
+
+/* ---------------- 寵物圖（SVG，10 級進化，外觀大幅差異） ----------------
+   Lv.1 可愛幼體（0.60 倍）逐級長大到 Lv.10（1.08 倍）；
+   貓優雅神秘、狗高貴騎士、恐龍兇猛霸氣，毛色與特徵逐階變身。
+   Lv.4 起光暈、Lv.6 光環、Lv.7 地面魔法陣、Lv.10 放射光芒。
+   待機呼吸／眨眼／搖尾／翅膀動態在 CSS，減少動態設定會停。 */
+var PET_PALETTES={
+ cat:[["#f7b267","#e08a3c","#fff3e0","#ff8fab"],["#f59e4c","#d9762b","#fff3e0","#ffb020"],["#ee8f3e","#c95f1e","#fff0d8","#ffd35c"],["#eda86b","#c97b4a","#fff3e0","#9b7ede"],["#cfa3b8","#9d7ba8","#f7ecff","#7e6bd9"],["#b9c4e8","#7e8fc9","#eef2ff","#ffd35c"],["#9fb0e6","#6478c4","#e8eeff","#ffe27a"],["#7e7fd0","#4a4a9e","#dfe4ff","#c9b8ff"],["#5d5bb0","#35357a","#cfd6ff","#ffd35c"],["#e8ecff","#93a5e8","#ffffff","#ffc93c"]],
+ dog:[["#d9a066","#b5793f","#fff3e0","#ff8fab"],["#cf9455","#a96f42","#fff3e0","#ffb020"],["#c9853f","#96602a","#ffedd6","#35a0b5"],["#d99a3f","#a96f1e","#fff3d6","#ffd35c"],["#e0a83e","#b57a1e","#fff3d6","#35b5a8"],["#e8b13c","#bd821e","#fff6da","#ffe27a"],["#f09a2e","#c25e14","#fff0d6","#ff8a3d"],["#e0a83a","#b57a1e","#fff3d6","#9fb8cc"],["#f2b33d","#c9851e","#fff6da","#4a9fd9"],["#ffc93c","#d98a1f","#fff8e1","#ff8a3d"]],
+ dino:[["#7ed491","#4da862","#eef7d8","#a8e063"],["#5cb86e","#3d8b4f","#eef7d8","#ffd35c"],["#43a85c","#2c7a42","#e8f7d8","#ffb020"],["#2fae72","#1e7a4f","#e2f7e4","#7ef0d4"],["#26a58c","#177a68","#dcf5ec","#35d0ba"],["#7a8a6a","#55634a","#eef0dc","#c9a86a"],["#8a7a52","#5f5133","#f5ecd4","#e8c87a"],["#4a3436","#2b1d20","#8a5a4a","#ff8a3d"],["#3d8fd9","#2563a8","#e2f2ff","#ffd35c"],["#35a0e8","#1d5fa8","#eaf7ff","#ffc93c"]]};
+function petSVG(type,level,equipped,size,opts){
+  opts=opts||{};equipped=equipped||[];
+  var sz=size||230;
+  if(!type){
+    return '<svg class="pet-figure" viewBox="0 0 200 200" width="'+sz+'" height="'+sz+'" role="img" aria-label="還沒領養寵物，一顆蛋">'
+      +'<ellipse cx="100" cy="172" rx="52" ry="12" fill="#000" opacity="0.12"/>'
+      +'<g class="egg-wiggle"><path d="M100 34 C128 34 146 84 146 118 C146 152 126 170 100 170 C74 170 54 152 54 118 C54 84 72 34 100 34Z" fill="#fff7e8" stroke="#f2c879" stroke-width="4"/>'
+      +'<circle cx="82" cy="96" r="10" fill="#ffd9a8"/><circle cx="116" cy="126" r="13" fill="#ffd9a8"/><circle cx="104" cy="70" r="7" fill="#ffd9a8"/>'
+      +'<g class="pet-eye"><circle cx="88" cy="112" r="3.4" fill="#5b3a29"/><circle cx="112" cy="112" r="3.4" fill="#5b3a29"/></g>'
+      +'<path d="M92 124 Q100 131 108 124" stroke="#5b3a29" stroke-width="3" fill="none" stroke-linecap="round"/>'
+      +'<ellipse cx="76" cy="121" rx="6" ry="4" fill="#ffb3c1"/><ellipse cx="124" cy="121" rx="6" ry="4" fill="#ffb3c1"/></g>'
+      +'<path class="twinkle" d="M40 52 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3Z" fill="#ffd35c"/>'
+      +'<path class="twinkle" style="animation-delay:-1.1s" d="M162 66 l2.6 7 7 2.6 -7 2.6 -2.6 7 -2.6 -7 -7 -2.6 7 -2.6Z" fill="#ff8fab"/>'
+      +'<text x="100" y="196" text-anchor="middle" font-size="15" font-weight="700" fill="#4d7282">?</text></svg>';
+  }
+  var lvl=Math.min(10,Math.max(1,level||1));
+  var pal=(PET_PALETTES[type]||PET_PALETTES.cat)[lvl-1];
+  var fur=pal[0],dark=pal[1],cream=pal[2],accent=pal[3];
+  var grow=[0.60,0.68,0.76,0.82,0.88,0.93,0.98,1.02,1.05,1.08][lvl-1];
+  var growX=grow*(type==="dino"&&lvl>=6?1.10:1);
+  var has=function(id){return equipped.indexOf(id)>=0;};
+  var silhouette=!!opts.silhouette;
+  var g="";
+  if(!silhouette){
+    if(lvl>=10){
+      g+='<g class="pet-aura-pulse" opacity="0.85">';
+      for(var r=0;r<12;r++){var a=r*30*Math.PI/180;
+        g+='<path d="M'+(100+Math.cos(a)*62).toFixed(1)+' '+(102+Math.sin(a)*62).toFixed(1)+' L'+(100+Math.cos(a+0.10)*96).toFixed(1)+' '+(102+Math.sin(a+0.10)*96).toFixed(1)+' L'+(100+Math.cos(a-0.10)*96).toFixed(1)+' '+(102+Math.sin(a-0.10)*96).toFixed(1)+'Z" fill="#ffe9a8" opacity="0.75"/>';}
+      g+="</g>";
+    }
+    if(lvl>=4)g+='<circle class="pet-aura-pulse" cx="100" cy="104" r="'+(66+lvl*3)+'" fill="'+accent+'" opacity="'+(0.14+lvl*0.018)+'"/>';
+    if(lvl>=6)g+='<circle class="pet-aura-pulse" cx="100" cy="104" r="90" fill="none" stroke="'+accent+'" stroke-width="3" stroke-dasharray="7 9" opacity="0.8"/>';
+    if(lvl>=9)g+='<circle cx="100" cy="104" r="79" fill="none" stroke="#ffd93d" stroke-width="2.5" stroke-dasharray="3 7" opacity="0.85"/>';
+    if(lvl>=7)g+='<g opacity="0.75"><ellipse cx="100" cy="182" rx="76" ry="14" fill="none" stroke="'+accent+'" stroke-width="3" stroke-dasharray="9 6"/><ellipse cx="100" cy="182" rx="56" ry="10" fill="none" stroke="#ffd93d" stroke-width="2" stroke-dasharray="4 6"/></g>';
+    else g+='<ellipse cx="100" cy="180" rx="54" ry="10" fill="#000" opacity="0.12"/>';
+  }else{
+    g+='<ellipse cx="100" cy="182" rx="60" ry="11" fill="#000" opacity="0.18"/>';
+  }
+  var body="";
+  /* 背後：披風／翅膀／鬃毛／背帆 */
+  if(type==="cat"&&lvl>=7)body+='<path d="M52 84 Q22 140 40 178 L78 164 Q58 120 66 88Z" fill="#4a4a9e" opacity="0.92"/><path d="M148 84 Q178 140 160 178 L122 164 Q142 120 134 88Z" fill="#4a4a9e" opacity="0.92"/><circle cx="48" cy="140" r="3.5" fill="#ffe27a"/><circle cx="152" cy="132" r="3.5" fill="#ffe27a"/><circle cx="58" cy="112" r="2.6" fill="#fff"/>';
+  if(type==="dog"&&lvl>=6){var cape=lvl>=9?"#2f6fb4":"#b83a2a";
+    body+='<path d="M50 82 Q18 142 38 180 L80 166 Q58 118 66 86Z" fill="'+cape+'"/><path d="M150 82 Q182 142 162 180 L120 166 Q142 118 134 86Z" fill="'+cape+'"/>';}
+  if(has("maple-cape"))body+='<path d="M52 84 Q20 142 40 180 L80 166 Q58 118 66 88Z" fill="#d94f3d"/><path d="M148 84 Q180 142 160 180 L120 166 Q142 118 134 88Z" fill="#e86a2e"/><path d="M46 128 l6 10 -11 1 8 7 -12 3 10 6 -8 8 13 -2 -2 12 8 -10 7 10 -1 -13 13 2 -8 -8 10 -6 -12 -3 8 -7 -11 -1Z" fill="#ffb35c" transform="scale(0.55) translate(28 120)"/>';
+  if(type==="dino"&&lvl>=7)body+='<path d="M58 96 Q100 18 142 96 Q122 74 100 78 Q78 74 58 96Z" fill="'+dark+'" opacity="0.9"/><path d="M72 82 Q100 34 128 82" fill="none" stroke="'+accent+'" stroke-width="4"/>';
+  if(type==="dog"&&lvl>=5){
+    var maneR=54+(lvl-5)*5,pts=[];
+    for(var mi=0;mi<24;mi++){var ma=mi/24*Math.PI*2,mr=mi%2?maneR:maneR+13;
+      pts.push((100+Math.cos(ma)*mr).toFixed(1)+","+(94+Math.sin(ma)*mr*0.96).toFixed(1));}
+    body+='<polygon points="'+pts.join(" ")+'" fill="'+(lvl>=7?"#f07f1e":dark)+'" opacity="0.95"/>';
+    if(lvl>=7)body+='<path d="M52 60 Q40 34 58 22 Q56 44 70 52Z" fill="#ff8a3d"/><path d="M148 60 Q160 34 142 22 Q144 44 130 52Z" fill="#ff8a3d"/>';
+  }
+  var wingFill=null,wingStroke=null;
+  if(has("wings")){wingFill="#bfe9ff";wingStroke="#2f9df4";}
+  else if(type==="cat"&&lvl>=8){wingFill="#c9b8ff";wingStroke="#7e6bd9";}
+  else if(type==="dog"&&lvl>=9){wingFill=lvl>=10?"#ffd9a8":"#eaf7ff";wingStroke=lvl>=10?"#ff8a3d":"#4a9fd9";}
+  else if(type==="dino"&&lvl>=9){wingFill="#7ec8f7";wingStroke="#2563a8";}
+  if(wingFill){
+    body+='<g class="pet-wing-left"><path d="M52 104 Q6 92 10 44 Q34 58 44 82 Q26 76 18 62 Q40 96 56 122Z" fill="'+wingFill+'" stroke="'+wingStroke+'" stroke-width="3.5" stroke-linejoin="round"/></g>'
+         +'<g class="pet-wing-right"><path d="M148 104 Q194 92 190 44 Q166 58 156 82 Q174 76 182 62 Q160 96 144 122Z" fill="'+wingFill+'" stroke="'+wingStroke+'" stroke-width="3.5" stroke-linejoin="round"/></g>';
+  }
+  /* 尾巴 */
+  if(type==="cat"){
+    var tails=1+(lvl>=7?1:0)+(lvl>=9?1:0);
+    for(var ti=0;ti<tails;ti++){
+      var tx=52-ti*13,ty=150-ti*8;
+      body+='<g class="pet-tail" style="animation-delay:'+(-ti*0.4)+'s"><path d="M'+tx+' '+ty+' Q'+(tx-30)+' '+(ty-8)+' '+(tx-20)+' '+(ty-44-ti*8)+'" fill="none" stroke="'+fur+'" stroke-width="'+(11+ti*2)+'" stroke-linecap="round"/>'
+        +(lvl>=2?'<path d="M'+(tx-24)+' '+(ty-26)+' l12 5M'+(tx-21)+' '+(ty-38)+' l11 4" stroke="'+dark+'" stroke-width="4" stroke-linecap="round"/>':"")
+        +(lvl>=10?'<path d="M'+(tx-28)+' '+(ty-58)+' a11 11 0 1 0 8 15 a8.5 8.5 0 1 1 -8 -15Z" fill="#ffd93d"/>':"")+'</g>';
+    }
+  }else if(type==="dog"){
+    body+='<g class="pet-tail"><path d="M52 150 Q22 140 32 '+(lvl>=7?96:112)+'" fill="none" stroke="'+(lvl>=7?"#f07f1e":fur)+'" stroke-width="12" stroke-linecap="round"/>'
+      +(lvl>=7?'<path d="M32 96 Q20 76 36 64 Q34 84 46 90Z" fill="#ff8a3d"/><path d="M36 88 Q30 74 40 66" fill="none" stroke="#ffd93d" stroke-width="4" stroke-linecap="round"/>':"")+'</g>';
+  }else{
+    body+='<g class="pet-tail"><path d="M146 154 Q188 150 186 116 Q168 134 144 130Z" fill="'+fur+'"/>'
+      +(lvl>=5?'<path d="M184 118 L198 96 L188 132Z" fill="'+accent+'" stroke="'+dark+'" stroke-width="2.5" stroke-linejoin="round"/>':"")+'</g>';
+  }
+  /* 耳朵／角／背板（身體後） */
+  if(type==="cat"){
+    body+='<g class="pet-ear-left"><path d="M58 64 L48 22 L88 44Z" fill="'+fur+'"/><path d="M60 56 L55 34 L78 47Z" fill="#ffb3c6"/>'
+      +(lvl>=3?'<path d="M50 24 Q40 8 34 6 Q46 20 46 30Z" fill="'+dark+'"/>':"")+'</g>'
+      +'<g class="pet-ear-right"><path d="M142 64 L152 22 L112 44Z" fill="'+fur+'"/><path d="M140 56 L145 34 L122 47Z" fill="#ffb3c6"/>'
+      +(lvl>=3?'<path d="M150 24 Q160 8 166 6 Q154 20 154 30Z" fill="'+dark+'"/>':"")+'</g>';
+    if(lvl>=5)body+='<path d="M46 84 L28 104 L48 108 L34 128 L56 124Z" fill="'+fur+'"/><path d="M154 84 L172 104 L152 108 L166 128 L144 124Z" fill="'+fur+'"/>';
+  }else if(type==="dog"){
+    body+='<g class="pet-ear-left"><ellipse cx="44" cy="84" rx="17" ry="'+(30+lvl)+'" fill="'+dark+'" transform="rotate(14 44 84)"/></g>'
+         +'<g class="pet-ear-right"><ellipse cx="156" cy="84" rx="17" ry="'+(30+lvl)+'" fill="'+dark+'" transform="rotate(-14 156 84)"/></g>';
+  }else{
+    var plates=3+Math.floor(lvl/2);
+    for(var pi=0;pi<plates;pi++){var px=62+pi*(76/Math.max(1,plates-1)),ph=16+lvl*1.6;
+      body+='<path d="M'+(px-11)+' 52 L'+px+' '+(52-ph)+' L'+(px+11)+' 52Z" fill="'+dark+'"/>';}
+    if(lvl>=3)body+='<g class="pet-crest"><path d="M100 44 L88 16 L100 30 L112 16Z" fill="'+accent+'" stroke="'+dark+'" stroke-width="2.5" stroke-linejoin="round"/></g>';
+    if(lvl>=6)body+='<path d="M56 66 Q30 58 28 30 Q52 40 62 54Z" fill="'+(lvl>=10?"#ffc93c":"#e8dcc0")+'" stroke="'+dark+'" stroke-width="3"/><path d="M144 66 Q170 58 172 30 Q148 40 138 54Z" fill="'+(lvl>=10?"#ffc93c":"#e8dcc0")+'" stroke="'+dark+'" stroke-width="3"/>';
+  }
+  /* 身體 */
+  body+='<ellipse cx="100" cy="112" rx="56" ry="58" fill="'+fur+'"/>';
+  if(type==="dino"&&lvl>=6)body+='<path d="M52 92 Q100 70 148 92 L142 128 Q100 112 58 128Z" fill="'+dark+'" opacity="0.55"/>';
+  if(type==="dog"&&lvl>=8)body+='<path d="M64 116 L100 100 L136 116 L128 152 L100 162 L72 152Z" fill="#b9c9d6" stroke="#7d97ab" stroke-width="3.5" stroke-linejoin="round"/><circle cx="100" cy="128" r="10" fill="#e8f2fa" stroke="#7d97ab" stroke-width="3"/><path d="M100 120 l3 6 6 1 -4.5 4 1 6.5 -5.5 -3 -5.5 3 1 -6.5 -4.5 -4 6 -1Z" fill="#ffb800"/>';
+  body+='<ellipse cx="100" cy="134" rx="33" ry="33" fill="'+cream+'"/>';
+  if(type==="cat"&&lvl>=3)body+='<path d="M76 118 L88 132 L96 120 L104 132 L112 120 L124 118 L116 142 Q100 150 84 142Z" fill="'+cream+'"/>';
+  if(type==="dog"&&lvl>=3)body+='<path d="M70 112 L84 128 L94 114 L104 128 L114 114 L130 112 L120 140 Q100 150 80 140Z" fill="'+cream+'"/>';
+  if(type==="cat"&&lvl>=6)body+='<ellipse cx="100" cy="116" rx="42" ry="18" fill="'+cream+'" opacity="0.85"/>';
+  if(type==="dino")body+='<path d="M80 120 h40M82 136 h36M86 152 h28" stroke="'+dark+'" stroke-width="4" stroke-linecap="round" opacity="0.5"/>';
+  if(type==="dino"&&lvl>=8)body+='<path d="M62 92 l14 12 -10 10 16 8M138 88 l-12 14 10 8 -14 10M84 66 l8 12 -6 10" fill="none" stroke="#ff8a3d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 92 l14 12 -10 10 16 8" fill="none" stroke="#ffd93d" stroke-width="1.8" stroke-linecap="round"/>';
+  if(type==="cat"&&lvl>=2&&lvl<=4)body+='<path d="M84 60 q4 10 0 18M100 57 q4 10 0 18M116 60 q-4 10 0 18" stroke="'+dark+'" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  if(type==="dog"&&lvl>=2)body+='<ellipse cx="79" cy="92" rx="17" ry="15" fill="'+dark+'" opacity="0.75"/>';
+  /* 額頭印記 */
+  if(type==="cat"&&lvl>=4)body+='<path d="M106 52 a13 13 0 1 0 6 18 a10 10 0 1 1 -6 -18Z" fill="#ffd93d"/>';
+  if(type==="cat"&&lvl>=9)body+='<path d="M100 70 l8 10 -8 12 -8 -12Z" fill="#7ec8f7" stroke="#fff" stroke-width="2"/>';
+  if(type==="dog"&&lvl===4)body+='<path d="M100 52 l3.5 7.5 8 1 -6 5.5 1.5 8 -7 -4 -7 4 1.5 -8 -6 -5.5 8 -1Z" fill="#ffd93d"/>';
+  if(type==="dog"&&lvl>=6)body+='<path d="M104 48 L92 70 h9 L94 86 L112 62 h-10Z" fill="#ffe27a" stroke="#d98a1f" stroke-width="1.8" stroke-linejoin="round"/>';
+  if(type==="dino"&&lvl>=4)body+='<path d="M100 52 l9 12 -9 14 -9 -14Z" fill="'+accent+'" stroke="#fff" stroke-width="2"/>';
+  /* 臉 */
+  var eyeR=lvl<=2?8.5:lvl<=5?7.5:6.8;
+  if(type==="dog")body+='<ellipse cx="100" cy="106" rx="26" ry="19" fill="'+cream+'"/>';
+  body+='<g class="pet-eye"><circle cx="79" cy="94" r="'+eyeR+'" fill="#243447"/><circle cx="121" cy="94" r="'+eyeR+'" fill="#243447"/>'
+    +'<circle cx="'+(79+eyeR*0.35)+'" cy="'+(94-eyeR*0.35)+'" r="'+(eyeR*0.34)+'" fill="#fff"/><circle cx="'+(121+eyeR*0.35)+'" cy="'+(94-eyeR*0.35)+'" r="'+(eyeR*0.34)+'" fill="#fff"/></g>';
+  if(type==="dino"&&lvl>=5)body+='<path d="M66 80 L90 88M134 80 L110 88" stroke="'+dark+'" stroke-width="6" stroke-linecap="round"/>';
+  var cheekO=lvl<=2?0.9:lvl<=4?0.65:lvl<=6?0.4:0.18;
+  body+='<ellipse cx="61" cy="111" rx="10" ry="6" fill="#ffb3c6" opacity="'+cheekO+'"/><ellipse cx="139" cy="111" rx="10" ry="6" fill="#ffb3c6" opacity="'+cheekO+'"/>';
+  if(type==="dog"){
+    body+='<ellipse cx="100" cy="100" rx="9" ry="7" fill="#243447"/><path d="M100 107 q0 9 -11 8M100 107 q0 9 11 8" stroke="#243447" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
+    if(lvl<=6)body+='<path d="M92 119 q8 12 16 0 q-2 14 -8 14 q-6 0 -8 -14Z" fill="#ff8fab"/>';
+    else body+='<path d="M86 122 q14 8 28 0" stroke="#243447" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
+  }else if(type==="cat"){
+    body+='<path d="M94 105 h12 l-6 7Z" fill="#ff5d8f"/><path d="M100 112 q0 8 -10 7M100 112 q0 8 10 7" stroke="#243447" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+      +'<path d="M38 102 h27M40 115 l25 -5M162 102 h-27M160 115 l-25 -5" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>';
+  }else{
+    body+='<circle cx="92" cy="101" r="2.8" fill="'+dark+'"/><circle cx="108" cy="101" r="2.8" fill="'+dark+'"/>'
+      +'<path d="M82 110 q18 '+(lvl>=5?18:14)+' 36 0 q-3 18 -18 18 q-15 0 -18 -18Z" fill="#7a3b2e"/>'
+      +'<path d="M88 114 l4 '+(lvl>=3?9:7)+' 4 -'+(lvl>=3?9:7)+'M104 114 l4 '+(lvl>=3?9:7)+' 4 -'+(lvl>=3?9:7)+'" fill="#fff"/>';
+  }
+  /* 腳／爪 */
+  body+='<ellipse cx="71" cy="169" rx="17" ry="9" fill="'+fur+'"/><ellipse cx="129" cy="169" rx="17" ry="9" fill="'+fur+'"/>';
+  if(type==="dino"&&lvl>=3)body+='<path d="M58 174 l-7 6M72 176 l-3 8M142 174 l7 6M128 176 l3 8" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>';
+  /* 項圈／領巾／圍巾（進化自帶） */
+  if((type==="cat"||type==="dog")&&lvl===2)body+='<path d="M66 126 q34 14 68 0 l-3 12 q-31 11 -62 0Z" fill="#d94f3d"/><circle cx="100" cy="140" r="7" fill="#ffd93d" stroke="#d98a1f" stroke-width="2"/>';
+  if(type==="dog"&&lvl>=3&&lvl<=5)body+='<path d="M62 124 q38 16 76 0 l-8 24 q-30 10 -60 0Z" fill="#35a0b5"/><path d="M126 140 q22 4 30 -10 q2 20 -14 26Z" fill="#2c8a9e"/>';
+  /* Lv.10 光環皇冠／寶珠 */
+  if(lvl>=10){
+    body+='<ellipse cx="100" cy="26" rx="30" ry="9" fill="none" stroke="#ffd93d" stroke-width="5" opacity="0.95"/>';
+    if(type==="dino")body+='<circle cx="100" cy="44" r="13" fill="#7ec8f7" stroke="#ffd93d" stroke-width="3.5"/><path d="M92 38 q8 -7 16 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>';
+    else body+='<path d="M76 46 L70 18 L92 34 L100 12 L108 34 L130 18 L124 46Z" fill="#ffd93d" stroke="#ffb800" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="36" r="5.5" fill="#ff5d8f"/>';
+    body+='<circle cx="34" cy="70" r="6" fill="#ffe27a"/><circle cx="166" cy="70" r="6" fill="#ffe27a"/><circle cx="28" cy="128" r="4.5" fill="#c9b8ff"/><circle cx="172" cy="128" r="4.5" fill="#c9b8ff"/>';
+  }
+  /* 商店飾品 */
+  if(has("scarf"))body+='<path d="M58 128 q42 18 84 0 l-4 17 q-38 14 -76 0Z" fill="#ff5d8f"/><rect x="122" y="140" width="15" height="34" rx="6" fill="#ff5d8f"/><path d="M122 162 h15M122 169 h15" stroke="#fff" stroke-width="3"/>';
+  else if(has("bowtie"))body+='<path d="M100 134 L72 120 v28Z" fill="#2f9df4"/><path d="M100 134 L128 120 v28Z" fill="#2f9df4"/><circle cx="100" cy="134" r="8" fill="#173a5e"/>';
+  if(has("red-envelope"))body+='<path d="M84 122 L100 140 L116 122" fill="none" stroke="#d98a1f" stroke-width="3"/><rect x="84" y="138" width="32" height="42" rx="5" fill="#d94f3d" stroke="#b83a2a" stroke-width="2.5"/><circle cx="100" cy="156" r="10" fill="#ffd93d"/><text x="100" y="162" text-anchor="middle" font-size="13" font-weight="900" fill="#b83a2a">福</text>';
+  if(has("sachet"))body+='<path d="M84 122 L100 140 L116 122" fill="none" stroke="#0f6b66" stroke-width="3"/><path d="M100 138 q20 8 16 26 q-3 16 -16 16 q-13 0 -16 -16 q-4 -18 16 -26Z" fill="#35b26f" stroke="#1e7a38" stroke-width="2.5"/><path d="M88 152 q12 8 24 0" fill="none" stroke="#ffd93d" stroke-width="3"/><path d="M100 180 v12M94 186 l6 8 6 -8" stroke="#d94f3d" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  if(has("glasses"))body+='<circle cx="79" cy="94" r="17" fill="rgba(191,233,255,.35)" stroke="#243447" stroke-width="4"/><circle cx="121" cy="94" r="17" fill="rgba(191,233,255,.35)" stroke="#243447" stroke-width="4"/><path d="M96 94 h8" stroke="#243447" stroke-width="4"/>';
+  if(has("bunny-ears"))body+='<g class="pet-ear-left"><ellipse cx="72" cy="24" rx="11" ry="30" fill="#fff" stroke="#e8c9d4" stroke-width="3" transform="rotate(-10 72 24)"/><ellipse cx="72" cy="28" rx="5" ry="20" fill="#ffb3c6" transform="rotate(-10 72 28)"/></g><g class="pet-ear-right"><ellipse cx="128" cy="24" rx="11" ry="30" fill="#fff" stroke="#e8c9d4" stroke-width="3" transform="rotate(10 128 24)"/><ellipse cx="128" cy="28" rx="5" ry="20" fill="#ffb3c6" transform="rotate(10 128 28)"/></g>';
+  if(has("sakura-clip"))body+='<g transform="translate(140 58)"><circle cx="0" cy="-9" r="8" fill="#ffb3d1"/><circle cx="9" cy="-3" r="8" fill="#ffc7dd"/><circle cx="6" cy="8" r="8" fill="#ffb3d1"/><circle cx="-6" cy="8" r="8" fill="#ffc7dd"/><circle cx="-9" cy="-3" r="8" fill="#ffb3d1"/><circle cx="0" cy="0" r="4.5" fill="#ffd93d"/></g>';
+  /* 一次一頂帽子，皇冠優先 */
+  if(has("crown"))body+='<path d="M66 54 L60 18 L86 38 L100 10 L114 38 L140 18 L134 54Z" fill="#ffd93d" stroke="#ffb800" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="41" r="6" fill="#ff5d8f"/><circle cx="76" cy="45" r="4.5" fill="#2f9df4"/><circle cx="124" cy="45" r="4.5" fill="#35b26f"/>';
+  else if(has("santa-hat"))body+='<path d="M58 62 Q66 18 116 16 Q150 16 146 44 Q168 38 164 58 Q120 44 58 62Z" fill="#d94f3d"/><rect x="54" y="56" width="94" height="15" rx="7" fill="#fff"/><circle cx="162" cy="62" r="11" fill="#fff"/>';
+  else if(has("wizard-hat"))body+='<path d="M100 2 L132 62 L68 62Z" fill="#5b4a8a"/><path d="M100 2 Q124 22 118 40 Q106 26 96 34Z" fill="#7e6bd9"/><ellipse cx="100" cy="64" rx="48" ry="10" fill="#463a73"/><path d="M92 34 l2.5 5 5.5.8 -4 3.8 1 5.4 -5 -2.6 -5 2.6 1 -5.4 -4 -3.8 5.5 -.8Z" fill="#ffd93d"/><circle cx="112" cy="50" r="3.5" fill="#ffd93d"/>';
+  else if(has("snow-hat"))body+='<path d="M54 64 a47 42 0 0 1 92 0Z" fill="#7ec8f7"/><rect x="50" y="58" width="100" height="16" rx="8" fill="#fff"/><circle cx="100" cy="22" r="11" fill="#fff"/><path d="M100 40 v14M93 47 h14M95 42 l10 10M105 42 l-10 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>';
+  else if(has("beach-hat"))body+='<ellipse cx="100" cy="62" rx="62" ry="14" fill="#f2d492" stroke="#d9b96a" stroke-width="3"/><path d="M66 60 a36 30 0 0 1 68 0Z" fill="#f7e3ae" stroke="#d9b96a" stroke-width="3"/><path d="M66 56 q34 10 68 0 l0 8 q-34 9 -68 0Z" fill="#35b5a8"/><circle cx="132" cy="58" r="7" fill="#ffb3c6"/>';
+  else if(has("cap"))body+='<path d="M56 66 a46 40 0 0 1 88 0Z" fill="#35b26f"/><path d="M118 62 q44 -6 52 10 q-26 8 -52 2Z" fill="#2c9459"/><circle cx="100" cy="30" r="7" fill="#ffb800"/>';
+  if(lvl<=2&&!silhouette)body+='<path class="heart-float" d="M34 66 q-8 -12 -18 -5 q-9 7 0 16 l18 14 18 -14 q9 -9 0 -16 q-10 -7 -18 5Z" fill="#ff8fab" transform="scale(0.62) translate(14 30)"/>';
+  g+='<g transform="translate(100 178) scale('+growX.toFixed(3)+' '+grow.toFixed(3)+') translate(-100 -178)">'
+    +'<g class="pet-breathe'+(silhouette?" pet-silhouette-body":"")+'">'+body+'</g></g>';
+  if(!silhouette&&lvl>=4){
+    var sp=[[24,42],[176,36],[18,142],[184,134],[100,12],[30,96],[172,92]];
+    sp.forEach(function(pt,i){if(i<2+Math.floor(lvl/2))
+      g+='<path class="twinkle" style="animation-delay:'+(-i*0.37)+'s" d="M'+pt[0]+' '+(pt[1]-10)+' l2.8 7.2 7.2 2.8 -7.2 2.8 -2.8 7.2 -2.8 -7.2 -7.2 -2.8 7.2 -2.8Z" fill="#ffd93d"/>';});
+  }
+  if(opts.celebrating&&!silhouette){
+    g+='<g class="pet-level-burst">';
+    for(var ci=0;ci<10;ci++){var ca=ci*36*Math.PI/180,cx=100+Math.cos(ca)*84,cy=102+Math.sin(ca)*84;
+      g+='<path d="M'+cx.toFixed(1)+' '+(cy-11).toFixed(1)+' l3.2 7.8 7.8 3.2 -7.8 3.2 -3.2 7.8 -3.2 -7.8 -7.8 -3.2 7.8 -3.2Z" fill="'+["#ffd93d","#ff8fab","#7ec8f7"][ci%3]+'"/>';}
+    g+="</g>";
+  }
+  if(silhouette)g+='<text x="100" y="122" text-anchor="middle" font-size="64" font-weight="900" fill="#ffc93c" stroke="#8a5a00" stroke-width="2">?</text>';
+  var label=silhouette?PET_LABEL[type]+" Lv.10 傳說剪影，尚未揭曉":PET_LABEL[type]+" Lv."+lvl+" "+PET_EVO[type][lvl-1];
+  return '<svg class="pet-figure" viewBox="0 0 200 200" width="'+sz+'" height="'+sz+'" role="img" aria-label="'+esc(label)+'">'+g+"</svg>";
+}
+/* 學園主圖裝飾場景：裝備的季節／節日／圖鑑裝飾出現在主圖上 */
+function decorOverlaySVG(equipped){
+  var has=function(id){return equipped.indexOf(id)>=0;};
+  var s="";
+  function falling(kind,color,n){
+    var out="";
+    for(var i=0;i<n;i++){
+      var x=60+i*(780/Math.max(1,n-1))+(i%3)*18,y=40+(i%4)*46;
+      var shape=kind==="snow"?'<circle cx="0" cy="0" r="9" fill="#fff" opacity="0.95"/>'
+        :kind==="leaf"?'<path d="M0 -14 Q14 0 0 16 Q-14 0 0 -14Z" fill="'+color+'"/>'
+        :'<circle cx="0" cy="-8" r="8" fill="'+color+'"/><circle cx="8" cy="2" r="8" fill="'+color+'"/><circle cx="-8" cy="2" r="8" fill="'+color+'"/>';
+      out+='<g class="decor-fall" style="animation-delay:'+(-i*0.63)+'s" transform="translate('+x+' '+y+')">'+shape+'</g>';
+    }
+    return out;
+  }
+  if(has("rainbow"))s+='<path d="M90 760 A360 360 0 0 1 810 760" fill="none" stroke="#ff5d5d" stroke-width="26" opacity="0.75"/><path d="M122 760 A328 328 0 0 1 778 760" fill="none" stroke="#ffb35c" stroke-width="24" opacity="0.75"/><path d="M152 760 A298 298 0 0 1 748 760" fill="none" stroke="#ffd93d" stroke-width="24" opacity="0.75"/><path d="M182 760 A268 268 0 0 1 718 760" fill="none" stroke="#57c46a" stroke-width="24" opacity="0.7"/><path d="M212 760 A238 238 0 0 1 688 760" fill="none" stroke="#4a9fd9" stroke-width="24" opacity="0.7"/>';
+  if(has("full-moon"))s+='<circle cx="748" cy="138" r="86" fill="#fff3c4"/><circle cx="748" cy="138" r="86" fill="none" stroke="#ffd93d" stroke-width="6"/><circle cx="716" cy="112" r="13" fill="#f2dfa0"/><circle cx="772" cy="162" r="10" fill="#f2dfa0"/><g fill="#8a7a52"><ellipse cx="738" cy="168" rx="20" ry="24"/><circle cx="738" cy="138" r="14"/><ellipse cx="726" cy="108" rx="6" ry="20" transform="rotate(-12 726 108)"/><ellipse cx="750" cy="108" rx="6" ry="20" transform="rotate(12 750 108)"/></g>';
+  if(has("lanterns")){
+    s+='<path d="M20 70 Q450 140 880 70" fill="none" stroke="#8a5a2b" stroke-width="5"/>';
+    for(var li=0;li<7;li++){var lx=90+li*120,ly=88+Math.sin(li/6*Math.PI)*34;
+      s+='<g transform="translate('+lx+' '+ly+')"><line x1="0" y1="-26" x2="0" y2="-6" stroke="#8a5a2b" stroke-width="4"/><ellipse cx="0" cy="26" rx="34" ry="40" fill="#d94f3d"/><ellipse cx="0" cy="26" rx="20" ry="40" fill="#e86a4e"/><rect x="-14" y="-16" width="28" height="10" rx="3" fill="#ffd93d"/><rect x="-14" y="60" width="28" height="10" rx="3" fill="#ffd93d"/><text x="0" y="38" text-anchor="middle" font-size="30" font-weight="900" fill="#ffd93d">福</text><path d="M0 70 v34M-8 78 v24M8 78 v24" stroke="#ffd93d" stroke-width="4" stroke-linecap="round"/></g>';}
+  }
+  if(has("sakura-trees")){
+    [86,814].forEach(function(tx){
+      s+='<path d="M'+tx+' 880 Q'+(tx-14)+' 660 '+(tx+8)+' 540" fill="none" stroke="#7a4a35" stroke-width="30" stroke-linecap="round"/>'
+        +'<circle cx="'+tx+'" cy="470" r="104" fill="#ffb3d1" opacity="0.94"/><circle cx="'+(tx-66)+'" cy="530" r="72" fill="#ffc7dd"/><circle cx="'+(tx+66)+'" cy="530" r="72" fill="#ff9fc4"/><circle cx="'+tx+'" cy="560" r="78" fill="#ffb3d1"/>';
+    });
+    s+=falling("petal","#ffb3d1",9);
+  }
+  if(has("maple-path")){
+    s+='<path d="M330 900 L430 660 L500 660 L600 900Z" fill="#e8a56b" opacity="0.9"/><path d="M380 900 L452 660M545 900 L482 660" stroke="#c97b4a" stroke-width="7"/>';
+    [80,820].forEach(function(tx){
+      s+='<path d="M'+tx+' 880 Q'+tx+' 700 '+(tx+6)+' 590" fill="none" stroke="#7a4a35" stroke-width="26" stroke-linecap="round"/>'
+        +'<circle cx="'+tx+'" cy="520" r="92" fill="#e86a2e" opacity="0.95"/><circle cx="'+(tx-58)+'" cy="578" r="62" fill="#d94f3d"/><circle cx="'+(tx+58)+'" cy="578" r="62" fill="#f09a2e"/>';
+    });
+    s+=falling("leaf","#e86a2e",9);
+  }
+  if(has("snowfall")){
+    s+='<path d="M0 820 Q220 780 450 818 Q680 854 900 812 L900 900 L0 900Z" fill="#ffffff" opacity="0.96"/>';
+    s+=falling("snow","#fff",11);
+  }
+  if(has("beach")){
+    s+='<path d="M0 806 Q300 766 900 806 L900 900 L0 900Z" fill="#f7e3ae"/>'
+      +'<path d="M0 792 Q90 758 180 792 Q270 826 360 792 Q450 758 540 792 Q630 826 720 792 Q810 758 900 792 L900 838 Q810 804 720 838 Q630 872 540 838 Q450 804 360 838 Q270 872 180 838 Q90 804 0 838Z" fill="#4ab8d9" opacity="0.92"/>'
+      +'<path d="M0 792 Q90 758 180 792 Q270 826 360 792 Q450 758 540 792 Q630 826 720 792 Q810 758 900 792" fill="none" stroke="#fff" stroke-width="9"/>';
+  }
+  if(has("christmas-tree")){
+    s+='<g transform="translate(788 470)"><rect x="-16" y="300" width="32" height="66" fill="#7a4a35"/>'
+      +'<path d="M0 0 L92 150 L-92 150Z" fill="#1e7a38"/><path d="M0 92 L116 268 L-116 268Z" fill="#259a48"/><path d="M0 196 L138 360 L-138 360Z" fill="#1e7a38"/>'
+      +'<path d="M0 -52 l11 24 26 3 -19 18 5 26 -23 -13 -23 13 5 -26 -19 -18 26 -3Z" fill="#ffd93d"/>'
+      +'<circle cx="-44" cy="140" r="13" fill="#ff5d5d"/><circle cx="38" cy="118" r="13" fill="#ffd93d"/><circle cx="-70" cy="238" r="14" fill="#4a9fd9"/><circle cx="62" cy="226" r="14" fill="#ff8fab"/><circle cx="-30" cy="318" r="15" fill="#ffd93d"/><circle cx="76" cy="316" r="15" fill="#ff5d5d"/><circle cx="0" cy="272" r="13" fill="#fff"/></g>';
+  }
+  if(has("pumpkin-lanterns")){
+    [110,250,650,790].forEach(function(px,i){
+      var py=806+(i%2)*26;
+      s+='<g transform="translate('+px+' '+py+')"><ellipse cx="0" cy="0" rx="62" ry="50" fill="#f07f1e"/><ellipse cx="0" cy="0" rx="38" ry="50" fill="#f59a3c"/><path d="M-6 -50 Q0 -72 18 -74" fill="none" stroke="#1e7a38" stroke-width="10" stroke-linecap="round"/>'
+        +'<path d="M-34 -12 L-16 -26 L-12 -4Z" fill="#5c2e0e"/><path d="M34 -12 L16 -26 L12 -4Z" fill="#5c2e0e"/>'
+        +'<path d="M-36 16 Q-18 34 0 20 Q18 34 36 16 L26 34 Q0 46 -26 34Z" fill="#5c2e0e"/><circle cx="0" cy="4" r="6" fill="#ffd93d"/></g>';
+    });
+  }
+  if(has("dragon-boat")){
+    s+='<g transform="translate(450 806)"><path d="M-260 0 Q0 74 260 0 L214 58 Q0 104 -214 58Z" fill="#b83a2a"/><path d="M-260 0 Q0 74 260 0" fill="none" stroke="#ffd93d" stroke-width="10"/>'
+      +'<path d="M252 -6 Q316 -52 300 -104 Q348 -78 330 -28 Q356 -44 344 6 Q300 34 252 22Z" fill="#1e7a38"/><circle cx="306" cy="-56" r="10" fill="#fff"/><circle cx="309" cy="-56" r="5" fill="#243447"/><path d="M282 -92 L262 -128 M306 -96 L300 -136" stroke="#ffd93d" stroke-width="8" stroke-linecap="round"/>'
+      +'<path d="M-252 -4 Q-306 -40 -292 -84 Q-258 -52 -238 -20Z" fill="#259a48"/>'
+      +'<circle cx="0" cy="-26" r="34" fill="#d94f3d" stroke="#ffd93d" stroke-width="7"/><circle cx="0" cy="-26" r="9" fill="#ffd93d"/>'
+      +'<path d="M-150 8 l-34 52M-80 22 l-26 50M90 22 l26 50M160 8 l34 52" stroke="#8a5a2b" stroke-width="11" stroke-linecap="round"/></g>';
+  }
+  if(has("flag"))s+='<g transform="translate(450 560)"><rect x="-6" y="0" width="12" height="300" fill="#8a5a2b"/><path d="M6 8 Q86 -18 150 14 Q86 44 6 66Z" fill="#ff5d8f"/><circle cx="0" cy="-8" r="13" fill="#ffd93d"/><text x="66" y="42" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">學</text></g>';
+  if(has("flowers")){
+    s+='<path d="M0 862 Q450 820 900 862 L900 900 L0 900Z" fill="#57c46a" opacity="0.9"/>';
+    var cols=["#ff5d8f","#ffd93d","#ff8a3d","#c9b8ff","#fff"];
+    for(var fi=0;fi<16;fi++){var fx=36+fi*54,fy=856+(fi%3)*14;
+      s+='<g transform="translate('+fx+' '+fy+')"><line x1="0" y1="16" x2="0" y2="34" stroke="#1e7a38" stroke-width="5"/>'
+        +'<circle cx="0" cy="-10" r="9" fill="'+cols[fi%5]+'"/><circle cx="10" cy="0" r="9" fill="'+cols[fi%5]+'"/><circle cx="-10" cy="0" r="9" fill="'+cols[fi%5]+'"/><circle cx="0" cy="2" r="5" fill="#ffd93d"/></g>';}
+  }
+  if(has("dex-cat-moon-garden")){
+    s+='<g transform="translate(150 640)"><path d="M-86 230 L-86 40 A86 86 0 0 1 86 40 L86 230" fill="none" stroke="#93a5e8" stroke-width="22"/><path d="M30 -58 a44 44 0 1 0 20 62 a34 34 0 1 1 -20 -62Z" fill="#ffd93d"/>'
+      +'<circle cx="-86" cy="120" r="9" fill="#ffe27a"/><circle cx="86" cy="90" r="9" fill="#ffe27a"/><circle cx="0" cy="-30" r="8" fill="#fff"/></g>'
+      +'<path d="M0 872 Q300 836 620 868 L620 900 L0 900Z" fill="#5d5bb0" opacity="0.55"/>';
+    for(var gi=0;gi<8;gi++)s+='<circle cx="'+(40+gi*72)+'" cy="'+(852+(gi%2)*20)+'" r="10" fill="'+["#c9b8ff","#ffe27a","#ffb3d1"][gi%3]+'"/>';
+  }
+  if(has("dex-dog-knight-plaza")){
+    [120,780].forEach(function(fx){
+      s+='<g transform="translate('+fx+' 560)"><rect x="-6" y="0" width="12" height="310" fill="#7a4a35"/><path d="M6 6 L128 34 L6 92Z" fill="#d94f3d"/><path d="M6 6 L128 34 L6 92" fill="none" stroke="#ffd93d" stroke-width="6"/></g>';
+    });
+    s+='<g transform="translate(450 770)"><path d="M0 -86 L74 -56 L74 34 Q74 96 0 124 Q-74 96 -74 34 L-74 -56Z" fill="#e8f2fa" stroke="#d98a1f" stroke-width="9"/><path d="M0 -56 L0 92M-52 -34 L52 -34" stroke="#d94f3d" stroke-width="15"/></g>';
+  }
+  if(has("dex-dino-sky-peak")){
+    s+='<path d="M560 900 L760 470 L900 900Z" fill="#7e97ab"/><path d="M700 596 L760 470 L824 596 L786 566 L760 592 L732 564Z" fill="#fff"/>'
+      +'<ellipse cx="700" cy="700" rx="150" ry="38" fill="#fff" opacity="0.9"/><ellipse cx="820" cy="770" rx="130" ry="34" fill="#fff" opacity="0.85"/>'
+      +'<circle cx="760" cy="420" r="34" fill="#7ec8f7" stroke="#ffd93d" stroke-width="8"/><path d="M740 404 q20 -16 40 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>';
+  }
+  if(has("dex-legendary-aurora-castle")){
+    s+='<path d="M0 120 Q240 30 470 110 Q700 190 900 80 L900 0 L0 0Z" fill="#57e6a9" opacity="0.38"/>'
+      +'<path d="M0 190 Q260 90 500 170 Q720 240 900 140 L900 60 Q680 160 470 90 Q240 20 0 100Z" fill="#7ec8f7" opacity="0.32"/>'
+      +'<path d="M0 260 Q300 160 560 230 Q760 282 900 210 L900 150 Q720 230 520 170 Q260 104 0 180Z" fill="#c9b8ff" opacity="0.28"/>'
+      +'<g transform="translate(450 618)"><rect x="-150" y="40" width="300" height="220" fill="#e8ecff" stroke="#93a5e8" stroke-width="7"/>'
+      +'<rect x="-206" y="-30" width="86" height="290" fill="#dfe4ff" stroke="#93a5e8" stroke-width="7"/><rect x="120" y="-30" width="86" height="290" fill="#dfe4ff" stroke="#93a5e8" stroke-width="7"/>'
+      +'<rect x="-52" y="-110" width="104" height="370" fill="#fff" stroke="#93a5e8" stroke-width="7"/>'
+      +'<path d="M-216 -30 L-163 -118 L-110 -30Z" fill="#7e6bd9"/><path d="M110 -30 L163 -118 L216 -30Z" fill="#7e6bd9"/><path d="M-64 -110 L0 -216 L64 -110Z" fill="#5d5bb0"/>'
+      +'<path d="M0 -216 L0 -262 L58 -244 L0 -226" fill="#ffd93d"/>'
+      +'<path d="M-42 260 L-42 150 A42 42 0 0 1 42 150 L42 260Z" fill="#5b4a8a"/>'
+      +'<rect x="-178" y="36" width="30" height="48" rx="14" fill="#ffd93d"/><rect x="148" y="36" width="30" height="48" rx="14" fill="#ffd93d"/><rect x="-16" y="-62" width="32" height="52" rx="15" fill="#ffd93d"/></g>';
+  }
+  if(!s)return"";
+  return '<svg class="decor-overlay" viewBox="0 0 900 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+s+"</svg>";
 }
 
 /* ---------------- 畫面狀態 ---------------- */
 var view="home", courseFilter={subject:"all",track:"all",q:"",grade:null};
 var quiz=null, wrongRun=null, parentUnlocked=false;
-var TABS=[["home","🏰 學園"],["courses","📚 課程"],["wrong","📝 錯題本"],["shop","🛍️ 商店"],["parent","🔐 家長"],["guide","🚀 上架 GitHub"]];
-function go(v){view=v;quiz=null;wrongRun=null;render();window.scrollTo(0,0);}
+var TABS=[["home","🏰 學園"],["courses","📚 課程"],["wrong","📝 錯題本"],["shop","🛍️ 商店"],["awards","🏆 成就"],["parent","🔐 家長"],["guide","🚀 上架 GitHub"]];
+function go(v){view=v;quiz=null;wrongRun=null;if(v!=="dex")dexStateUI.parentPreview=false;render();window.scrollTo(0,0);}
 function headerHTML(){
   var p=prof(),st=staminaOf(p),pct=Math.round(st.remaining/STAMINA_MAX*100);
   var h='<header class="top"><div class="logo"><img src="icon-192.png" alt="快樂學習學院圖示"><div><h1>快樂學習學院</h1><p>兩兄弟共用的學習學園・五間學院等你探索</p></div></div>';
   h+='<div class="switch" role="group" aria-label="切換孩子檔案">';
-  ["elder","younger"].forEach(function(id){var q=S.profiles[id];h+='<button type="button" class="pill'+(S.active===id?" on":"")+'" data-profile="'+id+'">'+esc(q.name)+'<small>小'+(q.grade===6?"六":"四")+"・Lv."+levelFromXp(q.xp)+"・"+q.points+" 點</small></button>";});
+  ["elder","younger"].forEach(function(id){var q=S.profiles[id],qg=profilePendingGate(q);h+='<button type="button" class="pill'+(S.active===id?" on":"")+'" data-profile="'+id+'">'+esc(q.name)+'<small>小'+(q.grade===6?"六":"四")+"・Lv."+profileLevel(q)+"・"+q.points+" 點"+(qg!==null?"・💎 可進化 Lv."+qg:"")+"</small></button>";});
   h+="</div></header>";
   h+='<div class="chips"><span class="chip">⭐ '+p.points+' 點</span>';
   h+='<span class="chip'+(st.remaining<=20&&!st.lifted?" low":"")+'">⚡ 體力 '+(st.lifted?"今日無限制":st.remaining+" / "+STAMINA_MAX)+'<span class="bar"><i style="width:'+(st.lifted?100:pct)+'%"></i></span></span>';
   h+='<span class="chip">🔥 連續打卡 '+p.streak+' 天</span>';
+  h+='<span class="chip">💎 碎片 ×'+p.gemFragments+'</span>';
   h+='<span class="chip" id="sync-chip">'+esc(fb.syncState)+"</span>";
   if(fb.user)h+='<button type="button" class="chip" id="btn-google-logout" style="border:0">登出</button>';
   else h+='<button type="button" class="chip" id="btn-google-login" style="border:0;background:linear-gradient(135deg,#2f9df4,#8b5cf6);color:#fff">🔐 用 Google 登入綁定進度</button>';
   h+="</div>";
-  h+='<nav class="tabs">'+TABS.map(function(t){return '<button type="button" data-tab="'+t[0]+'" class="'+(view===t[0]?"on":"")+'">'+t[1]+"</button>";}).join("")+"</nav>";
+  var awardsBadge=awardsClaimableCount(p),wrongBadge=Object.keys(p.wrong).length;
+  h+='<nav class="tabs">'+TABS.map(function(t){
+    var badge=t[0]==="awards"&&awardsBadge>0?'<span class="tab-badge">'+awardsBadge+'</span>'
+      :t[0]==="wrong"&&wrongBadge>0?'<span class="tab-badge">'+wrongBadge+'</span>':"";
+    var on=view===t[0]||(t[0]==="home"&&(view==="dex"||view==="collection"));
+    return '<button type="button" data-tab="'+t[0]+'" class="'+(on?"on":"")+'">'+t[1]+badge+"</button>";
+  }).join("")+"</nav>";
   return h;
 }
 function bindHeader(){
-  $all("[data-profile]").forEach(function(b){b.onclick=function(){S.active=b.getAttribute("data-profile");save();quiz=null;wrongRun=null;render();};});
+  $all("[data-profile]").forEach(function(b){b.onclick=function(){S.active=b.getAttribute("data-profile");save();quiz=null;wrongRun=null;if(view==="lesson"||view==="quiz"||view==="result")view="home";if(view==="dex"){var q=prof();dexStateUI.species=q.petType||dexStateUI.species;dexStateUI.selected=q.petType?profileLevel(q):10;}render();};});
   $all("[data-tab]").forEach(function(b){b.onclick=function(){go(b.getAttribute("data-tab"));};});
   var li=$("#btn-google-login");if(li)li.onclick=function(){googleLogin();};
   var lo=$("#btn-google-logout");if(lo)lo.onclick=function(){if(fb.auth)fb.auth.signOut();};
 }
+function petStageHTML(p,small,celebrating){
+  var lvl=profileLevel(p),pet=activePet(p);
+  var label=p.petType?(p.petName||PET_LABEL[p.petType]):"寵物蛋";
+  return '<button type="button" class="pet-stage'+(small?" small":"")+(celebrating?" pet-celebrating":"")+'" data-pet-stage aria-label="摸摸'+esc(label)+'，讓牠跳一下">'
+    +'<span class="pet-stage-inner">'+petSVG(p.petType,lvl,pet?pet.equipped:[],small?168:230,{celebrating:!!celebrating})+'</span>'
+    +(celebrating?'<span class="pet-speech" role="status">進化啦！Lv.'+lvl+'</span>':"")
+    +'</button>';
+}
+var petTapCount={};
+function bindPetStage(){
+  var stage=$("[data-pet-stage]");if(!stage)return;
+  var p=prof();
+  stage.onclick=function(){
+    var phrases={egg:["蛋裡有動靜…","快孵出來了嗎？","選一隻夥伴吧！"],
+      cat:["喵～好開心！","呼嚕呼嚕…","一起上課吧！","你摸到我了！"],
+      dog:["汪！最喜歡你了！","尾巴搖不停！","一起衝吧！","再摸一下嘛！"],
+      dino:["吼～我長大了！","一起冒險吧！","我超有精神！","再來一堂課！"]}[p.petType||"egg"];
+    var key=S.active+":"+(p.petType||"egg");
+    petTapCount[key]=(petTapCount[key]||0)+1;
+    stage.classList.remove("pet-reacting");void stage.offsetWidth;stage.classList.add("pet-reacting");
+    var old=stage.querySelector(".pet-speech");if(old)old.remove();
+    var speech=document.createElement("span");speech.className="pet-speech";speech.setAttribute("role","status");
+    speech.textContent=phrases[(petTapCount[key]-1)%phrases.length];stage.appendChild(speech);
+    [["18%","52%","20px","-14deg","0s"],["46%","42%","26px","8deg","0.08s"],["72%","54%","19px","16deg","0.16s"]].forEach(function(h){
+      var heart=document.createElement("span");heart.className="pet-tap-heart";heart.textContent="♥";heart.setAttribute("aria-hidden","true");
+      heart.style.left=h[0];heart.style.top=h[1];heart.style.fontSize=h[2];
+      heart.style.setProperty("--heart-tilt",h[3]);heart.style.animationDelay=h[4];
+      stage.appendChild(heart);setTimeout(function(){heart.remove();},1000);
+    });
+    setTimeout(function(){stage.classList.remove("pet-reacting");if(speech.parentNode)speech.remove();},900);
+  };
+}
+function pendingGateBoxHTML(p){
+  var pending=profilePendingGate(p);if(pending===null)return"";
+  var item=gateItem(pending),owns=p.owned.indexOf(item.id)>=0;
+  return '<div class="pending-box"><b>💎 經驗夠了，可以進化！</b><br>使用「'+esc(item.name)+'」就能進化成 Lv.'+pending+'「'
+    +esc(evoDisplayName(p,p.petType,pending,false))+'」'+(owns?"，道具已經在背包裡了。":"，去商店用 "+item.price+" 點買。")
+    +'<p style="margin:10px 0 0"><button type="button" class="btn evo-ready-glow" style="width:100%" '
+    +(owns?'data-evolve="'+item.id+'">✨ 使用進化道具，進化到 Lv.'+pending+'！'
+          :'data-go-shop>🛍️ 去商店買「'+esc(item.name)+'」（'+item.price+' 點）')
+    +'</button></p></div>';
+}
+function bindPendingGateBox(root){
+  $all("[data-evolve]",root).forEach(function(b){b.onclick=function(){useEvolution(b.getAttribute("data-evolve"));};});
+  $all("[data-go-shop]",root).forEach(function(b){b.onclick=function(){go("shop");};});
+}
 function petCardHTML(p){
-  var lvl=levelFromXp(p.xp);
+  var lvl=profileLevel(p),dex=dexState(p);
   if(!p.petType){
-    var h='<div class="card petbox"><h2 class="sec">領養你的寵物（免費）</h2><p class="muted">小貓、小狗、小恐龍任選，完成課程一起進化到 Lv.10！</p><div class="grid">';
-    ["cat","dog","dino"].forEach(function(t){h+='<div><div class="bob">'+petSVG(t,10,[],150)+'</div><p><b>'+PET_LABEL[t]+'</b><br><span class="small muted">最高級：'+PET_EVO[t][9]+'</span></p><button type="button" class="btn small" data-adopt="'+t+'">領養'+PET_LABEL[t]+"</button></div>";});
+    var h='<div class="card petbox">'+petStageHTML(p)
+      +'<h2 class="sec" style="margin-top:12px">領養你的學習夥伴（第一隻免費）</h2>'
+      +'<p class="muted">小貓、小狗、小恐龍任選，完成課程一起進化到 Lv.10！之後還能用 '+PET_CHANGE_COST+' 點收藏其他隻，舊寵物永遠留著。</p>'
+      +'<div class="btnrow"><button type="button" class="btn ghost" data-open-dex>🐾 先看進化圖鑑，挑最帥的夥伴</button></div><div class="grid">';
+    PET_TYPES.forEach(function(t){
+      h+='<div>'+petSVG(t,1,[],140)+'<p><b>'+PET_LABEL[t]+'</b><br><span class="small muted">Lv.1「'+PET_EVO[t][0]+'」→ 最終「???傳說」<br>Lv.10 是傳說剪影，實際進化到才揭曉</span></p>'
+        +'<button type="button" class="btn small" data-adopt="'+t+'">免費領養'+PET_LABEL[t]+'</button></div>';
+    });
     return h+"</div></div>";
   }
-  var next=lvl>=10?null:xpForLevel(lvl+1);
-  var h='<div class="card petbox"><div class="bob">'+petSVG(p.petType,lvl,p.equipped,230)+"</div>";
-  h+='<h2 class="sec" style="margin-bottom:2px">'+esc(p.petName||PET_LABEL[p.petType])+' <span class="badge b-preview">Lv.'+lvl+" / 10</span></h2>";
-  h+='<p style="margin:2px 0"><b>進化第 '+lvl+" 階・"+PET_EVO[p.petType][lvl-1]+"</b></p>";
-  h+='<div class="segs" aria-label="進化進度第 '+lvl+' 階，共 10 階">'+Array.from({length:10},function(_,i){return '<i class="'+(i<lvl?"on":"")+'"></i>';}).join("")+"</div>";
-  h+='<p class="muted small">'+(next===null?"經驗值 "+p.xp+"，已經進化到最高級了！":"經驗值 "+p.xp+"，再 "+(next-p.xp)+" 進化成「"+PET_EVO[p.petType][lvl]+"」")+"</p>";
-  h+='<div class="pinrow" style="justify-content:center"><input type="text" id="pet-name" maxlength="12" value="'+esc(p.petName)+'" placeholder="幫寵物取名字" aria-label="寵物名字"><button type="button" class="btn ghost small" id="pet-rename">改名</button>';
-  h+='<button type="button" class="btn ghost small" id="pet-change">換一隻寵物（免費）</button></div></div>';
+  var pet=activePet(p),pending=profilePendingGate(p),isMax=lvl>=10;
+  var floorXp=xpForLevel(lvl),nextXp=xpForLevel(Math.min(10,lvl+1));
+  var pct=isMax?100:Math.min(100,Math.max(0,(p.xp-floorXp)/Math.max(1,nextXp-floorXp)*100));
+  var nextIsGate=EVOLUTION_GATES.indexOf(lvl+1)>=0,nextGateItem=nextIsGate?gateItem(lvl+1):null;
+  var h='<div class="card petbox">'+petStageHTML(p);
+  h+='<h2 class="sec" style="margin:12px 0 2px">'+esc(p.petName)+' <span class="badge b-preview">Lv.'+lvl+' / 10</span> <span class="badge" style="background:var(--pink)">出戰中</span></h2>';
+  h+='<p style="margin:2px 0"><b>進化第 '+lvl+' 階・'+esc(PET_EVO[p.petType][lvl-1])+(isMax?"（最高級！）":"")+'</b></p>';
+  h+='<p class="muted small" style="line-height:1.65">'+(isMax
+    ?"經驗值 "+p.xp+"，已經進化到最高級了！"
+    :pending!==null
+      ?(p.owned.indexOf(gateItem(pending).id)>=0
+        ?"經驗值 "+p.xp+" 已達標，進化道具已備好，可以進化到 Lv."+pending+"「"+esc(evoDisplayName(p,p.petType,pending,false))+"」了！"
+        :"經驗值 "+p.xp+" 已達標！還差進化道具就能進化到 Lv."+pending+"「"+esc(evoDisplayName(p,p.petType,pending,false))+"」")
+      :"經驗值 "+p.xp+"，再 "+(nextXp-p.xp)+" 進化成「"+esc(evoDisplayName(p,p.petType,lvl+1,false))+"」"
+        +(nextGateItem?"（Lv."+(lvl+1)+" 還需要進化道具「"+nextGateItem.name+"」）":""))+'</p>';
+  h+='<div class="segs" role="img" aria-label="進化進度第 '+lvl+' 階，共 10 階，Lv.3、6、9、10 需要進化寶石">';
+  for(var i=1;i<=10;i++){
+    h+='<span class="segwrap"><i class="'+(i<=lvl?"on":"")+'"></i><span class="gate-mark '
+      +(EVOLUTION_GATES.indexOf(i)>=0?(pending===i?"pending":"on"):"")+'" aria-hidden="true">◆</span></span>';
+  }
+  h+='</div><div class="progress" style="margin:4px 0 8px"><i style="width:'+pct+'%"></i></div>';
+  h+=pendingGateBoxHTML(p);
+  h+='<div class="btnrow"><button type="button" class="btn small" data-go-shop>幫'+esc(p.petName)+'買飾品</button>'
+    +'<button type="button" class="btn ghost small'+(dex.claimableCount>0?" award-claimable":"")+'" data-open-dex aria-label="進化圖鑑'
+    +(dex.claimableCount>0?"，有 "+dex.claimableCount+" 個圖鑑獎勵可以領":"")+'">🐾 進化圖鑑'
+    +(dex.claimableCount>0?' <span class="claim-badge">'+dex.claimableCount+' 個獎勵可領</span>':"")+'</button>'
+    +'<button type="button" class="btn ghost small" data-open-collection>🐾 寵物收藏 '+collectedTypes(p).length+'/3</button></div>';
+  h+='<div class="collect-chips" aria-label="已收藏的寵物">';
+  collectedTypes(p).forEach(function(t){
+    var q=p.pets[t];
+    h+='<button type="button" class="collect-chip'+(t===p.petType?" on":"")+'" data-open-collection aria-label="'
+      +PET_LABEL[t]+'「'+esc(q.name)+'」Lv.'+petLevelOf(q)+(t===p.petType?"，出戰中":"，在收藏裡")+'，打開寵物收藏">'
+      +petSVG(t,petLevelOf(q),q.equipped,24)+esc(q.name)+' Lv.'+petLevelOf(q)+(t===p.petType?"・出戰中":"")+'</button>';
+  });
+  h+='</div><p class="small muted">經驗給目前出戰的'+esc(p.petName)+'；收藏裡的舊寵物都留著，隨時免費切換。點一下'+esc(p.petName)+'，牠會跳起來跟你打招呼。</p></div>';
   return h;
 }
+function addPetConfirm(type){
+  var p=prof(),isFirst=collectedTypes(p).length===0,cost=isFirst?0:PET_CHANGE_COST;
+  var afford=p.points>=cost,active=activePet(p);
+  var defaultName={cat:"小橘",dog:"旺旺",dino:"小綠"}[type];
+  var body='<div class="modal-pet">'+petSVG(type,1,[],130)
+    +'<p style="margin:4px 0">'+PET_LABEL[type]+'・Lv.1「'+PET_EVO[type][0]+'」→ 最終「???傳說」</p></div>'
+    +'<label class="f" for="new-pet-name">幫'+PET_LABEL[type]+'取名字</label>'
+    +'<input type="text" id="new-pet-name" maxlength="12" value="'+defaultName+'" style="width:100%" aria-label="新寵物名字">'
+    +'<p>'+(isFirst?"第一隻領養免費，牠會陪你上課一起進化。"
+      :"新寵物從 Lv.1 開始，加入收藏後立刻出戰；"+(active?"「"+esc(active.name)+"」":"舊寵物")+"留在收藏裡，等級經驗不變，之後可免費切換回來。")+'</p>'
+    +(isFirst
+      ?'<div class="pending-box" style="margin:10px 0">免費領養，不扣點數（你目前有 '+p.points+' 點）。</div>'
+      :'<div class="'+(afford?"pending-box":"feedback no")+'" style="margin:10px 0">'
+        +'<div class="kv"><span>新增收藏費用</span><b>'+cost+' 點</b></div>'
+        +'<div class="kv"><span>'+esc(p.name)+'目前有</span><b>'+p.points+' 點</b></div>'
+        +'<div class="kv"><span>'+(afford?"確定後剩下":"還差")+'</span><b>'+(afford?(p.points-cost)+" 點":(cost-p.points)+" 點，點數不夠不能新增收藏")+'</b></div></div>');
+  openConfirm({label:isFirst?"確認領養寵物":"確認新增收藏寵物",
+    title:isFirst?"確定要領養"+PET_LABEL[type]+"嗎？":"確定要新增收藏"+PET_LABEL[type]+"嗎？",
+    body:body,confirmLabel:isFirst?"確定免費領養":afford?"確定新增・扣 "+cost+" 點":"點數不夠，不能新增",
+    confirmDisabled:!afford,hint:"按取消不會扣點數，收藏也不會變更。",
+    onConfirm:function(){
+      var name=$("#new-pet-name").value;
+      var err=adoptOrAddPet(type,name);
+      if(err)return err;
+      render();
+      toast(cost>0?PET_LABEL[type]+"「"+name.trim()+"」加入收藏並出戰了，扣了 "+cost+" 點，還剩 "+prof().points+" 點。舊寵物都留著！"
+                  :PET_LABEL[type]+"「"+name.trim()+"」加入學園了！第一隻領養免費。");
+      return null;
+    }});
+  var input=$("#new-pet-name");if(input){input.focus();input.select();}
+}
 function bindPet(){
+  bindPetStage();
+  $all("[data-adopt]").forEach(function(b){b.onclick=function(){addPetConfirm(b.getAttribute("data-adopt"));};});
+  $all("[data-open-dex]").forEach(function(b){b.onclick=function(){openDex(false);};});
+  $all("[data-open-collection]").forEach(function(b){b.onclick=function(){go("collection");};});
+  bindPendingGateBox(document);
+}
+/* ---------------- 寵物收藏 ---------------- */
+function viewCollection(){
+  var p=prof(),types=collectedTypes(p),isFirst=types.length===0;
+  var cost=isFirst?0:PET_CHANGE_COST,afford=p.points>=cost,active=activePet(p);
+  var h='<button type="button" class="btn ghost small" id="collection-back">← 回學園</button>';
+  h+='<h2 class="sec" style="font-size:25px;margin-top:12px">🐾 寵物收藏 <span class="badge b-preview">已收藏 '+types.length+'/3</span> <span class="badge b-done">⭐ '+p.points+' 點</span></h2>';
+  h+='<p class="muted" style="line-height:1.7">'+esc(p.name)+'可以收藏小貓、小狗、小恐龍各一隻，每隻有自己的名字、等級、經驗和飾品，舊寵物永遠留著。第一隻免費，新增收藏 '+PET_CHANGE_COST+' 點，切換出戰免費；上課的經驗給目前出戰的寵物'+(active?"（現在是「"+esc(active.name)+"」）":"")+'。</p>';
+  h+='<div class="collect-grid">';
+  PET_TYPES.forEach(function(type){
+    var pet=p.pets[type];
+    if(!pet){
+      h+='<section class="card collect-card" aria-label="'+PET_LABEL[type]+'，尚未收藏">'
+        +'<span class="badge" style="background:#eef4fb;color:#64748b">'+PET_LABEL[type]+'・未收藏</span>'
+        +petSVG(type,1,[],128)
+        +'<p><b>最終進化「???傳說」</b><br><span class="small muted">Lv.10 是傳說剪影，實際進化到才揭曉</span></p>'
+        +'<p class="small muted">'+(isFirst?"第一隻領養免費，選牠當你的學習夥伴！":"新增收藏要 "+PET_CHANGE_COST+" 點，從 Lv.1 開始長大；舊寵物留著，之後可免費切換。")+'</p>'
+        +'<button type="button" class="btn" style="width:100%" data-add-pet="'+type+'">🐾 '+(isFirst?"免費領養"+PET_LABEL[type]:"新增收藏・"+PET_CHANGE_COST+" 點")+'</button>'
+        +(!isFirst&&!afford?'<p class="small" style="color:var(--red);font-weight:900">還差 '+(cost-p.points)+' 點，完成課程賺點數再來收藏！</p>':"")
+        +'</section>';
+      return;
+    }
+    var lvl=petLevelOf(pet),isMax=lvl>=10,pending=pendingGate(pet.xp,pet.petLevel);
+    var floorXp=xpForLevel(lvl),nextXp=xpForLevel(Math.min(10,lvl+1));
+    var pct=isMax?100:Math.min(100,Math.max(0,(pet.xp-floorXp)/Math.max(1,nextXp-floorXp)*100));
+    h+='<section class="card collect-card'+(type===p.petType?" active-pet":"")+'" aria-label="'+PET_LABEL[type]+'「'+esc(pet.name)+'」Lv.'+lvl+(type===p.petType?"，出戰中":"，收藏中")+'">'
+      +'<span class="badge b-preview">'+PET_LABEL[type]+'・Lv.'+lvl+'/10</span> '
+      +(type===p.petType?'<span class="badge" style="background:var(--pink)">出戰中</span>':'<span class="badge" style="background:#dcf5e2;color:#1e7a38">收藏中</span>')
+      +(pending!==null?' <span class="badge b-done">💎 可進化 Lv.'+pending+'</span>':"")
+      +petSVG(type,lvl,pet.equipped,128)
+      +'<p style="margin:4px 0"><b style="font-size:18px">'+esc(pet.name)+'</b><br>'+esc(PET_EVO[type][lvl-1])+(isMax?"（最高級！）":"")+'</p>'
+      +'<p class="small muted" style="margin:2px 0">經驗 '+pet.xp+(isMax?"・已滿級":"・再 "+(nextXp-pet.xp)+" 進化到 Lv."+(lvl+1))+'</p>'
+      +'<div class="progress" style="margin:8px 0"><i style="width:'+pct+'%"></i></div>'
+      +(pet.equipped.length
+        ?'<p class="small muted">穿戴：'+pet.equipped.map(function(id){return esc(shopItem(id).name);}).join("、")+'</p>'
+        :'<p class="small muted">還沒穿飾品，去商店幫牠打扮</p>')
+      +'<div class="rename-row"><input type="text" maxlength="12" data-rename-input="'+type+'" placeholder="改名（現在：'+esc(pet.name)+'）" aria-label="'+esc(pet.name)+'的新名字">'
+      +'<button type="button" class="btn ghost small" data-rename-pet="'+type+'">改名免費</button></div>'
+      +(type===p.petType
+        ?'<p style="font-weight:900;color:#1e7a38">✓ 目前出戰中，經驗給牠</p>'
+        :'<button type="button" class="btn" style="width:100%" data-switch-pet="'+type+'">切換出戰（免費）</button>')
+      +'</section>';
+  });
+  h+='</div><div class="btnrow"><button type="button" class="btn ghost" data-open-dex>🐾 看進化圖鑑，Lv.10 是傳說剪影</button></div>';
+  h+='<p class="small muted">飾品穿在出戰寵物身上，每隻收藏寵物會記住自己穿的飾品；學園裝飾不分寵物。進化寶石以目前出戰寵物的階級為準，想幫收藏中的寵物進化，先切換牠出戰。領養／新增、切換、改名前都會先跳確認框。</p>';
+  return h;
+}
+function bindCollection(){
   var p=prof();
-  $all("[data-adopt]").forEach(function(b){b.onclick=function(){p.petType=b.getAttribute("data-adopt");if(!p.petName)p.petName={cat:"小橘",dog:"旺旺",dino:"小綠"}[p.petType];addActivity(p,"pet","領養了"+PET_LABEL[p.petType],0);save();render();toast("領養成功！"+p.petName+" 陪你一起學習");};});
-  var rn=$("#pet-rename");if(rn)rn.onclick=function(){var v=$("#pet-name").value.trim();if(v){p.petName=v;save();render();toast("寵物改名完成");}};
-  var ch=$("#pet-change");if(ch)ch.onclick=function(){p.petType=null;save();render();};
+  $("#collection-back").onclick=function(){go("home");};
+  $all("[data-add-pet]").forEach(function(b){b.onclick=function(){addPetConfirm(b.getAttribute("data-add-pet"));};});
+  $all("[data-open-dex]").forEach(function(b){b.onclick=function(){openDex(false);};});
+  $all("[data-switch-pet]").forEach(function(b){b.onclick=function(){
+    var type=b.getAttribute("data-switch-pet"),pet=p.pets[type],active=activePet(p);
+    var body='<div class="modal-vs">'
+      +(active?'<div>'+petSVG(p.petType,petLevelOf(active),active.equipped,86)+'<p>現在出戰：「'+esc(active.name)+'」Lv.'+petLevelOf(active)+'</p></div><div style="font-size:26px;padding-top:30px">→</div>':"")
+      +'<div>'+petSVG(type,petLevelOf(pet),pet.equipped,86)+'<p>換成：「'+esc(pet.name)+'」Lv.'+petLevelOf(pet)+'</p></div></div>'
+      +'<p>切換免費。'+(active?"「"+esc(active.name)+"」":"舊寵物")+'會留在收藏裡，等級、經驗和飾品都不變；之後上課的經驗給「'+esc(pet.name)+'」。</p>';
+    openConfirm({label:"確認切換出戰寵物",title:"確定要切換出戰寵物嗎？",body:body,
+      confirmLabel:"確定切換（免費）",hint:"按取消不會變更出戰寵物。",
+      onConfirm:function(){switchPetTo(type);return null;}});
+  };});
+  $all("[data-rename-pet]").forEach(function(b){b.onclick=function(){
+    var type=b.getAttribute("data-rename-pet"),pet=p.pets[type];
+    var input=$('[data-rename-input="'+type+'"]'),name=input.value.trim();
+    if(!name){toast("先輸入新名字");input.focus();return;}
+    if(name===pet.name){toast("名字跟現在一樣喔");return;}
+    var body='<div class="modal-pet">'+petSVG(type,petLevelOf(pet),pet.equipped,104)+'</div>'
+      +'<p style="text-align:center;font-size:18px">「'+esc(pet.name)+'」→「<b>'+esc(name)+'</b>」</p>'
+      +'<p>只改名字，等級、經驗和飾品都不變，改名免費。</p>';
+    openConfirm({label:"確認寵物改名",title:"確定要改名字嗎？",body:body,
+      confirmLabel:"確定改名（免費）",hint:"按取消不會變更名字。",
+      onConfirm:function(){renamePet(type,name);return null;}});
+  };});
+}
+/* ---------------- 進化圖鑑 ---------------- */
+var dexStateUI={species:"cat",selected:1,parentPreview:false};
+function openDex(parentPreview){
+  var p=prof();
+  dexStateUI.parentPreview=!!parentPreview&&parentUnlocked;
+  dexStateUI.species=p.petType||"cat";
+  dexStateUI.selected=p.petType?profileLevel(p):10;
+  view="dex";quiz=null;wrongRun=null;render();window.scrollTo(0,0);
+}
+function viewDex(){
+  var p=prof(),parentPreview=dexStateUI.parentPreview&&parentUnlocked;
+  var species=dexStateUI.species,selected=dexStateUI.selected;
+  var pet=p.pets[species],level=pet?petLevelOf(pet):0,pending=pet?pendingGate(pet.xp,pet.petLevel):null;
+  var revealed=parentPreview||finalFormRevealed(p,species);
+  var hidden=selected>=10&&!revealed;
+  var dex=dexState(p),speciesDex=dex.species.filter(function(s){return s.petType===species;})[0];
+  var stageReward=speciesDex.stages[selected-1];
+  var isGate=EVOLUTION_GATES.indexOf(selected)>=0,gateIt=isGate?gateItem(selected):null;
+  var ownsGate=gateIt&&p.owned.indexOf(gateIt.id)>=0;
+  var status;
+  if(!pet)status=collectedTypes(p).length>0
+    ?"這是"+PET_LABEL[species]+"的進化路線；"+p.name+"還沒收藏"+PET_LABEL[species]+"，新增收藏要 "+PET_CHANGE_COST+" 點，舊寵物會留著。"
+    :parentPreview?"還沒領養夥伴，家長預覽可以先看三隻進化到最後的完整樣子。第一隻免費。"
+    :"還沒領養夥伴，先看看三隻的進化路線（Lv.10 是傳說剪影），再挑最喜歡的！第一隻免費。";
+  else if(selected<level)status="已達成！「"+pet.name+"」已經走過這一階了。";
+  else if(selected===level)status=level>=10?"目前等級，「"+pet.name+"」已經進化到最高級了！"
+    :"目前等級，「"+pet.name+"」現在就是這個樣子"+(species===p.petType?"（出戰中）":"（收藏中，切換出戰後經驗給牠）")+"。";
+  else if(selected===pending)status=species===p.petType
+    ?(ownsGate?"經驗已達標，進化寶石也備好了，可以進化了！":"經驗已達標！還差進化寶石就能進化到這一階。")
+    :"經驗已達標！先切換「"+pet.name+"」出戰，再用進化寶石進化到這一階。";
+  else if(selected<=levelFromXp(pet.xp))status="經驗已達標，先用進化寶石進化到 Lv."+(pending||selected)+"，這一階就會跟著解鎖。";
+  else status="還差 "+(xpForLevel(selected)-pet.xp)+" 經驗（目前 "+pet.xp+" 經驗）"+(isGate?"，經驗夠了還要用進化寶石才能進化":"")+"。";
+  var h='<button type="button" class="btn ghost small" id="dex-back">← '+(parentPreview?"回家長專區":"回學園")+'</button>';
+  h+='<h2 class="sec" style="font-size:25px;margin-top:12px">🐾 進化圖鑑 '
+    +(parentPreview?'<span class="badge" style="background:#5b4a8a">🔐 家長預覽・Lv.10 完整版</span>'
+                   :'<span class="badge" style="background:#243447">Lv.10 ???傳說・剪影保密中</span>')+'</h2>';
+  h+='<p class="muted" style="line-height:1.7">'+(parentPreview
+    ?"家長預覽完整版：小貓、小狗、小恐龍 Lv.1–10 全部進化樣子與名字都看得到，點任何一階放大確認；孩子從首頁或收藏進圖鑑時，Lv.10 只看得到剪影＋問號，實際進化到 Lv.10 才揭曉。"
+    :"小貓、小狗、小恐龍 Lv.1–9 進化樣子一次看，點任何一階放大預覽；Lv.10 是「???傳說」剪影，點開也只看得到剪影，實際進化到 Lv.10 才會揭曉真面目！")
+    +'<br>寵物實際進化到哪一階，就能領那一階的圖鑑點數（階級越高越多）；集滿單隻 10 階送限定裝飾＋進化寶石，三隻全圖鑑送傳說裝飾。'
+    +(p.petType?"<br>"+esc(p.name)+"已收藏 "+collectedTypes(p).length+"/3 隻，目前出戰「"+esc(p.petName)+"」Lv."+profileLevel(p)+"，經驗 "+p.xp+" / "+xpForLevel(10)+"；每隻收藏寵物各自升級，切換哥哥／弟弟可以看各自的進度。"
+      :parentPreview?"<br>"+esc(p.name)+"還沒領養夥伴，家長可以先確認三隻的最終進化。"
+      :"<br>"+esc(p.name)+"還沒領養夥伴，先看進化路線再挑（最終進化是剪影）。")
+    +(dex.claimableCount>0?' <span class="claim-badge">🎁 有 '+dex.claimableCount+' 個圖鑑獎勵可以領！</span>':"")+'</p>';
+  h+='<div class="btnrow" role="group" aria-label="切換孩子看圖鑑進度">'
+    +["elder","younger"].map(function(id){
+      var q=S.profiles[id];
+      return '<button type="button" class="btn small '+(S.active===id?"":"ghost")+'" data-dex-profile="'+id+'">'+esc(q.name)+'的圖鑑（收藏 '+collectedTypes(q).length+'/3）</button>';
+    }).join("")+'</div>';
+  h+='<div class="species-tabs" role="group" aria-label="切換寵物物種">';
+  PET_TYPES.forEach(function(type){
+    var q=p.pets[type],spDex=dex.species.filter(function(s){return s.petType===type;})[0];
+    var claimable=spDex.stages.filter(function(s){return s.claimable;}).length+(spDex.complete.claimable?1:0);
+    h+='<button type="button" data-dex-species="'+type+'" class="'+(species===type?"on":"")+'" aria-pressed="'+(species===type)+'">'
+      +petSVG(type,10,[],44,{silhouette:!(parentPreview||finalFormRevealed(p,type))})
+      +'<span>'+PET_LABEL[type]+'</span><span class="sp-sub">'
+      +(q?(type===p.petType?"出戰中 Lv."+petLevelOf(q):"已收藏 Lv."+petLevelOf(q)):"未收藏")+'</span>'
+      +(claimable>0?'<span class="claim-badge">'+claimable+' 個可領</span>':"")+'</button>';
+  });
+  h+='</div>';
+  /* 放大預覽 */
+  h+='<section class="card dex-preview" aria-label="'+PET_LABEL[species]+' Lv.'+selected+'「'+esc(evoDisplayName(p,species,selected,parentPreview))+'」放大預覽'+(hidden?"，剪影尚未揭曉":"")+'">'
+    +'<div class="dp-pet">'+petSVG(species,selected,[],196,{silhouette:hidden})+'</div><div class="dp-main">'
+    +'<span class="badge b-preview">'+PET_LABEL[species]+'・Lv.'+selected+'/10</span> '
+    +(pet&&selected===level?'<span class="badge" style="background:var(--pink)">目前等級</span> ':"")
+    +(pet&&selected===pending?'<span class="badge b-done">💎 可進化</span> ':"")
+    +(isGate?'<span class="badge" style="background:#fff0c2;color:#8a5a00">💎 需要進化寶石</span> ':"")
+    +(hidden?'<span class="badge" style="background:#243447">? 剪影保密中</span> ':"")
+    +(parentPreview&&selected>=10?'<span class="badge" style="background:#5b4a8a">🔐 家長預覽完整版</span>':"")
+    +'<h3 style="font-size:24px;margin:8px 0 2px">'+esc(evoDisplayName(p,species,selected,parentPreview))+'</h3>'
+    +'<p class="muted" style="margin:2px 0;font-weight:800">'+esc(evoDisplayTrait(p,species,selected,parentPreview))+'</p>'
+    +'<p style="line-height:1.7">'+(selected===1?"經驗門檻：一開始就是這一階（累計 0 經驗）":"經驗門檻：累計 "+xpForLevel(selected)+" 經驗")
+    +(isGate&&gateIt?"，還要用「"+gateIt.name+"」（商店 "+gateIt.price+" 點"+(pet&&ownsGate?"，已在背包裡":"")+"）才能進化"
+      :selected>1?"，經驗夠就自動升級":"")+'</p>'
+    +'<p style="line-height:1.7">'+esc(status)
+    +(hidden?" Lv.10 先用剪影保密，"+(pet?"「"+esc(pet.name)+"」":PET_LABEL[species])+"實際進化到 Lv.10 才會揭曉真面目！":"")
+    +(parentPreview&&selected>=10&&!finalFormRevealed(p,species)?"（家長預覽完整版；孩子圖鑑目前只看得到剪影。）":"")+'</p>'
+    +'<div class="'+(stageReward.claimable?"pending-box":"feedback "+(stageReward.claimed?"ok":""))+'" style="'+(stageReward.claimed||stageReward.claimable?"":"background:#eef4fb")+'">'
+    +'<b>圖鑑解鎖獎勵 Lv.'+selected+'：'+stageReward.points+' 點</b> '
+    +'<span class="reward-pill '+(stageReward.claimable?"claimable":stageReward.claimed?"claimed":"")+'">'
+    +(stageReward.claimable?"可領取":stageReward.claimed?"已領取":"未解鎖")+'</span>'
+    +(stageReward.claimable
+      ?'<p style="margin:10px 0 0"><button type="button" class="btn award-claimable" data-claim-dex-stage="'+selected+'" aria-label="領取'+PET_LABEL[species]+'圖鑑 Lv.'+selected+' 解鎖獎勵 '+stageReward.points+' 點">⭐ 領取 '+stageReward.points+' 點</button></p>'
+      :'<p class="small" style="margin:6px 0 0">'+(stageReward.claimed?"這一階的獎勵已經領過囉，繼續進化解鎖下一階！"
+        :pet?"「"+esc(pet.name)+"」實際進化到 Lv."+selected+" 後就能領（目前 Lv."+level+"）。"
+        :"收藏"+PET_LABEL[species]+"並讓牠進化到 Lv."+selected+" 後就能領。")+'</p>')
+    +'</div>'
+    +(pet&&species===p.petType&&selected===pending&&gateIt
+      ?'<p><button type="button" class="btn evo-ready-glow" style="width:100%" '+(ownsGate?'data-evolve="'+gateIt.id+'">✨ 使用進化寶石，進化到 Lv.'+selected+'！'
+        :'data-go-shop>🛍️ 去商店買「'+esc(gateIt.name)+'」（'+gateIt.price+' 點）')+'</button></p>':"")
+    +'</div></section>';
+  /* Lv.1-10 格線 */
+  h+='<section class="dex-grid" aria-label="'+PET_LABEL[species]+' Lv.1 到 Lv.10 進化格線">';
+  for(var lvl=1;lvl<=10;lvl++){
+    var gate2=EVOLUTION_GATES.indexOf(lvl)>=0,item2=gate2?gateItem(lvl):null;
+    var isCurrent=pet&&lvl===level,isPending=pet&&lvl===pending,reached=pet&&lvl<level;
+    var sr=speciesDex.stages[lvl-1],hid=lvl>=10&&!revealed;
+    h+='<button type="button" class="dex-cell'+(isCurrent?" current":selected===lvl?" selected":isPending||sr.claimable?" pending":"")
+      +'" data-dex-level="'+lvl+'" aria-pressed="'+(selected===lvl)+'" aria-label="'+PET_LABEL[species]+' Lv.'+lvl+'「'
+      +esc(evoDisplayName(p,species,lvl,parentPreview))+'」'+(hid?"，剪影尚未揭曉":"")+'，累計 '+xpForLevel(lvl)+' 經驗'
+      +(gate2?"，需要進化寶石":"")+(isCurrent?"，目前等級":"")+(isPending?"，經驗達標可以進化":"")
+      +'，圖鑑獎勵 '+sr.points+' 點'+(sr.claimable?"，可以領取":sr.claimed?"，已領取":"，未解鎖")+'">'
+      +(reached?'<span class="dx-flag">✓ 已達成</span>':isCurrent?'<span class="dx-flag cur">目前</span>':isPending?'<span class="dx-flag pend">可進化</span>':"")
+      +petSVG(species,lvl,[],92,{silhouette:hid})
+      +'<div class="dx-lv">Lv.'+lvl+(lvl===10?(hid?"・最終進化・剪影":"・最終進化"):"")+'</div>'
+      +'<div class="dx-name">'+esc(evoDisplayName(p,species,lvl,parentPreview))+'</div>'
+      +'<div class="dx-trait">'+esc(evoDisplayTrait(p,species,lvl,parentPreview))+'</div>'
+      +'<div class="dx-xp">'+(lvl===1?"一開始":"累計 "+xpForLevel(lvl)+" 經驗")+'</div>'
+      +(gate2&&item2?'<div class="dx-gem">💎 需'+esc(item2.name)+'</div>':"")
+      +'<span class="reward-pill '+(sr.claimable?"claimable":sr.claimed?"claimed":"")+'">'
+      +(sr.claimable?"可領 "+sr.points+" 點":sr.claimed?"✓ 已領 "+sr.points+" 點":"解鎖獎勵 "+sr.points+" 點")+'</span>'
+      +'</button>';
+  }
+  h+='</section>';
+  var comp=speciesDex.complete;
+  h+='<section class="dex-complete '+(comp.claimable?"claimable":comp.claimed?"claimed":"")+'" aria-label="集滿'+PET_LABEL[species]+'圖鑑獎勵">'
+    +'<h3 style="margin:0 0 4px">'+SHOP_ICON[comp.itemId]+' 集滿'+PET_LABEL[species]+'圖鑑（Lv.10） '
+    +'<span class="reward-pill '+(comp.claimable?"claimable":comp.claimed?"claimed":"")+'">'+(comp.claimable?"可領取":comp.claimed?"已領取":"未集滿")+'</span></h3>'
+    +'<p style="margin:4px 0">限定獎勵：'+esc(comp.rewardLabel)+(pet?"・「"+esc(pet.name)+"」目前 Lv."+level+"/10":"・還沒收藏"+PET_LABEL[species])+'</p>'
+    +(comp.claimable?'<button type="button" class="btn award-claimable" data-claim-dex-complete aria-label="領取集滿'+PET_LABEL[species]+'圖鑑獎勵：'+esc(comp.rewardLabel)+'">🎁 領取限定獎勵</button>':"")
+    +'</section>';
+  var all=dex.allComplete;
+  h+='<section class="dex-complete '+(all.claimable?"claimable":all.claimed?"claimed":"")+'" aria-label="三隻全圖鑑傳說獎勵">'
+    +'<h3 style="margin:0 0 4px">🏰 三隻全圖鑑・傳說獎勵 '
+    +'<span class="reward-pill '+(all.claimable?"claimable":all.claimed?"claimed":"")+'">'+(all.claimable?"可領取":all.claimed?"已領取":"未集滿")+'</span></h3>'
+    +'<p style="margin:4px 0">限定獎勵：'+esc(all.rewardLabel)+'・目前 '+all.completedSpecies+'/3 隻到 Lv.10，集滿後傳說裝飾會出現在學園主圖。</p>'
+    +(all.claimable?'<button type="button" class="btn award-claimable" data-claim-dex-all aria-label="領取三隻全圖鑑傳說獎勵：'+esc(all.rewardLabel)+'">🎁 領取傳說獎勵</button>':"")
+    +'</section>';
+  h+='<div class="btnrow"><button type="button" class="btn ghost" data-open-collection>🐾 寵物收藏 '+collectedTypes(p).length+'/3</button>'
+    +'<button type="button" class="btn ghost" data-go-shop>🛍️ 去商店買進化寶石</button></div>';
+  h+='<p class="small muted">進化寶石價格：'+EVOLUTION_GATES.map(function(g){var it=gateItem(g);return"Lv."+g+"「"+it.name+"」"+it.price+" 點";}).join("、")+'，可以先買放背包，經驗達標再使用。</p>';
+  return h;
+}
+function bindDex(){
+  $("#dex-back").onclick=function(){var pp=dexStateUI.parentPreview;dexStateUI.parentPreview=false;go(pp?"parent":"home");};
+  $all("[data-dex-profile]").forEach(function(b){b.onclick=function(){
+    S.active=b.getAttribute("data-dex-profile");save();
+    var p=prof();dexStateUI.species=p.petType||dexStateUI.species;
+    dexStateUI.selected=p.petType?profileLevel(p):10;render();
+  };});
+  $all("[data-dex-species]").forEach(function(b){b.onclick=function(){dexStateUI.species=b.getAttribute("data-dex-species");render();};});
+  $all("[data-dex-level]").forEach(function(b){b.onclick=function(){dexStateUI.selected=+b.getAttribute("data-dex-level");render();};});
+  $all("[data-claim-dex-stage]").forEach(function(b){b.onclick=function(){claimDexReward("stage",dexStateUI.species,+b.getAttribute("data-claim-dex-stage"));};});
+  var cc=$("[data-claim-dex-complete]");if(cc)cc.onclick=function(){claimDexReward("complete",dexStateUI.species);};
+  var ca=$("[data-claim-dex-all]");if(ca)ca.onclick=function(){claimDexReward("all");};
+  $all("[data-open-collection]").forEach(function(b){b.onclick=function(){dexStateUI.parentPreview=false;go("collection");};});
+  bindPendingGateBox(document);
+}
+/* ---------------- 成就＋每月登入禮包 ---------------- */
+function viewAwards(){
+  var p=prof(),gift=loginGiftState(p),theme=gift.theme;
+  var ach=achievementStates(p),claimedCount=ach.filter(function(a){return a.claimed;}).length;
+  var gate=nextGate(p.petLevel||1),nextGem=gate!==null?gateItem(gate):null;
+  var ownsNext=nextGem&&p.owned.indexOf(nextGem.id)>=0;
+  var canExchange=p.gemFragments>=FRAGMENTS_PER_GEM&&nextGem&&!ownsNext;
+  var firstWeekday=(new Date(gift.year,gift.monthNumber-1,1).getDay()+6)%7;
+  var h='<section class="card" aria-label="'+gift.monthNumber+' 月登入禮包" style="background:'+theme.bg+';color:'+theme.color+';border:3px solid '+theme.color+'">';
+  h+='<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span style="width:56px;height:56px;border-radius:38%;background:'+theme.color+';color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px">'+theme.icon+'</span>'
+    +'<div style="flex:1;min-width:min(220px,100%)"><h2 class="sec" style="margin:0;color:'+theme.color+'">'+gift.monthNumber+' 月'+theme.name+'</h2>'
+    +'<p style="margin:2px 0;font-weight:800">'+esc(theme.tagline)+'<br>'+esc(p.name)+'本月已登入 '+gift.loginCount+' 天（累計打卡天數，月底重置）</p></div>'
+    +(gift.checkedInToday?'<span class="badge" style="background:#1e7a38">✓ 今天已打卡</span>'
+      :'<button type="button" class="btn" id="awards-checkin" style="background:'+theme.color+'">📅 今日打卡</button>')
+    +'</div><div class="calendar" aria-label="'+gift.monthNumber+' 月登入日曆">';
+  ["一","二","三","四","五","六","日"].forEach(function(d){h+='<span class="cal-h">'+d+'</span>';});
+  for(var i=0;i<firstWeekday;i++)h+='<span></span>';
+  for(var day=1;day<=gift.daysInMonth;day++){
+    var checked=gift.loginDays.indexOf(day)>=0;
+    h+='<span class="cal-d'+(checked?" checked":"")+(day===gift.today?" today":"")+'" '
+      +(checked?'style="background:'+theme.color+'"':"")
+      +' aria-label="'+gift.monthNumber+' 月 '+day+' 日'+(checked?"，已登入":"")+(day===gift.today?"，今天":"")+'">'
+      +(checked?"✓":day)+'</span>';
+  }
+  h+='</div><ul class="milestones">';
+  gift.milestones.forEach(function(m){
+    h+='<li class="'+(m.claimable?"award-claimable":"")+'"><span class="ms-ic" style="background:'+(m.claimed?"#9aa5ad":theme.color)+'">'+(m.claimed?"✓":"🎁")+'</span>'
+      +'<span class="ms-main"><b>累計登入 '+m.day+' 天</b><br>'+esc(m.rewardLabel)+'</span>'
+      +(m.claimed?'<span class="reward-pill claimed">已領取</span>'
+        :m.claimable?'<button type="button" class="btn small award-claimable" data-claim-gift="'+m.day+'" aria-label="領取登入 '+m.day+' 天禮包：'+esc(m.rewardLabel)+'">領取禮包</button>'
+        :'<span class="reward-pill">還差 '+(m.day-gift.loginCount)+' 天</span>')
+      +'</li>';
+  });
+  h+='</ul></section>';
+  h+='<section class="card" aria-label="進化寶石碎片"><div class="frag-row">'
+    +'<span style="font-size:30px" aria-hidden="true">'+[0,1,2].map(function(i){
+        return'<span style="opacity:'+(i<Math.min(p.gemFragments,FRAGMENTS_PER_GEM)?"1":"0.25")+'">💎</span>';}).join("")+'</span>'
+    +'<div class="frag-main"><h2 class="sec" style="margin:0">進化寶石碎片 ×'+p.gemFragments+'</h2>'
+    +'<p class="muted" style="margin:4px 0;line-height:1.65">'+FRAGMENTS_PER_GEM+' 個碎片合成出戰寵物下一階進化寶石'
+    +(nextGem?(ownsNext?'・已擁有「'+esc(nextGem.name)+'」，先進化再合成下一階':'・下一階是「'+esc(nextGem.name)+'」（Lv.'+gate+'）')
+      :'・出戰寵物已滿級，不用再合成（其他收藏寵物需要時先切換出戰）')
+    +'。成就和每月登入禮包都能拿到碎片。按「合成寶石」會先跳確認框核對，不會直接消耗碎片。</p></div>'
+    +'<button type="button" class="btn blue" id="exchange-fragments" '+(canExchange?"":"disabled")
+    +' aria-label="'+(nextGem?'合成「'+esc(nextGem.name)+'」（進化 Lv.'+gate+'），消耗 '+FRAGMENTS_PER_GEM+' 個碎片，合成前會先確認':'合成進化寶石，合成前會先確認')+'">合成寶石</button>'
+    +'</div></section>';
+  h+='<h2 class="sec">🏆 '+esc(p.name)+'的學習成就 <span class="badge b-done">已達成 '+claimedCount+'/'+ach.length+'</span></h2>';
+  h+='<p class="muted">過去的打卡與課程紀錄都自動算進成就進度。獎勵有點數、體力藥水、進化寶石碎片（3 個合成下一階寶石）、限定裝飾與進化寶石。</p>';
+  ACHIEVEMENT_GROUPS.forEach(function(group){
+    var list=ach.filter(function(a){
+      return group[1]==="perfect-"?(a.def.id.indexOf("perfect-")===0||a.def.id.indexOf("wrong-")===0)
+        :a.def.id.indexOf(group[1])===0;
+    });
+    if(!list.length)return;
+    h+='<h3 style="color:#173a5e">'+group[0]+'</h3><div class="ach-grid">';
+    list.forEach(function(a){
+      var pct=a.target?Math.min(100,a.current/a.target*100):0;
+      var bg=(a.claimed||a.claimable)?"linear-gradient(135deg,#ffc93c,#ff8a3d)"
+        :a.def.subject?SUBJ_COLOR[a.def.subject]:"#9aa5ad";
+      h+='<article class="card ach-card'+(a.claimed?" claimed":a.claimable?" award-claimable":"")+'" style="margin-bottom:0">'
+        +(a.claimed?'<span class="ach-done">已領取</span>':"")
+        +'<div class="ach-ic" style="background:'+bg+'">'+a.def.icon+'</div>'
+        +'<h3 style="margin:8px 0 2px">'+esc(a.def.name)+'</h3>'
+        +'<p class="small muted" style="margin:2px 0">'+esc(a.def.desc)+'</p>'
+        +'<p class="small" style="margin:4px 0"><b>獎勵：'+esc(a.rewardLabel)+'</b></p>'
+        +'<div class="progress" role="img" aria-label="進度 '+a.current+'/'+a.target+'" style="margin:8px 0 4px"><i style="width:'+pct+'%;background:'+((a.claimed||a.claimable)?"#ffc93c":"var(--green)")+'"></i></div>'
+        +'<p class="small muted" style="margin:2px 0">'+a.current+'/'+a.target+'</p>'
+        +(a.claimable?'<button type="button" class="btn small award-claimable" data-claim-ach="'+a.def.id+'" aria-label="領取成就「'+esc(a.def.name)+'」獎勵：'+esc(a.rewardLabel)+'">領取獎勵</button>':"")
+        +'</article>';
+    });
+    h+='</div>';
+  });
+  return h;
+}
+function bindAwards(){
+  var c=$("#awards-checkin");if(c)c.onclick=doCheckin;
+  $all("[data-claim-gift]").forEach(function(b){b.onclick=function(){claimLoginGift(+b.getAttribute("data-claim-gift"));};});
+  $all("[data-claim-ach]").forEach(function(b){b.onclick=function(){claimAchievement(b.getAttribute("data-claim-ach"));};});
+  var ex=$("#exchange-fragments");if(ex)ex.onclick=fragmentExchangeConfirm;
+}
+/* ---------------- 商店（季節／節日／進化／圖鑑限定） ---------------- */
+var shopGroup="all";
+function viewShop(){
+  var p=prof(),pending=profilePendingGate(p),pendingItem=pending!==null?gateItem(pending):null;
+  var h='<div class="card" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">'
+    +'<div style="flex:0 0 auto;margin:0 auto">'+petStageHTML(p,true)+'</div>'
+    +'<div style="flex:1;min-width:min(260px,100%)"><h2 class="sec" style="margin:0">🛍️ 點數商店</h2>'
+    +'<p style="font-size:18px;margin:6px 0"><b>⭐ '+esc(p.name)+'有 '+p.points+' 點</b>　💎 碎片 ×'+p.gemFragments+'</p>'
+    +'<p class="muted" style="line-height:1.7;margin:4px 0">'+(p.petType
+      ?'飾品穿在目前出戰的'+esc(p.petName)+'身上（每隻收藏寵物記住自己的飾品），季節與節日裝飾會出現在學園主圖上；進化道具以出戰寵物的 Lv.3、6、9、10 階級為準，購買前會先跳確認框核對費用與餘額。'
+      :'先領養寵物，再幫牠買飾品！進化寶石購買前會先跳確認框核對費用與餘額。')+'</p>'
+    +'<div class="btnrow" style="justify-content:flex-start"><button type="button" class="btn ghost small" data-open-collection>🐾 寵物收藏 '+collectedTypes(p).length+'/3'
+    +(p.petType?'（出戰：'+esc(p.petName)+' Lv.'+profileLevel(p)+'）':"")+'</button>'
+    +'<button type="button" class="btn ghost small" data-open-dex>🐾 進化圖鑑</button></div>'
+    +'</div></div>';
+  if(pendingItem)h+='<div class="gem-banner">💎 '+esc(p.petName)+' 經驗已達標，'
+    +(p.owned.indexOf(pendingItem.id)>=0?'使用「'+esc(pendingItem.name)+'」就能進化到 Lv.'+pending+'！'
+      :'買「'+esc(pendingItem.name)+'」就能進化到 Lv.'+pending+'！')+'</div>';
+  if(!p.petType)h+='<div class="card petbox"><p style="font-size:40px;margin:6px">🥚</p><p><b>還沒領養寵物</b></p><p class="muted">第一隻免費領養，之後新增收藏 '+PET_CHANGE_COST+' 點。</p><button type="button" class="btn" data-open-collection>去領養夥伴</button></div>';
+  h+='<div class="shop-groups" role="group" aria-label="商店分類">';
+  SHOP_GROUPS.forEach(function(g){
+    var count=g[0]==="all"?SHOP.filter(function(i){return !i.rewardOnly;}).length
+      :SHOP.filter(function(i){return i.group===g[0];}).length;
+    h+='<button type="button" data-shop-group="'+g[0]+'" class="'+(shopGroup===g[0]?"on":"")+'" aria-pressed="'+(shopGroup===g[0])+'" style="background:'+g[2]+';color:'+g[3]+'">'+g[1]+' '+count+'</button>';
+  });
+  h+='</div><div class="shop-grid">';
+  var items=SHOP.filter(function(i){return shopGroup==="all"?!i.rewardOnly:i.group===shopGroup;});
+  items.forEach(function(it){
+    var owned=p.owned.indexOf(it.id)>=0,eq=p.equipped.indexOf(it.id)>=0;
+    var meta=SHOP_GROUPS.filter(function(g){return g[0]===it.group;})[0]||SHOP_GROUPS[4];
+    var isEvo=it.kind==="evolution",gate=it.gate||0;
+    var gatePassed=isEvo&&gate<=profileLevel(p);
+    var gateUsable=isEvo&&owned&&pending===gate;
+    var xpShort=isEvo?xpForLevel(gate)-p.xp:0;
+    h+='<div class="card shopitem" style="margin-bottom:0'+(gateUsable?";box-shadow:0 0 0 3px #ffc93c,0 8px 24px rgba(23,58,94,.12)":"")+'">'
+      +'<span class="theme" style="background:'+meta[2]+';color:'+meta[3]+'">'+esc(it.theme)+'</span>'
+      +'<div class="ic">'+SHOP_ICON[it.id]+'</div><h3 style="margin:6px 0">'+esc(it.name)+'</h3>'
+      +'<p class="small muted" style="margin:2px 0;line-height:1.55">'+esc(it.blurb)+'</p>'
+      +'<p class="small muted" style="margin:2px 0">'+(it.rewardOnly?"學園裝飾・圖鑑限定（不販售）"
+        :it.kind==="accessory"?"寵物飾品":it.kind==="decor"?"學園裝飾":"進化道具・Lv."+gate)+'</p>';
+    if(it.rewardOnly){
+      h+=owned?'<button type="button" class="btn small '+(eq?"green":"ghost")+'" data-equip="'+it.id+'" aria-pressed="'+eq+'">'+(eq?"使用中・點我收起":"拿出來用")+'</button>'
+        :'<p class="price">集滿進化圖鑑領取</p><button type="button" class="btn ghost small" data-open-dex>看進化圖鑑</button>';
+    }else if(isEvo){
+      if(gatePassed)h+='<p class="price" style="color:#1e7a38">✓ 已進化完成</p>';
+      else if(gateUsable)h+='<button type="button" class="btn small evo-ready-glow" data-evolve="'+it.id+'">✨ 現在使用，進化！</button>';
+      else if(owned)h+='<p class="price">已在背包'+(pending!==null&&pending<gate?"・先進化 Lv."+pending:xpShort>0?"・經驗還差 "+xpShort:"・經驗達標後使用")+'</p>';
+      else h+='<button type="button" class="btn small" data-buy-gem="'+it.id+'" aria-label="購買「'+esc(it.name)+'」（進化 Lv.'+gate+'），'+it.price+' 點，購買前會先確認">⭐ '+it.price+' 點（會先確認）</button>';
+    }else if(owned){
+      h+='<button type="button" class="btn small '+(eq?"green":"ghost")+'" data-equip="'+it.id+'" aria-pressed="'+eq+'">'+(eq?"使用中・點我收起":"拿出來用")+'</button>';
+    }else{
+      h+='<button type="button" class="btn small" data-buy="'+it.id+'">⭐ '+it.price+' 點</button>';
+    }
+    h+='</div>';
+  });
+  h+='</div><p class="small muted">買進化寶石會先跳確認框核對寶石階級、出戰寵物、費用與買後餘額；合成碎片在「成就」頁，也會先跳確認框。取消都不會扣點。</p>';
+  return h;
+}
+function bindShop(){
+  bindPetStage();
+  $all("[data-shop-group]").forEach(function(b){b.onclick=function(){shopGroup=b.getAttribute("data-shop-group");render();};});
+  $all("[data-buy]").forEach(function(b){b.onclick=function(){
+    var id=b.getAttribute("data-buy"),err=buyItem(id);
+    if(err){toast(err);return;}
+    render();toast("買到「"+shopItem(id).name+"」了！");
+  };});
+  $all("[data-buy-gem]").forEach(function(b){b.onclick=function(){gemBuyConfirm(shopItem(b.getAttribute("data-buy-gem")));};});
+  $all("[data-equip]").forEach(function(b){b.onclick=function(){toggleEquip(b.getAttribute("data-equip"));};});
+  $all("[data-open-collection]").forEach(function(b){b.onclick=function(){go("collection");};});
+  $all("[data-open-dex]").forEach(function(b){b.onclick=function(){openDex(false);};});
+  bindPendingGateBox(document);
 }
 function viewHome(){
   var p=prof(),st=staminaOf(p);
-  var decor=p.owned.filter(function(id){var it=SHOP.filter(function(s){return s.id===id;})[0];return it&&it.kind==="decor";});
+  var decor=p.equipped.filter(function(id){var it=shopItem(id);return it&&it.kind==="decor";});
   var h="";
   if(!S.pin)h+='<div class="card setup" style="padding:13px 18px"><b>👨‍👩‍👦 家長提醒：</b>家長 PIN 目前還是預設值，請家長盡快到「家長」頁改成孩子猜不到的數字（預設值見「上架 GitHub」說明），也可以在那裡改兩個孩子的名字。</div>';
-  h+='<div class="hero"><img src="academy.webp" alt="快樂學習學院：五座彩色學院塔、微笑太陽與彩虹，小貓、小狗、小恐龍在門口迎接">';
-  if(decor.length)h+='<div class="decor">'+decor.map(function(id){var it=SHOP.filter(function(s){return s.id===id;})[0];return "<span>"+SHOP_ICON[id]+" "+esc(it.name)+"</span>";}).join("")+"</div>";
-  h+='<div class="acads">'+SUBJECTS.map(function(s){return '<button type="button" data-acad="'+s.id+'" style="background:'+SUBJ_COLOR[s.id]+'">'+SUBJ_ICON[s.id]+" "+s.academy+"・"+s.name+"</button>";}).join("")+"</div></div>";
+  h+='<div class="hero"><div class="hero-img"><img src="academy.webp" alt="快樂學習學院：五座彩色學院塔、微笑太陽與彩虹，小貓、小狗、小恐龍在門口迎接">';
+  h+=decorOverlaySVG(p.equipped);
+  if(decor.length)h+='<div class="decor">'+decor.map(function(id){var it=shopItem(id);return "<span>"+SHOP_ICON[id]+" "+esc(it.name)+"</span>";}).join("")+"</div>";
+  h+='</div><div class="acads">'+SUBJECTS.map(function(s){return '<button type="button" data-acad="'+s.id+'" style="background:'+SUBJ_COLOR[s.id]+'">'+SUBJ_ICON[s.id]+" "+s.academy+"・"+s.name+"</button>";}).join("")+"</div></div>";
   var checked=p.lastCheckin===taipeiDate();
   var own=LESSONS.filter(function(l){return l.grade===p.grade;});
   var done=own.filter(function(l){return p.progress[l.id];}).length;
@@ -287,10 +1830,21 @@ function viewHome(){
   h+='<span style="flex:1;min-width:0"><span style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:18px;font-weight:900">小五緩衝課程<span style="background:rgba(255,255,255,.85);color:#b83a2a;border-radius:999px;padding:2px 9px;font-size:11px">'+buffer.length+' 堂・每科 5 堂・已完成 '+bufferDone+' / '+buffer.length+'</span></span>';
   h+='<span style="display:block;margin-top:2px;font-size:14px;font-weight:700;line-height:1.5">'+(p.grade<5?"先挑戰小五緩衝（體力 -25、完成 +20 點），熟了再挑戰小六，不用直接跳級。":"複習小五緩衝打底（體力 -10）；弟弟挑戰小五當緩衝，不用直接跳小六。")+'</span></span>';
   h+='<span style="flex-shrink:0;background:#d94f3d;color:#fff;border-radius:999px;padding:8px 14px;font-weight:900">進入 ›</span></button>';
+  var gift=loginGiftState(p),claimable=awardsClaimableCount(p);
+  var nextMilestone=gift.milestones.filter(function(m){return !m.claimed;})[0];
+  h+='<button type="button" class="awards-entry" id="go-awards" style="background:'+gift.theme.bg+';color:'+gift.theme.color+';border-color:'+gift.theme.color+'">';
+  h+='<span class="ae-ic" style="background:'+gift.theme.color+'">'+gift.theme.icon+'</span>';
+  h+='<span class="ae-main"><span class="ae-title">'+gift.monthNumber+' 月'+gift.theme.name
+    +(claimable>0?'<span class="claim-badge">有 '+claimable+' 個獎勵可以領！</span>':"")+'</span>';
+  h+='<span class="ae-sub">本月已登入 '+gift.loginCount+' 天'
+    +(nextMilestone?(nextMilestone.claimable?'・登入 '+nextMilestone.day+' 天禮包可以領了'
+      :'・再登入 '+(nextMilestone.day-gift.loginCount)+' 天領「'+esc(nextMilestone.rewardLabel)+'」')
+      :'・本月禮包全部領完了，太厲害了')+'・學習成就也在這裡</span></span>';
+  h+='<span class="ae-go" style="background:'+gift.theme.color+'">去領獎 ›</span></button>';
   h+='<div class="grid2"><div>'+petCardHTML(p)+'</div><div>';
   h+='<div class="card"><h2 class="sec">'+esc(p.name)+"，今天想學什麼？</h2>";
   h+='<div class="kv"><span>自己的課程進度（'+gradeName(p.grade)+'）</span><b>'+done+" / "+own.length+" 堂</b></div>";
-  h+='<div class="kv"><span>🐾 寵物等級'+(p.petName?"（"+esc(p.petName)+"）":"")+'</span><b>Lv.'+levelFromXp(p.xp)+" / 10</b></div>";
+  h+='<div class="kv"><span>🐾 寵物等級'+(p.petName?"（"+esc(p.petName)+"）":"")+'・收藏 '+collectedTypes(p).length+'/3</span><b>Lv.'+profileLevel(p)+" / 10</b></div>";
   h+='<div class="kv"><span>🌱 小五緩衝課程（'+(p.grade<5?"先挑戰打底，再上小六":"複習鞏固基礎")+'）</span><b>'+bufferDone+" / "+buffer.length+" 堂</b></div>";
   h+='<div class="kv"><span>今日體力</span><b>'+(st.lifted?"家長已解除限制":st.remaining+" 點（上自己的課 -20）")+"</b></div>";
   h+='<div class="kv"><span>錯題本</span><b>'+Object.keys(p.wrong).length+" 題待挑戰</b></div>";
@@ -301,7 +1855,7 @@ function viewHome(){
   h+='<p class="small muted">體力每天回滿 100 點：上自己的課 -20、跨年級挑戰 -25、複習 -10、錯題挑戰 -5。體力用完寵物休息，家長可用 PIN 補充。</p></div>';
   var other=S.profiles[S.active==="elder"?"younger":"elder"];
   h+='<div class="card"><h2 class="sec">兄弟排行榜</h2><table><tr><th>名字</th><th>年級</th><th>寵物等級</th><th>點數</th><th>完成課程</th></tr>';
-  ["elder","younger"].forEach(function(id){var q=S.profiles[id];h+="<tr><td><b>"+esc(q.name)+"</b></td><td>小"+(q.grade===6?"六":"四")+"</td><td>Lv."+levelFromXp(q.xp)+"</td><td>"+q.points+"</td><td>"+Object.keys(q.progress).length+" 堂</td></tr>";});
+  ["elder","younger"].forEach(function(id){var q=S.profiles[id];h+="<tr><td><b>"+esc(q.name)+"</b></td><td>小"+(q.grade===6?"六":"四")+"</td><td>Lv."+profileLevel(q)+"</td><td>"+q.points+"</td><td>"+Object.keys(q.progress).length+" 堂</td></tr>";});
   h+="</table></div></div></div>";
   return h;
 }
@@ -311,6 +1865,7 @@ function bindHome(){
   $all("[data-open-lesson]").forEach(function(b){b.onclick=function(){openLesson(b.getAttribute("data-open-lesson"));};});
   ["#go-buffer","#go-buffer-top"].forEach(function(sel){var gb=$(sel);if(gb)gb.onclick=function(){courseFilter={subject:"all",track:"all",q:"",grade:5};go("courses");};});
   var c=$("#checkin");if(c)c.onclick=doCheckin;
+  var ga=$("#go-awards");if(ga)ga.onclick=function(){go("awards");};
 }
 function doCheckin(){
   var p=prof(),today=taipeiDate();
@@ -322,7 +1877,9 @@ function doCheckin(){
     else if(diff===2){streak=p.streak+1;freeze=true;}
   }
   var award=10+(streak%7===0?30:0);
-  p.streak=streak;p.lastCheckin=today;p.totalCheckins++;p.points+=award;p.xp+=award;
+  p.streak=streak;p.lastCheckin=today;p.totalCheckins++;p.points+=award;addXp(p,award);
+  p.stats.maxStreak=Math.max(p.stats.maxStreak,streak);
+  if(p.checkinDates.indexOf(today)<0)p.checkinDates.push(today);
   addActivity(p,"checkin","每日打卡（連續 "+streak+" 天）"+(freeze?"，漏一天不中斷":""),award);
   save();render();toast("打卡成功 +"+award+" 點，連續 "+streak+" 天！");
 }
@@ -390,7 +1947,7 @@ function viewLesson(){
   h+='<p><b>🎯 學習目標：</b>'+esc(l.goal)+"</p><h3>重點講解</h3><ul style=\"line-height:2\">";
   l.points.forEach(function(pt){h+="<li>"+esc(pt)+"</li>";});
   h+='</ul><div class="feedback ok"><b>💡 範例：</b>'+esc(l.example)+"</div>";
-  h+='<p class="muted">測驗共 3 題，答錯會即時顯示正解並收進錯題本。開始測驗消耗體力 '+cost+' 點（目前 '+(st.lifted?"今日無限制":st.remaining+" 點")+"）。"+(pr?"你已完成過，最佳成績 "+pr.best+"/3，再挑戰答得更好有 +10 點。":"首次完成可得 "+(l.grade===p.grade?"30～60":l.grade>p.grade?"50～80":"15～30")+" 點。")+"</p>";
+  h+='<p class="muted">測驗共 3 題，答錯會即時顯示正解並收進錯題本。開始測驗消耗體力 '+cost+' 點（目前 '+(st.lifted?"今日無限制":st.remaining+" 點")+"）。"+(pr?"你已完成過，最佳成績 "+pr.best+"/3，再挑戰答得更好有 +10 點，寵物經驗每次完成都完整給。":"首次完成可得 "+(l.grade===p.grade?"30～60":l.grade>p.grade?"50～80":"15～30")+" 點，寵物經驗同步增加。")+"</p>";
   if(!st.lifted&&st.remaining<cost)h+='<div class="feedback no">⚡ 體力不夠了，寵物要休息囉！明天體力自動回滿，或請家長到「家長」頁用 PIN 補充。</div>';
   h+='<button type="button" class="btn" id="start-quiz" '+(!st.lifted&&st.remaining<cost?"disabled":"")+">▶ 開始測驗（體力 -"+cost+"）</button></div>";
   return h;
@@ -438,33 +1995,41 @@ function bindQuiz(){
 function finishQuiz(){
   var p=prof(),l=LESSON_BY_ID[quiz.lessonId];
   var correct=quiz.answers.filter(Boolean).length,total=l.quiz.length;
-  var prev=p.progress[l.id],first=!prev,award=0;
-  if(first){award=l.grade===p.grade?30+10*correct:l.grade>p.grade?50+10*correct:15+5*correct;}
-  else if(correct>prev.best)award=10;
-  var oldLevel=levelFromXp(p.xp);
+  var prev=p.progress[l.id],first=!prev;
+  /* 寵物經驗每次完成完整給（複習也一樣，約 3 週滿級）；
+     點數防刷：首次全額，複習僅答得比上次好 +10。 */
+  var xpAward=l.grade===p.grade?30+10*correct:l.grade>p.grade?50+10*correct:15+5*correct;
+  var award=first?xpAward:(correct>prev.best?10:0);
+  var oldLevel=profileLevel(p);
   p.progress[l.id]={best:Math.max(prev?prev.best:0,correct),completions:(prev?prev.completions:0)+1,at:Date.now()};
-  p.points+=award;p.xp+=award;
-  var tag=l.grade>p.grade?"跨年級挑戰":l.grade<p.grade?"複習":"完成課程";
+  p.points+=award;addXp(p,xpAward);
+  if(correct===total)p.stats.perfectCount++;
+  var tag=l.grade>p.grade?(l.grade===5?"小五緩衝挑戰":"跨年級挑戰"):l.grade<p.grade?(l.grade===5?"小五緩衝複習":"複習"):"完成課程";
   addActivity(p,"lesson",tag+"「"+l.title+"」答對 "+correct+"/"+total,award);
   save();
-  var newLevel=levelFromXp(p.xp);
-  quiz={done:true,lessonId:l.id,correct:correct,total:total,award:award,first:first,leveled:newLevel>oldLevel,newLevel:newLevel};
+  var newLevel=profileLevel(p);
+  quiz={done:true,lessonId:l.id,correct:correct,total:total,award:award,xpAward:xpAward,first:first,leveled:newLevel>oldLevel,newLevel:newLevel,pendingGate:profilePendingGate(p)};
   view="result";render();window.scrollTo(0,0);
 }
 function viewResult(){
   var p=prof(),l=LESSON_BY_ID[quiz.lessonId];
   var h='<div class="card petbox">';
-  if(p.petType)h+='<div class="bob">'+petSVG(p.petType,levelFromXp(p.xp),p.equipped,200)+"</div>";
-  h+='<h2 class="sec" style="font-size:28px">'+(quiz.correct===quiz.total?"🏆 全部答對，太厲害了！":quiz.correct>=2?"🎉 完成課程！":"💪 完成課程，錯題本見！")+"</h2>";
+  if(p.petType)h+=petStageHTML(p,false,quiz.leveled);
+  h+='<h2 class="sec" style="font-size:28px;margin-top:12px">'+(quiz.correct===quiz.total?"🏆 全部答對，太厲害了！":quiz.correct>=2?"🎉 完成課程！":"💪 完成課程，錯題本見！")+"</h2>";
   h+='<p style="font-size:20px"><b>'+esc(l.title)+"</b><br>答對 "+quiz.correct+" / "+quiz.total+" 題　"+stars(quiz.correct,quiz.total)+"</p>";
   h+='<p style="font-size:20px">⭐ '+(quiz.award>0?"獲得 "+quiz.award+" 點！":"這次沒有點數，答得比上次好有 +10 點")+"</p>";
-  if(quiz.leveled&&p.petType)h+='<div class="feedback ok" style="font-size:18px">✨ '+esc(p.petName)+" 進化了！Lv."+quiz.newLevel+"・"+PET_EVO[p.petType][quiz.newLevel-1]+" ✨</div>";
+  if(p.petType)h+='<p style="font-size:18px;font-weight:900;color:#b56f12">🐾 '+esc(p.petName)+' 寵物經驗 +'+quiz.xpAward+'（目前 '+p.xp+' 經驗，Lv.'+profileLevel(p)+'）</p>';
+  else h+='<p style="font-size:18px;font-weight:900;color:#b56f12">🐾 經驗 +'+quiz.xpAward+'，領養寵物後會繼承這些經驗</p>';
+  if(quiz.leveled&&p.petType)h+='<div class="feedback ok" style="font-size:18px">✨ '+esc(p.petName)+" 進化了！Lv."+quiz.newLevel+"・"+esc(PET_EVO[p.petType][quiz.newLevel-1])+" ✨</div>";
+  if(quiz.pendingGate!==null&&p.petType)h+=pendingGateBoxHTML(p);
   h+='<div class="pinrow" style="justify-content:center"><button type="button" class="btn" id="res-courses">繼續上課</button><button type="button" class="btn ghost" id="res-home">回學園</button></div></div>';
   return h;
 }
 function bindResult(){
+  bindPetStage();
   $("#res-courses").onclick=function(){go("courses");};
   $("#res-home").onclick=function(){go("home");};
+  bindPendingGateBox(document);
 }
 
 /* ---------------- 錯題本 ---------------- */
@@ -515,7 +2080,7 @@ function bindWrong(){
   $all("[data-wopt]").forEach(function(b){b.onclick=function(){
     var k=wrongRun.keys[wrongRun.idx],w=p.wrong[k],l=LESSON_BY_ID[w.lessonId],q=l.quiz[w.qIndex],oi=+b.getAttribute("data-wopt");
     wrongRun.picked=oi;
-    if(oi===q.correct){delete p.wrong[k];p.points+=5;p.xp+=5;wrongRun.fixed++;addActivity(p,"wrong","錯題挑戰答對「"+l.title+"」",5);}
+    if(oi===q.correct){delete p.wrong[k];p.points+=5;addXp(p,5);wrongRun.fixed++;p.stats.wrongFixed++;addActivity(p,"wrong-fix","訂正錯題「"+l.title+"」",5);}
     else p.wrong[k].times++;
     save();render();
   };});
@@ -524,38 +2089,6 @@ function bindWrong(){
     else{wrongRun.done=true;render();}
   };
   var bk=$("#wrong-back");if(bk)bk.onclick=function(){wrongRun=null;render();};
-}
-/* ---------------- 商店 ---------------- */
-function viewShop(){
-  var p=prof();
-  var h='<h2 class="sec">🛍️ 點數商店（'+esc(p.name)+" 有 "+p.points+" 點）</h2>";
-  h+='<p class="muted">飾品會穿在寵物身上，裝飾會出現在學園首頁。領養和更換寵物免費，點數用在這裡。</p><div class="grid">';
-  SHOP.forEach(function(it){
-    var owned=p.owned.indexOf(it.id)>=0,eq=p.equipped.indexOf(it.id)>=0;
-    h+='<div class="card shopitem"><div class="ic">'+SHOP_ICON[it.id]+'</div><h3 style="margin:6px 0">'+esc(it.name)+'</h3>';
-    h+='<p class="small muted" style="margin:2px 0">'+esc(it.blurb)+"・"+(it.kind==="decor"?"學園裝飾":"寵物飾品")+"</p>";
-    if(!owned)h+='<p class="price">⭐ '+it.price+' 點</p><button type="button" class="btn small" data-buy="'+it.id+'" '+(p.points<it.price?"disabled":"")+">"+(p.points<it.price?"點數不夠":"買下來")+"</button>";
-    else if(it.kind==="decor")h+='<p class="price">已擁有・展示中</p>';
-    else h+='<p class="price">已擁有</p><button type="button" class="btn small '+(eq?"ghost":"")+'" data-equip="'+it.id+'">'+(eq?"脫下來":"穿上去")+"</button>";
-    h+="</div>";
-  });
-  return h+"</div>";
-}
-function bindShop(){
-  var p=prof();
-  $all("[data-buy]").forEach(function(b){b.onclick=function(){
-    var it=SHOP.filter(function(s){return s.id===b.getAttribute("data-buy");})[0];
-    if(p.points<it.price)return;
-    p.points-=it.price;p.owned.push(it.id);
-    if(it.kind==="accessory")p.equipped.push(it.id);
-    addActivity(p,"shop","買了「"+it.name+"」",-it.price);
-    save();render();toast("買到「"+it.name+"」了！");
-  };});
-  $all("[data-equip]").forEach(function(b){b.onclick=function(){
-    var id=b.getAttribute("data-equip"),i=p.equipped.indexOf(id);
-    if(i>=0)p.equipped.splice(i,1);else p.equipped.push(id);
-    save();render();
-  };});
 }
 
 /* ---------------- 家長 PIN ----------------
@@ -601,6 +2134,11 @@ function viewParent(){
     return h;
   }
   var h='<h2 class="sec">🔐 家長專區 <button type="button" class="btn ghost small" id="parent-lock">鎖定</button></h2>';
+  h+='<button type="button" class="parent-dex-card" id="parent-dex"><span class="pd-ic">🐾</span><span class="pd-main">'
+    +'<b style="font-size:17px">進化圖鑑與解鎖獎勵（家長預覽完整版）</b><br>'
+    +'<span class="small">家長預覽：小貓、小狗、小恐龍 Lv.1–10 全部進化樣子、名字與經驗門檻一次看，含 Lv.10 完整版，方便你確認決定；孩子圖鑑的 Lv.10 目前只顯示剪影＋問號「???傳說」，實際進化到 Lv.10 才揭曉。每解鎖一階領點數，集滿單隻送限定裝飾＋進化寶石，三隻全圖鑑送傳說裝飾。'
+    +["elder","younger"].map(function(id){var q=S.profiles[id];return esc(q.name)+"可領 "+dexState(q).claimableCount+" 個";}).join("・")+'。</span></span>'
+    +'<span class="btn small" style="flex-shrink:0">家長預覽 ›</span></button>';
   ["elder","younger"].forEach(function(id){
     var p=S.profiles[id],st=staminaOf(p),own=LESSONS.filter(function(l){return l.grade===p.grade;});
     var done=own.filter(function(l){return p.progress[l.id];}).length;
@@ -610,8 +2148,20 @@ function viewParent(){
     h+='<div class="kv"><span>自己的課程</span><b>'+done+" / "+own.length+" 堂</b></div>";
     h+='<div class="kv"><span>🌱 小五緩衝課程</span><b>'+bufferDone+" / "+buffer.length+" 堂</b></div>";
     h+='<div class="kv"><span>全部完成（含跨年級/複習）</span><b>'+Object.keys(p.progress).length+" 堂</b></div>";
-    h+='<div class="kv"><span>點數 / 經驗值 / 寵物等級</span><b>'+p.points+" 點 / "+p.xp+" XP / Lv."+levelFromXp(p.xp)+"</b></div>";
-    h+='<div class="kv"><span>寵物</span><b>'+(p.petType?esc(p.petName)+"（"+PET_EVO[p.petType][levelFromXp(p.xp)-1]+"）":"尚未領養")+"</b></div>";
+    h+='<div class="kv"><span>點數 / 經驗值 / 寵物等級</span><b>'+p.points+" 點 / "+p.xp+" XP / Lv."+profileLevel(p)+"</b></div>";
+    h+='<div class="kv"><span>出戰寵物</span><b>'+(p.petType?esc(p.petName)+"（"+PET_EVO[p.petType][profileLevel(p)-1]+"）":"尚未領養")+"</b></div>";
+    var coll=collectedTypes(p);
+    h+='<div class="kv"><span>寵物收藏 '+coll.length+'/3</span><b>'+(coll.length?coll.map(function(t){var q=p.pets[t];return PET_LABEL[t]+"「"+esc(q.name)+"」Lv."+petLevelOf(q)+(t===p.petType?"・出戰中":"");}).join("、"):"尚未收藏")+"</b></div>";
+    if(profilePendingGate(p)!==null)h+='<div class="kv"><span>進化提醒</span><b>出戰寵物經驗已達標，差進化道具就能進化到 Lv.'+profilePendingGate(p)+'（商店點數購買）</b></div>';
+    var achStates=achievementStates(p),achClaimed=achStates.filter(function(a){return a.claimed;}).length;
+    var achClaimable=achStates.filter(function(a){return a.claimable;}).length;
+    var giftState=loginGiftState(p);
+    var giftsClaimed=giftState.milestones.filter(function(m){return m.claimed;}).length;
+    var giftsClaimable=giftState.milestones.filter(function(m){return m.claimable;}).length;
+    var achRate=Math.round(achClaimed/achStates.length*100);
+    h+='<div class="kv"><span>學習成就 '+achClaimed+'/'+achStates.length+'（完成率 '+achRate+'%）'+(achClaimable?' <span class="claim-badge">'+achClaimable+' 個獎勵待領取</span>':"")+'</span><b>'+achRate+'%</b></div>';
+    h+='<div class="progress" style="margin:2px 0 8px"><i style="width:'+achRate+'%"></i></div>';
+    h+='<div class="kv"><span>'+giftState.monthNumber+' 月'+giftState.theme.name+'：本月登入 '+giftState.loginCount+' 天，禮包已領 '+giftsClaimed+'/'+giftState.milestones.length+(giftsClaimable?'（'+giftsClaimable+' 份待領取）':"")+'</span><b>💎 碎片 ×'+p.gemFragments+'</b></div>';
     h+='<div class="kv"><span>錯題本</span><b>'+Object.keys(p.wrong).length+" 題</b></div>";
     h+='<div class="kv"><span>連續打卡 / 累計打卡</span><b>'+p.streak+" 天 / "+p.totalCheckins+" 次</b></div>";
     h+='<div class="kv"><span>今日體力</span><b>'+(st.lifted?"已解除限制":st.remaining+" / "+STAMINA_MAX+"（已用 "+st.used+(st.bonus?"，家長補充 "+st.bonus:"")+"）")+"</b></div>";
@@ -620,7 +2170,7 @@ function viewParent(){
     h+='<button type="button" class="btn blue small" data-stamina="'+id+':full">補滿</button>';
     h+='<button type="button" class="btn ghost small" data-stamina="'+id+':lift">今日解除限制</button></div>';
     h+='<label class="f">改名字</label><div class="pinrow"><input type="text" id="rename-'+id+'" maxlength="12" value="'+esc(p.name)+'"><button type="button" class="btn ghost small" data-rename="'+id+'">儲存名字</button></div>';
-    h+='<p style="margin:16px 0 4px"><button type="button" class="btn ghost small" data-reset="'+id+'" style="color:var(--red)">重置'+esc(p.name)+'的進度</button> <span class="small muted">點數、課程、錯題本、寵物、商店物品、打卡、體力全部清回零。</span></p>';
+    h+='<p style="margin:16px 0 4px"><button type="button" class="btn ghost small" data-reset="'+id+'" style="color:var(--red)">重置'+esc(p.name)+'的進度</button> <span class="small muted">點數、課程、錯題本、寵物收藏、商店物品、成就、禮包、圖鑑獎勵、打卡、體力全部清回零。</span></p>';
     if(p.activity.length){
       h+='<h4>最近活動</h4><table><tr><th>時間</th><th>內容</th><th>點數</th></tr>';
       p.activity.slice(0,12).forEach(function(a){h+="<tr><td>"+new Date(a.t).toLocaleString("zh-TW",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})+"</td><td>"+esc(a.label)+"</td><td>"+(a.points>0?"+"+a.points:a.points)+"</td></tr>";});
@@ -649,7 +2199,8 @@ function bindParent(){
     $("#pin-input").onkeydown=function(e){if(e.key==="Enter")tryUnlock();};
     return;
   }
-  $("#parent-lock").onclick=function(){parentUnlocked=false;render();};
+  $("#parent-lock").onclick=function(){parentUnlocked=false;dexStateUI.parentPreview=false;render();};
+  var pd=$("#parent-dex");if(pd)pd.onclick=function(){openDex(true);};
   $all("[data-stamina]").forEach(function(b){b.onclick=function(){
     var parts=b.getAttribute("data-stamina").split(":"),p=S.profiles[parts[0]],st=staminaOf(p);
     if(parts[1]==="lift")p.stamina={date:st.date,used:st.used,bonus:st.bonus,lifted:true};
@@ -715,23 +2266,48 @@ function cloudRef(){return fb.db.collection("users").doc(fb.user.uid);}
 /* 合併本機與雲端進度：首次登入、換裝置、離線玩過再登入都不遺失。
    課程完成取聯集（最佳成績取高）、點數／經驗／打卡取高、商店物品取聯集、
    錯題本取聯集；名字、寵物、家長 PIN 以有設定的一邊為準，兩邊都有時以較新的一邊為準。 */
-function mergeProfile(local,cloud,localNewer,defaultName){
-  var a=local||{},b=cloud||{};
-  var m=freshProfile(defaultName,a.grade||b.grade||4);
+function mergeProfile(local,cloud,localNewer,defaultName,grade){
+  var a=normalizeProfile(local&&typeof local==="object"?JSON.parse(JSON.stringify(local)):freshProfile(defaultName,grade),defaultName,grade);
+  var b=normalizeProfile(cloud&&typeof cloud==="object"?JSON.parse(JSON.stringify(cloud)):freshProfile(defaultName,grade),defaultName,grade);
+  var m=freshProfile(defaultName,grade);
   m.name=(a.name&&a.name!==defaultName&&(!b.name||b.name===defaultName))?a.name
         :(b.name&&b.name!==defaultName&&(!a.name||a.name===defaultName))?b.name
-        :(localNewer?(a.name||b.name):(b.name||a.name))||defaultName;
-  m.points=Math.max(a.points||0,b.points||0);
-  m.xp=Math.max(a.xp||0,b.xp||0);
-  var petSide=(a.petType&&b.petType)?(localNewer?a:b):(a.petType?a:b);
-  m.petType=petSide.petType||null;m.petName=petSide.petName||"";
-  m.owned=[];(a.owned||[]).concat(b.owned||[]).forEach(function(id){if(m.owned.indexOf(id)<0)m.owned.push(id);});
-  m.equipped=[];(a.equipped||[]).concat(b.equipped||[]).forEach(function(id){if(m.owned.indexOf(id)>=0&&m.equipped.indexOf(id)<0)m.equipped.push(id);});
-  m.streak=Math.max(a.streak||0,b.streak||0);
-  m.totalCheckins=Math.max(a.totalCheckins||0,b.totalCheckins||0);
+        :(localNewer?a.name:b.name)||defaultName;
+  m.points=Math.max(a.points,b.points);
+  m.owned=uniq(a.owned.concat(b.owned));
+  /* 寵物收藏逐隻合併：經驗取高、保底等級取高、飾品取聯集，舊寵物不遺失 */
+  PET_TYPES.forEach(function(t){
+    var pa=a.pets[t],pb=b.pets[t];
+    if(!pa&&!pb)return;
+    var win=!pb?pa:!pa?pb:(pa.xp>pb.xp?pa:pb.xp>pa.xp?pb:(localNewer?pa:pb));
+    m.pets[t]={name:win.name,xp:Math.max(pa?pa.xp:0,pb?pb.xp:0),
+      petLevel:Math.max(pa?pa.petLevel:1,pb?pb.petLevel:1),
+      equipped:uniq((pa?pa.equipped:[]).concat(pb?pb.equipped:[]))};
+  });
+  var activeType=(localNewer?a.petType:b.petType);
+  if(!activeType||!m.pets[activeType])activeType=(localNewer?b.petType:a.petType);
+  if(!activeType||!m.pets[activeType]){var types=collectedTypes(m);activeType=types.length?types[0]:null;}
+  m.petType=activeType;
+  if(activeType){m.petName=m.pets[activeType].name;m.xp=m.pets[activeType].xp;m.petLevel=m.pets[activeType].petLevel;}
+  else{m.xp=Math.max(a.xp,b.xp);m.petLevel=Math.max(a.petLevel,b.petLevel);m.petName=a.petName||b.petName||"";}
+  m.equipped=uniq(decorIds(a.equipped.concat(b.equipped)).filter(function(id){return m.owned.indexOf(id)>=0;})
+    .concat(activeType?m.pets[activeType].equipped:accessoryIds(a.equipped.concat(b.equipped))));
+  m.streak=Math.max(a.streak,b.streak);
+  m.totalCheckins=Math.max(a.totalCheckins,b.totalCheckins);
   m.lastCheckin=[a.lastCheckin,b.lastCheckin].filter(Boolean).sort().pop()||null;
+  m.checkinDates=uniq(a.checkinDates.concat(b.checkinDates)).sort();
+  m.gemFragments=Math.max(a.gemFragments,b.gemFragments);
+  m.achievementClaims=uniq(a.achievementClaims.concat(b.achievementClaims));
+  m.dexClaims=uniq(a.dexClaims.concat(b.dexClaims));
+  m.loginGiftClaims={};
+  [a.loginGiftClaims,b.loginGiftClaims].forEach(function(src){
+    Object.keys(src).forEach(function(k){m.loginGiftClaims[k]=uniq((m.loginGiftClaims[k]||[]).concat(src[k]));});
+  });
+  m.stats={maxStreak:Math.max(a.stats.maxStreak,b.stats.maxStreak),
+           perfectCount:Math.max(a.stats.perfectCount,b.stats.perfectCount),
+           wrongFixed:Math.max(a.stats.wrongFixed,b.stats.wrongFixed)};
   m.progress={};
-  [a.progress||{},b.progress||{}].forEach(function(src){
+  [a.progress,b.progress].forEach(function(src){
     Object.keys(src).forEach(function(id){
       var cur=m.progress[id],v=src[id]||{};
       m.progress[id]={best:Math.max(cur?cur.best:0,v.best||0),
@@ -740,14 +2316,14 @@ function mergeProfile(local,cloud,localNewer,defaultName){
     });
   });
   m.wrong={};
-  [a.wrong||{},b.wrong||{}].forEach(function(src){
+  [a.wrong,b.wrong].forEach(function(src){
     Object.keys(src).forEach(function(k){
       var cur=m.wrong[k],v=src[k]||{};
       m.wrong[k]={lessonId:v.lessonId||(cur&&cur.lessonId),qIndex:(v.qIndex!=null?v.qIndex:(cur&&cur.qIndex)),
                   times:Math.max(cur?cur.times:0,v.times||0)};
     });
   });
-  var sa=a.stamina||{},sb=b.stamina||{};
+  var sa=a.stamina,sb=b.stamina;
   if(sa.date&&sa.date===sb.date){
     m.stamina={date:sa.date,used:Math.max(sa.used||0,sb.used||0),
                bonus:Math.max(sa.bonus||0,sb.bonus||0),lifted:!!(sa.lifted||sb.lifted)};
@@ -756,13 +2332,13 @@ function mergeProfile(local,cloud,localNewer,defaultName){
     m.stamina={date:st.date||"",used:st.used||0,bonus:st.bonus||0,lifted:!!st.lifted};
   }
   var seen={},acts=[];
-  (a.activity||[]).concat(b.activity||[]).forEach(function(x){
+  a.activity.concat(b.activity).forEach(function(x){
     if(!x)return;var k=x.t+"|"+x.kind+"|"+x.label;
     if(!seen[k]){seen[k]=1;acts.push(x);}
   });
   acts.sort(function(x,y){return (y.t||0)-(x.t||0);});
-  m.activity=acts.slice(0,60);
-  return m;
+  m.activity=acts.slice(0,120);
+  return normalizeProfile(m,defaultName,grade);
 }
 function mergeStates(local,cloud){
   var localNewer=(local.updatedAt||0)>=(cloud.updatedAt||0);
@@ -770,8 +2346,8 @@ function mergeStates(local,cloud){
   m.active=local.active||cloud.active||"elder";
   m.setupDone=!!(local.setupDone||cloud.setupDone);
   m.pin=(local.pin&&cloud.pin)?(localNewer?local.pin:cloud.pin):(local.pin||cloud.pin||null);
-  m.profiles.elder=mergeProfile(local.profiles&&local.profiles.elder,cloud.profiles&&cloud.profiles.elder,localNewer,"哥哥");
-  m.profiles.younger=mergeProfile(local.profiles&&local.profiles.younger,cloud.profiles&&cloud.profiles.younger,localNewer,"弟弟");
+  m.profiles.elder=mergeProfile(local.profiles&&local.profiles.elder,cloud.profiles&&cloud.profiles.elder,localNewer,"哥哥",6);
+  m.profiles.younger=mergeProfile(local.profiles&&local.profiles.younger,cloud.profiles&&cloud.profiles.younger,localNewer,"弟弟",4);
   m.updatedAt=Math.max(local.updatedAt||0,cloud.updatedAt||0);
   return m;
 }
@@ -781,7 +2357,7 @@ function pullCloud(){
       var data=doc.data();
       if(data.state&&data.state.profiles&&data.state.profiles.elder&&data.state.profiles.younger){
         /* 不直接覆蓋：先把這台裝置的本機進度與雲端合併，再寫回雲端 */
-        S=mergeStates(S,data.state);
+        S=normalizeState(mergeStates(S,data.state));
         S.updatedAt=Date.now();
         try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){}
         render();
@@ -934,6 +2510,7 @@ function cleanIndexHTML(){
   var clone=document.documentElement.cloneNode(true);
   var app=clone.querySelector("#app");if(app)app.innerHTML="";
   var t=clone.querySelector("#toast");if(t){t.textContent="";t.className="";}
+  ["#modal-root","#evo-root"].forEach(function(sel){var el=clone.querySelector(sel);if(el)el.innerHTML="";});
   /* 匯出時移除執行期動態載入的 Firebase 程式庫標籤，匯出的 index.html 開啟時會自己載入 */
   Array.prototype.slice.call(clone.querySelectorAll('script[src*="gstatic.com/firebasejs"]')).forEach(function(s){s.remove();});
   /* 無資料夾版：匯出的 index.html 把圖示與學園圖路徑改成根目錄平放，手機逐個選檔上傳即可 */
@@ -941,7 +2518,7 @@ function cleanIndexHTML(){
 }
 function rootManifest(){return JSON.stringify({
   name:"快樂學習學院",short_name:"快樂學習學院",
-  description:"兩兄弟共用的學習學園：國語、數學、英語、自然、社會五間學院，小四、小五緩衝、小六（含國一先修 10 堂）共 "+LESSONS.length+" 堂課，課程測驗、體力制、寵物進化、點數商店與家長專區。",
+  description:"兩兄弟共用的學習學園：國語、數學、英語、自然、社會五間學院，小四、小五緩衝、小六（含國一先修 10 堂）共 "+LESSONS.length+" 堂課，課程測驗、體力制、寵物收藏與進化圖鑑、學習成就、每月登入禮包、季節節日商店與家長專區。",
   lang:"zh-Hant",start_url:".",scope:".",display:"standalone",orientation:"any",
   background_color:"#eaf7ff",theme_color:"#ff8a3d",
   icons:[{src:"icon-192.png",sizes:"192x192",type:"image/png",purpose:"any"},
@@ -976,7 +2553,12 @@ function readmeText(){return [
 "# 快樂學習學院","","兩兄弟共用的學習學園 PWA：小六哥哥 + 小四弟弟，各自檔案與進度。",
 "國語、數學、英語、自然、社會五間學院，小四 25 堂＋小五緩衝 25 堂＋小六 31 堂（含國一先修 10 堂，數學、英文、自然各追加 2 堂），",
 "共 "+LESSONS.length+" 堂課、"+LESSONS.reduce(function(n,l){return n+l.quiz.length;},0)+" 題測驗；弟弟先挑戰小五緩衝打底再上小六，哥哥複習小五鞏固基礎。體力制（每日 100 點）、",
-"貓／狗／恐龍寵物 10 級進化、點數商店、錯題本、每日打卡、家長 PIN 專區。","",
+"貓／狗／恐龍寵物收藏制（各一隻、舊寵物留著、切換免費）與 10 級進化（Lv.3/6/9/10 需進化寶石，",
+"經驗門檻 Lv.10 共 4455、約 3 週滿級，複習給完整寵物經驗）、進化圖鑑與解鎖獎勵（Lv.10 剪影保密，",
+"家長預覽完整版）、14 個學習成就、每月登入禮包（累計 1/3/7/14/21/28 天）、進化寶石碎片合成、",
+"季節（春櫻/夏海/秋楓/冬雪）與節日（聖誕/新年/萬聖/中秋/端午）商店裝飾、動態寵物、",
+"錯題本、每日打卡、家長 PIN 專區。舊版進度自動遷移：舊寵物成為收藏第一隻，等級不降級，",
+"點數／課程／錯題／打卡／PIN／商店全部保留。","",
 "## 使用方式","","直接開 GitHub Pages 連結即可使用；手機瀏覽器可「加入主畫面」安裝成 App，離線也能上課。",
 "家長 PIN 預設為 000000（六個 0），首次使用請家長盡快到家長專區改掉，並可改孩子名字。",
 "進度先存在瀏覽器本機；按學園上方「用 Google 登入綁定進度」後同步到 Firebase Firestore，",
@@ -1030,7 +2612,7 @@ function viewGuide(){
   var h='<div class="card"><h2 class="sec" style="font-size:25px">🚀 上架 GitHub（分享版 PWA）</h2>';
   h+='<p>這頁是給學園主人的上架手冊：下載檔案包、放上 GitHub Pages、開啟固定連結，別人就能安裝成 App 使用；每個家庭各自設定孩子名字與家長 PIN（預設六個 0，請提醒家長盡快改掉），進度互不干擾。</p>';
   h+='<p class="muted">目前模式：<b>'+esc(fb.syncState)+'</b>；Firebase 設定：'+(cfg?"已設定完成（專案 "+esc(cfg.projectId||"")+"，Google 登入已啟用、授權網域 coguly71.github.io 已加入）":"尚未填入，先用本機模式")+"</p>";
-  h+='<p class="muted">目前版本：<b>v'+APP_VERSION+'</b>・共 '+LESSONS.length+' 堂課、'+LESSONS.reduce(function(n,l){return n+l.quiz.length;},0)+' 題測驗（含小五緩衝 25 堂、國一先修 10 堂）。</p>';
+  h+='<p class="muted">目前版本：<b>v'+APP_VERSION+'</b>・共 '+LESSONS.length+' 堂課、'+LESSONS.reduce(function(n,l){return n+l.quiz.length;},0)+' 題測驗（含小五緩衝 25 堂、國一先修 10 堂）。v7 新增寵物收藏制、進化寶石門檻、進化圖鑑與獎勵、學習成就、每月登入禮包、季節節日裝飾與動態寵物；舊版進度（本機／Firebase）自動遷移不歸零。</p>';
   h+='<div class="pinrow"><button type="button" class="btn blue" id="btn-login">'+(fb.user?"已用 Google 登入綁定":"用 Google 登入綁定進度")+'</button>';
   if(fb.user)h+='<button type="button" class="btn ghost" id="btn-logout">登出</button>';
   h+='<button type="button" class="btn green hidden" id="btn-install">安裝成 App</button></div>';
@@ -1102,7 +2684,7 @@ function bindGuide(){
     f.text().then(function(txt){
       var obj=JSON.parse(txt);
       if(!obj.profiles||!obj.profiles.elder||!obj.profiles.younger)throw new Error("bad");
-      S=obj;save();render();toast("存檔匯入完成");
+      S=normalizeState(obj);save();render();toast("存檔匯入完成");
     }).catch(function(){toast("匯入失敗，檔案格式不正確");});
   };
 }
@@ -1117,11 +2699,15 @@ function render(){
   else if(view==="result"){body=viewResult();bind=bindResult;}
   else if(view==="wrong"){body=viewWrong();bind=bindWrong;}
   else if(view==="shop"){body=viewShop();bind=bindShop;}
+  else if(view==="awards"){body=viewAwards();bind=bindAwards;}
+  else if(view==="dex"){if(!parentUnlocked)dexStateUI.parentPreview=false;body=viewDex();bind=bindDex;}
+  else if(view==="collection"){body=viewCollection();bind=bindCollection;}
   else if(view==="parent"){body=viewParent();bind=bindParent;}
   else if(view==="guide"){body=viewGuide();bind=bindGuide;}
   app.innerHTML=headerHTML()+body;
   bindHeader();if(bind)bind();
 }
+S=normalizeState(S); /* 舊版進度無痛遷移：舊寵物進收藏、等級不降級 */
 render();
 initFirebase();
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){

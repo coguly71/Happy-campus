@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ff8a3d">
-<meta name="description" content="快樂學習學院：兩兄弟共用的學習學園，國語、數學、英語、自然、社會五間學院，小四、小五緩衝、小六（含國一先修 7 堂），另有英文進階 12 堂，共 81 堂課，課程測驗、體力制、寵物收藏與進化圖鑑、學習成就、每月登入禮包、季節節日商店與家長專區。">
+<meta name="description" content="快樂學習學院：兩兄弟共用的學習學園，國語、數學、英語、自然、社會五間學院，小四、小五緩衝、小六（含國一先修 7 堂），另有英文進階 12 堂，共 81 堂課，課程測驗、體力制、寵物收藏與進化圖鑑、學習成就與挑戰成就、每月登入禮包、季節節日商店與家長專區。">
 <title>快樂學習學院</title>
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
@@ -156,6 +156,8 @@ pre{white-space:pre-wrap;word-break:break-word}
 .egg-wiggle{animation:egg-wiggle 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
 @keyframes egg-wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 .twinkle{animation:twinkle 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.sway{animation:sway 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:top center}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
 @keyframes twinkle{0%,100%{transform:scale(.72) rotate(0);opacity:.45}50%{transform:scale(1.15) rotate(18deg);opacity:1}}
 .pet-silhouette-body{filter:brightness(0) saturate(0) drop-shadow(0 0 3px rgba(255,201,60,.55));opacity:.92}
 .decor-fall{animation:decor-fall 4.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
@@ -282,7 +284,7 @@ pre{white-space:pre-wrap;word-break:break-word}
 .parent-dex-card .pd-ic{font-size:30px;flex-shrink:0}
 .parent-dex-card .pd-main{flex:1;min-width:0}
 @media(prefers-reduced-motion:reduce){
-.bob,.pet-breathe,.pet-eye,.pet-tail,.pet-ear-left,.pet-ear-right,.pet-wing-left,.pet-wing-right,.pet-crest,.pet-aura-pulse,.egg-wiggle,.twinkle,.pet-level-burst,.pet-reacting .pet-stage-inner,.pet-celebrating .pet-stage-inner,.pet-tap-heart,.pet-speech,.decor-fall,.evo-ring,.evo-ring-inner,.evo-glow,.evo-charging .evo-pet,.evo-reveal .evo-pet,.evo-flash,.evo-particle,.evo-converge,.evo-name-pop,.evo-ready-glow,.award-claimable,.modal-sheet{animation:none!important}
+.bob,.pet-breathe,.pet-eye,.pet-tail,.pet-ear-left,.pet-ear-right,.pet-wing-left,.pet-wing-right,.pet-crest,.pet-aura-pulse,.egg-wiggle,.twinkle,.sway,.pet-level-burst,.pet-reacting .pet-stage-inner,.pet-celebrating .pet-stage-inner,.pet-tap-heart,.pet-speech,.decor-fall,.evo-ring,.evo-ring-inner,.evo-glow,.evo-charging .evo-pet,.evo-reveal .evo-pet,.evo-flash,.evo-particle,.evo-converge,.evo-name-pop,.evo-ready-glow,.award-claimable,.modal-sheet{animation:none!important}
 }
 .heart-float{animation:heart-float 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes heart-float{0%{transform:translateY(4px) scale(.8);opacity:0}25%{opacity:1}100%{transform:translateY(-16px) scale(1.05);opacity:0}}
@@ -305,10 +307,13 @@ pre{white-space:pre-wrap;word-break:break-word}
    每月登入禮包、季節節日裝飾、動態寵物（與手機版同步）。
    v8：英文課程升級為「英文進階」（小四 5 堂、小六 7 堂，依程度提升，
    課程 ID 不變、已完成進度保留；小五緩衝維持分享版題目）。
+   v9：寵物升級門檻拉長 3 倍（Lv.10 共 13365 經驗、約 2 個月滿級，
+   既有等級不降級、複習給完整寵物經驗但不重複給點數），新增 15 個
+   挑戰成就（過去紀錄回溯計算）與 3 件挑戰限定裝飾（與手機版同步）。
    進度先存瀏覽器本機（localStorage）；用 Google 登入綁定後同步到
    Firestore，換裝置登入同一帳號可接續。首次登入會合併本機進度，不遺失。
    ================================================================ */
-var APP_VERSION = 8;
+var APP_VERSION = 9;
 /* Firebase 設定（已設定完成：Google 登入已啟用、Firestore 已建立、
    授權網域 coguly71.github.io 已加入。Web 版 apiKey 是公開識別碼、不是密碼；
    每位使用者只能讀寫自己進度的 Firestore 規則見「上架 GitHub」頁） */
@@ -339,7 +344,7 @@ var PET_EVO = {
 var SHOP_ICON = {scarf:"🧣",bowtie:"🎀",cap:"🧢",glasses:"👓",flag:"🚩",flowers:"🌸",rainbow:"🌈",crown:"👑",wings:"🪽"};
 /* 商店全表（與手機版一致）：經典＋季節（春櫻/夏海/秋楓/冬雪）＋
    節日（聖誕/新年/萬聖/中秋/端午）各主題寵物飾品＋學園裝飾，
-   圖鑑限定裝飾不販售，進化寶石 Lv.3/6/9/10 為 80/200/350/500 點。 */
+   圖鑑／挑戰限定裝飾不販售，進化寶石 Lv.3/6/9/10 為 80/200/350/500 點。 */
 SHOP=[
  {id:"scarf",name:"暖暖圍巾",kind:"accessory",group:"classic",theme:"經典",price:60,blurb:"圍在脖子上，冬天也不怕冷"},
  {id:"bowtie",name:"紳士領結",kind:"accessory",group:"classic",theme:"經典",price:70,blurb:"戴上立刻變得有精神"},
@@ -372,14 +377,17 @@ SHOP=[
  {id:"dex-dog-knight-plaza",name:"烈焰騎士廣場",kind:"decor",group:"dex",theme:"圖鑑限定・小狗",rewardOnly:true,price:300,blurb:"集滿小狗 10 階圖鑑限定：烈焰旗幟與騎士盾徽廣場"},
  {id:"dex-dino-sky-peak",name:"蒼穹龍峰",kind:"decor",group:"dex",theme:"圖鑑限定・小恐龍",rewardOnly:true,price:300,blurb:"集滿小恐龍 10 階圖鑑限定：雲海龍峰與龍珠守護學園"},
  {id:"dex-legendary-aurora-castle",name:"傳說三獸極光城堡",kind:"decor",group:"dex",theme:"圖鑑限定・全圖鑑",rewardOnly:true,price:600,blurb:"三隻寵物全圖鑑傳說裝飾：極光下的傳說城堡"},
+ {id:"challenge-trophy-arch",name:"挑戰者凱旋門",kind:"decor",group:"challenge",theme:"挑戰限定・跨級",rewardOnly:true,price:300,blurb:"跨年級挑戰完成 30 堂限定：金色凱旋門與獎盃旗幟迎接挑戰者"},
+ {id:"challenge-perfect-fountain",name:"滿分星光噴泉",kind:"decor",group:"challenge",theme:"挑戰限定・全對",rewardOnly:true,price:300,blurb:"測驗全對 25 次限定：星光噴泉在學園廣場閃閃發亮"},
+ {id:"challenge-trio-banner",name:"三獸夥伴旗幟",kind:"decor",group:"challenge",theme:"挑戰限定・收藏",rewardOnly:true,price:300,blurb:"收藏小貓、小狗、小恐龍三隻夥伴限定：三面夥伴旗幟一起飄揚"},
  {id:"evo-gem-3",name:"萌芽進化寶石",kind:"evolution",group:"evolution",theme:"進化 Lv.3",gate:3,price:80,blurb:"經驗夠了之後使用，進化到 Lv.3"},
  {id:"evo-gem-6",name:"星輝進化寶石",kind:"evolution",group:"evolution",theme:"進化 Lv.6",gate:6,price:200,blurb:"經驗夠了之後使用，進化到 Lv.6"},
  {id:"evo-gem-9",name:"銀河進化寶石",kind:"evolution",group:"evolution",theme:"進化 Lv.9",gate:9,price:350,blurb:"經驗夠了之後使用，進化到 Lv.9"},
  {id:"evo-gem-10",name:"傳說進化寶石",kind:"evolution",group:"evolution",theme:"進化 Lv.10",gate:10,price:500,blurb:"經驗夠了之後使用，進化到最高級 Lv.10"}
 ];
 var SHOP_BY_ID={};SHOP.forEach(function(i){SHOP_BY_ID[i.id]=i;});
-SHOP_ICON={"scarf":"🧣","bowtie":"🎀","cap":"🧢","glasses":"👓","flag":"🚩","flowers":"🌸","rainbow":"🌈","crown":"👑","wings":"🪽","sakura-clip":"🌸","sakura-trees":"🌸","beach-hat":"👒","beach":"🌊","maple-cape":"🍁","maple-path":"🍂","snow-hat":"❄️","snowfall":"🌨️","santa-hat":"🎅","christmas-tree":"🎄","red-envelope":"🧧","lanterns":"🏮","wizard-hat":"🧙","pumpkin-lanterns":"🎃","bunny-ears":"🐰","full-moon":"🌕","sachet":"🪡","dragon-boat":"🛶","dex-cat-moon-garden":"🌙","dex-dog-knight-plaza":"🛡️","dex-dino-sky-peak":"⛰️","dex-legendary-aurora-castle":"🏰","evo-gem-3":"💎","evo-gem-6":"💎","evo-gem-9":"💎","evo-gem-10":"💎"};
-var SHOP_GROUPS=[["all","全部","#eef8ff","#4d7282"],["evolution","進化道具","#fff0c2","#8a5a00"],["season","季節裝飾","#dcf5e2","#1e7a38"],["festival","節日裝飾","#ffe3de","#b83a2a"],["classic","經典","#fdeed3","#b56f12"],["dex","圖鑑限定","#ece2ff","#5b2ea6"]];
+SHOP_ICON={"scarf":"🧣","bowtie":"🎀","cap":"🧢","glasses":"👓","flag":"🚩","flowers":"🌸","rainbow":"🌈","crown":"👑","wings":"🪽","sakura-clip":"🌸","sakura-trees":"🌸","beach-hat":"👒","beach":"🌊","maple-cape":"🍁","maple-path":"🍂","snow-hat":"❄️","snowfall":"🌨️","santa-hat":"🎅","christmas-tree":"🎄","red-envelope":"🧧","lanterns":"🏮","wizard-hat":"🧙","pumpkin-lanterns":"🎃","bunny-ears":"🐰","full-moon":"🌕","sachet":"🪡","dragon-boat":"🛶","dex-cat-moon-garden":"🌙","dex-dog-knight-plaza":"🛡️","dex-dino-sky-peak":"⛰️","dex-legendary-aurora-castle":"🏰","challenge-trophy-arch":"🏆","challenge-perfect-fountain":"✨","challenge-trio-banner":"🐾","evo-gem-3":"💎","evo-gem-6":"💎","evo-gem-9":"💎","evo-gem-10":"💎"};
+var SHOP_GROUPS=[["all","全部","#eef8ff","#4d7282"],["evolution","進化道具","#fff0c2","#8a5a00"],["season","季節裝飾","#dcf5e2","#1e7a38"],["festival","節日裝飾","#ffe3de","#b83a2a"],["classic","經典","#fdeed3","#b56f12"],["dex","圖鑑限定","#ece2ff","#5b2ea6"],["challenge","挑戰限定","#ffe3de","#b83a2a"]];
 var PET_TRAITS={
  cat:["奶貓幼體・大眼睛小小隻","尾巴條紋・紅鈴鐺項圈","耳簇＋胸毛・機靈登場","額頭月亮印・星光閃爍","銀紫毛色・臉頰鬃毛・長耳簇","銀月毛色・蓬鬆頸圈・大尾巴","星光披風＋第二條尾巴","幻影靛藍・星翼展開","銀河深紫・三條尾巴・額頭寶石","銀白傳說・月亮光環＋皇冠"],
  dog:["奶狗幼體・圓滾滾小小隻","眼罩斑紋・紅項圈","胸毛＋勇氣領巾","星光金毛・額頭星印","疾風圍巾飄揚・金鬃萌芽","雷霆閃電印・騎士披風","火焰金鬃・火焰尾巴","鋼鐵鎧甲護胸・威風凜凜","天空羽翼＋藍色騎士披風","烈焰金傳說・火焰羽翼＋皇冠"],
@@ -388,8 +396,8 @@ var PET_TRAITS={
 
 /* ---------------- 狀態 ---------------- */
 var LS_KEY="happy-academy-v1", LS_CFG="happy-academy-firebase-config";
-function freshProfile(name,grade){return{name:name,grade:grade,points:0,xp:0,petType:null,petName:"",petLevel:1,pets:{},owned:[],equipped:[],streak:0,lastCheckin:null,totalCheckins:0,checkinDates:[],progress:{},wrong:{},stamina:{date:"",used:0,bonus:0,lifted:false},activity:[],gemFragments:0,achievementClaims:[],loginGiftClaims:{},dexClaims:[],stats:{maxStreak:0,perfectCount:0,wrongFixed:0}};}
-function freshState(){return{v:2,active:"elder",setupDone:false,updatedAt:0,pin:null,profiles:{elder:freshProfile("哥哥",6),younger:freshProfile("弟弟",4)}};}
+function freshProfile(name,grade){return{name:name,grade:grade,points:0,xp:0,petType:null,petName:"",petLevel:1,pets:{},owned:[],equipped:[],streak:0,lastCheckin:null,totalCheckins:0,checkinDates:[],progress:{},wrong:{},stamina:{date:"",used:0,bonus:0,lifted:false},activity:[],gemFragments:0,achievementClaims:[],loginGiftClaims:{},dexClaims:[],stats:{maxStreak:0,perfectCount:0,wrongFixed:0,studyStreak:0,maxDailyLessons:0},xpCurveV9:true};}
+function freshState(){return{v:3,active:"elder",setupDone:false,updatedAt:0,pin:null,profiles:{elder:freshProfile("哥哥",6),younger:freshProfile("弟弟",4)}};}
 var S=freshState();
 try{var raw=localStorage.getItem(LS_KEY);if(raw){var p=JSON.parse(raw);if(p&&p.profiles&&p.profiles.elder&&p.profiles.younger)S=p;}}catch(e){}
 function save(){S.updatedAt=Date.now();try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){}queueSync();}
@@ -400,8 +408,8 @@ function $all(s,r){return Array.prototype.slice.call((r||document).querySelector
 var toastTimer=null;
 function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},3200);}
 function taipeiDate(d){d=d||new Date();var parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Taipei",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(d);var g=function(t){var x=parts.filter(function(p){return p.type===t;})[0];return x?x.value:"01";};return g("year")+"-"+g("month")+"-"+g("day");}
-function levelFromXp(xp){return Math.min(10,Math.floor(Math.sqrt(Math.max(0,xp)/55))+1);}
-function xpForLevel(l){return (l-1)*(l-1)*55;}
+function levelFromXp(xp){return Math.min(10,Math.floor(Math.sqrt(Math.max(0,xp)/165))+1);}
+function xpForLevel(l){return (l-1)*(l-1)*165;}
 function staminaOf(p){var today=taipeiDate();if(p.stamina.date!==today)return{date:today,used:0,bonus:0,lifted:false,remaining:STAMINA_MAX};var rem=p.stamina.lifted?STAMINA_MAX:Math.max(0,STAMINA_MAX-p.stamina.used+p.stamina.bonus);return{date:today,used:p.stamina.used,bonus:p.stamina.bonus,lifted:p.stamina.lifted,remaining:rem};}
 function spendStamina(p,cost){var st=staminaOf(p);if(st.lifted){p.stamina={date:st.date,used:st.used,bonus:st.bonus,lifted:true};return true;}if(st.remaining<cost)return false;p.stamina={date:st.date,used:st.used+cost,bonus:st.bonus,lifted:false};return true;}
 function lessonCost(p,l){if(l.grade===p.grade)return COST.own;return l.grade>p.grade?COST.cross:COST.review;}
@@ -409,29 +417,53 @@ function addActivity(p,kind,label,points){p.activity.unshift({t:Date.now(),kind:
 function trackBadge(p,l){if(l.track==="advanced")return '<span class="badge b-advanced">英文進階</span>';if(l.grade===4)return '<span class="badge b-elem">小四課程</span>';if(l.grade===5)return '<span class="badge b-buffer">小五緩衝</span>';var t=TRACK[l.track];return '<span class="badge '+t[1]+'">'+t[0]+"</span>";}
 function stars(best,total){var s="";for(var i=0;i<total;i++)s+=i<best?"★":"☆";return '<span class="stars">'+s+"</span>";}
 /* ---------------- v7 新系統：收藏／進化寶石／成就／禮包／圖鑑 ----------------
-   與手機版一致：Lv.3/6/9/10 需進化寶石、經驗門檻 (等級-1)^2*55
-   （Lv.10 共 4455，約 3 週滿級）、舊等級永遠不降級。 */
+   與手機版一致：Lv.3/6/9/10 需進化寶石；v9 經驗門檻拉長 3 倍為
+   (等級-1)^2*165（Lv.2=165、Lv.3=660、Lv.6=4125、Lv.10 共 13365，
+   約 2 個月滿級），複習給完整寵物經驗但不重複給點數，舊等級不降級。 */
 var MAX_PET_LEVEL=10, EVOLUTION_GATES=[3,6,9,10], PET_TYPES=["cat","dog","dino"], PET_CHANGE_COST=150, FRAGMENTS_PER_GEM=3;
 var DEX_STAGE_POINTS={1:10,2:15,3:25,4:35,5:45,6:60,7:80,8:100,9:130,10:180};
 var DEX_COMPLETE_ITEM={cat:"dex-cat-moon-garden",dog:"dex-dog-knight-plaza",dino:"dex-dino-sky-peak"};
 var DEX_ALL_COMPLETE_ITEM="dex-legendary-aurora-castle";
 var ACHIEVEMENTS=[
- {id:"streak-3",name:"小火苗",desc:"連續打卡 3 天",icon:"🔥",metric:"streak",target:3,reward:{kind:"stamina",amount:50}},
- {id:"streak-7",name:"一週全勤",desc:"連續打卡 7 天",icon:"📅",metric:"streak",target:7,reward:{kind:"fragment",amount:1}},
- {id:"streak-14",name:"兩週堅持",desc:"連續打卡 14 天",icon:"🔥",metric:"streak",target:14,reward:{kind:"points",amount:100}},
- {id:"streak-30",name:"一個月全勤王",desc:"連續打卡 30 天",icon:"👑",metric:"streak",target:30,reward:{kind:"gem"}},
- {id:"lessons-10",name:"初出茅廬",desc:"完成 10 堂課",icon:"📖",metric:"lessons",target:10,reward:{kind:"points",amount:50}},
- {id:"lessons-25",name:"勤學小將",desc:"完成 25 堂課",icon:"📖",metric:"lessons",target:25,reward:{kind:"fragment",amount:1}},
- {id:"lessons-50",name:"學園探險家",desc:"完成 50 堂課",icon:"🏆",metric:"lessons",target:50,reward:{kind:"points",amount:200}},
- {id:"subject-chinese",name:"國語文學家",desc:"自己的國語課全部完成",icon:"📖",metric:"subject",subject:"chinese",target:0,reward:{kind:"item",itemId:"glasses"}},
- {id:"subject-math",name:"數學星象師",desc:"自己的數學課全部完成",icon:"🔢",metric:"subject",subject:"math",target:0,reward:{kind:"item",itemId:"cap"}},
- {id:"subject-english",name:"英語領航員",desc:"自己的英語課全部完成",icon:"🔤",metric:"subject",subject:"english",target:0,reward:{kind:"item",itemId:"bowtie"}},
- {id:"subject-science",name:"自然觀察家",desc:"自己的自然課全部完成",icon:"🔬",metric:"subject",subject:"science",target:0,reward:{kind:"item",itemId:"flowers"}},
- {id:"subject-social",name:"社會小市長",desc:"自己的社會課全部完成",icon:"🗺️",metric:"subject",subject:"social",target:0,reward:{kind:"item",itemId:"flag"}},
- {id:"perfect-5",name:"全對高手",desc:"測驗全對 5 次",icon:"⭐",metric:"perfect",target:5,reward:{kind:"fragment",amount:1}},
- {id:"wrong-20",name:"訂正達人",desc:"訂正錯題 20 題",icon:"🎯",metric:"wrongFixed",target:20,reward:{kind:"fragment",amount:2}}
+ {id:"streak-3",category:"learning",name:"小火苗",desc:"連續打卡 3 天",icon:"🔥",metric:"streak",target:3,reward:{kind:"stamina",amount:50}},
+ {id:"streak-7",category:"learning",name:"一週全勤",desc:"連續打卡 7 天",icon:"📅",metric:"streak",target:7,reward:{kind:"fragment",amount:1}},
+ {id:"streak-14",category:"learning",name:"兩週堅持",desc:"連續打卡 14 天",icon:"🔥",metric:"streak",target:14,reward:{kind:"points",amount:100}},
+ {id:"streak-30",category:"learning",name:"一個月全勤王",desc:"連續打卡 30 天",icon:"👑",metric:"streak",target:30,reward:{kind:"gem"}},
+ {id:"lessons-10",category:"learning",name:"初出茅廬",desc:"完成 10 堂課",icon:"📖",metric:"lessons",target:10,reward:{kind:"points",amount:50}},
+ {id:"lessons-25",category:"learning",name:"勤學小將",desc:"完成 25 堂課",icon:"📖",metric:"lessons",target:25,reward:{kind:"fragment",amount:1}},
+ {id:"lessons-50",category:"learning",name:"學園探險家",desc:"完成 50 堂課",icon:"🏆",metric:"lessons",target:50,reward:{kind:"points",amount:200}},
+ {id:"subject-chinese",category:"learning",name:"國語文學家",desc:"自己的國語課全部完成",icon:"📖",metric:"subject",subject:"chinese",target:0,reward:{kind:"item",itemId:"glasses"}},
+ {id:"subject-math",category:"learning",name:"數學星象師",desc:"自己的數學課全部完成",icon:"🔢",metric:"subject",subject:"math",target:0,reward:{kind:"item",itemId:"cap"}},
+ {id:"subject-english",category:"learning",name:"英語領航員",desc:"自己的英語課全部完成",icon:"🔤",metric:"subject",subject:"english",target:0,reward:{kind:"item",itemId:"bowtie"}},
+ {id:"subject-science",category:"learning",name:"自然觀察家",desc:"自己的自然課全部完成",icon:"🔬",metric:"subject",subject:"science",target:0,reward:{kind:"item",itemId:"flowers"}},
+ {id:"subject-social",category:"learning",name:"社會小市長",desc:"自己的社會課全部完成",icon:"🗺️",metric:"subject",subject:"social",target:0,reward:{kind:"item",itemId:"flag"}},
+ {id:"perfect-5",category:"learning",name:"全對高手",desc:"測驗全對 5 次",icon:"⭐",metric:"perfect",target:5,reward:{kind:"fragment",amount:1}},
+ {id:"wrong-20",category:"learning",name:"訂正達人",desc:"訂正錯題 20 題",icon:"🎯",metric:"wrongFixed",target:20,reward:{kind:"fragment",amount:2}},
+ {id:"cross-5",category:"challenge",name:"小小挑戰家",desc:"跨年級挑戰完成 5 堂（哥哥的國一先修也算）",icon:"🚀",metric:"cross",target:5,reward:{kind:"points",amount:80}},
+ {id:"cross-15",category:"challenge",name:"跨級探險家",desc:"跨年級挑戰完成 15 堂（哥哥的國一先修也算）",icon:"🚀",metric:"cross",target:15,reward:{kind:"stamina",amount:100}},
+ {id:"cross-30",category:"challenge",name:"跨級大師",desc:"跨年級挑戰完成 30 堂（哥哥的國一先修也算）",icon:"⚔️",metric:"cross",target:30,reward:{kind:"item",itemId:"challenge-trophy-arch"}},
+ {id:"perfect-10",category:"challenge",name:"滿分連連看",desc:"測驗全對 10 次",icon:"⭐",metric:"perfect",target:10,reward:{kind:"points",amount:120}},
+ {id:"perfect-25",category:"challenge",name:"滿分傳說",desc:"測驗全對 25 次",icon:"✨",metric:"perfect",target:25,reward:{kind:"item",itemId:"challenge-perfect-fountain"}},
+ {id:"study-streak-7",category:"challenge",name:"七日不斷電",desc:"連續學習 7 天不中斷（每天至少完成 1 堂）",icon:"🔥",metric:"studyStreak",target:7,reward:{kind:"fragment",amount:2}},
+ {id:"daily-5",category:"challenge",name:"單日衝刺王",desc:"同一天完成 5 堂課",icon:"⚡",metric:"dailyLessons",target:5,reward:{kind:"stamina",amount:100}},
+ {id:"wrong-50",category:"challenge",name:"訂正大師",desc:"訂正錯題 50 題",icon:"🎯",metric:"wrongFixed",target:50,reward:{kind:"points",amount:250}},
+ {id:"pet-lv5",category:"challenge",name:"夥伴成長中",desc:"任一隻寵物升到 Lv.5",icon:"🐾",metric:"petLevel",target:5,reward:{kind:"points",amount:150}},
+ {id:"pet-lv8",category:"challenge",name:"夥伴超進化",desc:"任一隻寵物升到 Lv.8",icon:"🐾",metric:"petLevel",target:8,reward:{kind:"fragment",amount:2}},
+ {id:"collect-2",category:"challenge",name:"雙夥伴",desc:"收藏 2 隻寵物",icon:"🐾",metric:"petCount",target:2,reward:{kind:"points",amount:100}},
+ {id:"collect-3",category:"challenge",name:"三獸集合",desc:"收藏小貓、小狗、小恐龍 3 隻寵物",icon:"🐾",metric:"petCount",target:3,reward:{kind:"item",itemId:"challenge-trio-banner"}},
+ {id:"dex-10",category:"challenge",name:"圖鑑收藏家",desc:"進化圖鑑共解鎖 10 階（三隻寵物合計）",icon:"📖",metric:"dexStages",target:10,reward:{kind:"fragment",amount:2}},
+ {id:"subjects-3",category:"challenge",name:"五科全能",desc:"國語、數學、英語、自然、社會各完成至少 3 堂",icon:"📚",metric:"allSubjects",target:3,reward:{kind:"points",amount:150}},
+ {id:"english-advanced",category:"challenge",name:"英文進階畢業",desc:"自己的英文進階課程全部完成",icon:"🔤",metric:"englishAdvanced",target:0,reward:{kind:"fragment",amount:2}}
 ];
-var ACHIEVEMENT_GROUPS=[["打卡成就","streak-"],["課程成就","lessons-"],["單科成就","subject-"],["挑戰成就","perfect-"]];
+var LEARNING_GROUPS=[["打卡成就",function(a){return a.id.indexOf("streak-")===0;}],
+ ["課程成就",function(a){return a.id.indexOf("lessons-")===0;}],
+ ["單科成就",function(a){return a.id.indexOf("subject-")===0;}],
+ ["全對・訂正",function(a){return a.id==="perfect-5"||a.id==="wrong-20";}]];
+var CHALLENGE_GROUPS=[["跨級挑戰",function(a){return a.id.indexOf("cross-")===0;}],
+ ["全對・訂正進階",function(a){return a.id.indexOf("perfect-")===0||a.id.indexOf("wrong-")===0;}],
+ ["堅持與衝刺",function(a){return a.id.indexOf("study-streak-")===0||a.id.indexOf("daily-")===0;}],
+ ["寵物與圖鑑",function(a){return a.id.indexOf("pet-")===0||a.id.indexOf("collect-")===0||a.id.indexOf("dex-")===0;}],
+ ["全能與英文",function(a){return a.id==="subjects-3"||a.id==="english-advanced";}]];
 var MONTH_THEMES=[
  {month:1,name:"新年禮包",tagline:"新的一年，紅燈籠高高掛，學習也紅紅火火",icon:"🏮",color:"#b83a2a",bg:"#ffe3de",decorItemId:"lanterns",accessoryItemId:"red-envelope"},
  {month:2,name:"春節開學禮包",tagline:"過完年收心囉，雪花陪你迎接新學期",icon:"❄️",color:"#2c5f8a",bg:"#e3f0fb",decorItemId:"snowfall",accessoryItemId:"snow-hat"},
@@ -468,6 +500,15 @@ function effectiveLevel(xp,petLevel){
 }
 function pendingGate(xp,petLevel){var gate=nextGate(petLevel||1);return gate!==null&&levelFromXp(xp)>=gate?gate:null;}
 function oldLevelFromXp(xp){return Math.min(10,Math.floor(Math.sqrt(Math.max(0,xp||0)/25))+1);}
+function v8LevelFromXp(xp){return Math.min(10,Math.floor(Math.sqrt(Math.max(0,xp||0)/55))+1);}
+/* v9 門檻拉長 3 倍的一次性遷移（與手機版 migration 0011 相同）：把舊門檻下
+   已達成的等級（卡在下一道未解鎖進化門檻之下）寫進保底等級，經驗保留、
+   不降級；之後的升級才用新門檻。xpCurveV9 旗標確保只套用一次。 */
+function captureV8Level(xp,petLevel){
+  petLevel=Math.min(10,Math.max(1,petLevel||1));
+  var cap=petLevel>=10?10:petLevel>=9?9:petLevel>=6?8:petLevel>=3?5:2;
+  return Math.max(petLevel,Math.min(v8LevelFromXp(xp),cap));
+}
 function petLevelOf(pet){return pet?effectiveLevel(pet.xp,pet.petLevel):0;}
 function activePet(p){return p&&p.petType&&p.pets?p.pets[p.petType]||null:null;}
 function profileLevel(p){var pet=activePet(p);return pet?petLevelOf(pet):effectiveLevel(p.xp,p.petLevel||1);}
@@ -533,6 +574,11 @@ function normalizeProfile(p,defaultName,grade){
     if(p.petLevel==null)p.petLevel=oldLevelFromXp(p.xp);
     p.petLevel=Math.min(10,Math.max(1,num(p.petLevel,1)));
   }
+  if(!p.xpCurveV9){
+    PET_TYPES.forEach(function(t){var q=p.pets[t];if(q)q.petLevel=captureV8Level(q.xp,q.petLevel);});
+    if(activePet(p))syncPetMirror(p);else p.petLevel=captureV8Level(p.xp,p.petLevel);
+    p.xpCurveV9=true;
+  }
   if(!p.stats||typeof p.stats!=="object")p.stats={};
   var derivedStreak=p.streak,derivedPerfect=0,derivedWrong=0,dates={};
   (p.checkinDates||[]).forEach(function(d){if(/^\d{4}-\d{2}-\d{2}$/.test(d))dates[d]=1;});
@@ -548,9 +594,12 @@ function normalizeProfile(p,defaultName,grade){
   });
   if(p.lastCheckin)dates[p.lastCheckin]=1;
   p.checkinDates=Object.keys(dates).sort();
+  var dayStats=lessonDayStats(p);
   p.stats={maxStreak:Math.max(num(p.stats.maxStreak),derivedStreak),
            perfectCount:Math.max(num(p.stats.perfectCount),derivedPerfect),
-           wrongFixed:Math.max(num(p.stats.wrongFixed),derivedWrong)};
+           wrongFixed:Math.max(num(p.stats.wrongFixed),derivedWrong),
+           studyStreak:Math.max(num(p.stats.studyStreak),dayStats.studyStreak),
+           maxDailyLessons:Math.max(num(p.stats.maxDailyLessons),dayStats.maxDailyLessons)};
   return p;
 }
 function normalizeState(state){
@@ -559,7 +608,7 @@ function normalizeState(state){
   state.profiles.elder=normalizeProfile(state.profiles.elder,"哥哥",6);
   state.profiles.younger=normalizeProfile(state.profiles.younger,"弟弟",4);
   if(state.active!=="elder"&&state.active!=="younger")state.active="elder";
-  state.v=2;
+  state.v=3;
   return state;
 }
 function syncPetMirror(p){
@@ -583,6 +632,21 @@ function ownedGemsLabel(p){
   return gems.length?gems.map(function(g){return"「"+g.name+"」（Lv."+g.gate+"）";}).join("、"):"還沒有進化寶石";
 }
 /* ---- 成就／禮包／圖鑑狀態（過去紀錄自動計入） ---- */
+/* 連續學習天數與單日最多完成堂數：由課程活動紀錄的日期回溯計算
+   （與手機版相同），最大值另存 stats，活動紀錄捲動後不遺失。 */
+function lessonDayStats(p){
+  var byDay={};
+  (p.activity||[]).forEach(function(a){
+    if(a&&a.kind==="lesson"&&a.t){var d=taipeiDate(new Date(a.t));byDay[d]=(byDay[d]||0)+1;}
+  });
+  var days=Object.keys(byDay).sort(),studyStreak=0,run=0,prev=null,maxDaily=0;
+  days.forEach(function(d){
+    var t=Date.parse(d+"T00:00:00Z");
+    run=(prev!==null&&t-prev===86400000)?run+1:1;prev=t;
+    studyStreak=Math.max(studyStreak,run);maxDaily=Math.max(maxDaily,byDay[d]);
+  });
+  return{studyStreak:studyStreak,maxDailyLessons:maxDaily};
+}
 function profileStats(p){
   var month=taipeiDate().slice(0,7),loginDays=[];
   (p.checkinDates||[]).forEach(function(d){if(d.indexOf(month)===0)loginDays.push(Number(d.slice(8,10)));});
@@ -592,10 +656,29 @@ function profileStats(p){
     subjectTotal[s.id]=lessons.length;
     subjectDone[s.id]=lessons.filter(function(l){return p.progress[l.id];}).length;
   });
-  var completions=0;Object.keys(p.progress).forEach(function(id){completions+=num(p.progress[id].completions);});
+  var completions=0,crossCompleted=0,distinctBySubject={};
+  Object.keys(p.progress).forEach(function(id){
+    completions+=num(p.progress[id].completions);
+    var l=LESSON_BY_ID[id];if(!l)return;
+    /* 跨年級＝高於自己年級的課；哥哥沒有更高年級，國一先修算他的跨級挑戰 */
+    if(l.grade>p.grade||l.track==="preview")crossCompleted+=num(p.progress[id].completions);
+    distinctBySubject[l.subject]=(distinctBySubject[l.subject]||0)+1;
+  });
+  var dayStats=lessonDayStats(p);
+  var petLevels=collectedTypes(p).map(function(t){return petLevelOf(p.pets[t]);});
+  var adv=LESSONS.filter(function(l){return l.grade===p.grade&&l.track==="advanced";});
   return{maxStreak:p.stats.maxStreak,lessonsCompleted:completions,perfectCount:p.stats.perfectCount,
     wrongFixed:p.stats.wrongFixed,subjectDone:subjectDone,subjectTotal:subjectTotal,
-    loginDaysThisMonth:loginDays.sort(function(a,b){return a-b;})};
+    loginDaysThisMonth:loginDays.sort(function(a,b){return a-b;}),
+    crossCompleted:crossCompleted,
+    studyStreak:Math.max(num(p.stats.studyStreak),dayStats.studyStreak),
+    maxDailyLessons:Math.max(num(p.stats.maxDailyLessons),dayStats.maxDailyLessons),
+    maxPetLevel:petLevels.length?Math.max.apply(null,petLevels):0,
+    petCount:petLevels.length,
+    dexStages:petLevels.reduce(function(sum,lv){return sum+lv;},0),
+    allSubjectsMin:Math.min.apply(null,SUBJECTS.map(function(subj){return distinctBySubject[subj.id]||0;})),
+    englishAdvancedDone:adv.filter(function(l){return p.progress[l.id];}).length,
+    englishAdvancedTotal:adv.length};
 }
 function resolveReward(p,reward,fallbackItemId){
   var base={label:"",points:0,fragments:0,stamina:0,itemId:null,equip:false};
@@ -645,6 +728,14 @@ function achievementStates(p){
     else if(a.metric==="lessons"){current=stats.lessonsCompleted;target=a.target;}
     else if(a.metric==="perfect"){current=stats.perfectCount;target=a.target;}
     else if(a.metric==="wrongFixed"){current=stats.wrongFixed;target=a.target;}
+    else if(a.metric==="cross"){current=stats.crossCompleted;target=a.target;}
+    else if(a.metric==="studyStreak"){current=stats.studyStreak;target=a.target;}
+    else if(a.metric==="dailyLessons"){current=stats.maxDailyLessons;target=a.target;}
+    else if(a.metric==="petLevel"){current=stats.maxPetLevel;target=a.target;}
+    else if(a.metric==="petCount"){current=stats.petCount;target=a.target;}
+    else if(a.metric==="dexStages"){current=stats.dexStages;target=a.target;}
+    else if(a.metric==="allSubjects"){current=stats.allSubjectsMin;target=a.target;}
+    else if(a.metric==="englishAdvanced"){current=stats.englishAdvancedDone;target=stats.englishAdvancedTotal;}
     else{current=stats.subjectDone[a.subject]||0;target=stats.subjectTotal[a.subject]||0;}
     var claimed=p.achievementClaims.indexOf(a.id)>=0;
     return{def:a,current:Math.min(current,target),target:target,claimed:claimed,
@@ -775,7 +866,7 @@ function claimDexReward(kind,petType,level){
 function buyItem(id){
   var p=prof(),item=shopItem(id);
   if(!item)return"找不到這個商品";
-  if(item.rewardOnly)return"這是圖鑑限定裝飾，不能用點數買，集滿進化圖鑑就能領取！";
+  if(item.rewardOnly)return item.group==="challenge"?"這是挑戰限定裝飾，不能用點數買，完成挑戰成就就能領取！":"這是圖鑑限定裝飾，不能用點數買，集滿進化圖鑑就能領取！";
   if(p.owned.indexOf(id)>=0)return"已經擁有這個物品了";
   if(item.kind==="evolution"&&(p.petLevel||1)>=item.gate)
     return"目前出戰的寵物已經進化到 Lv."+item.gate+" 了，不用再買這個道具（其他收藏寵物需要時，先切換出戰再買）";
@@ -1267,6 +1358,48 @@ function decorOverlaySVG(equipped){
       +'<path d="M-42 260 L-42 150 A42 42 0 0 1 42 150 L42 260Z" fill="#5b4a8a"/>'
       +'<rect x="-178" y="36" width="30" height="48" rx="14" fill="#ffd93d"/><rect x="148" y="36" width="30" height="48" rx="14" fill="#ffd93d"/><rect x="-16" y="-62" width="32" height="52" rx="15" fill="#ffd93d"/></g>';
   }
+  /* 挑戰限定裝飾（挑戰成就獎勵，與手機版主圖一致） */
+  if(has("challenge-trophy-arch")){
+    s+='<path d="M120 900 V430 Q120 300 450 300 Q780 300 780 430 V900 h-92 V452 Q688 392 450 392 Q212 392 212 452 V900 Z" fill="#f2c14e" opacity="0.88" stroke="#d98a1f" stroke-width="6" stroke-linejoin="round"/>'
+      +'<path d="M120 430 Q450 300 780 430" fill="none" stroke="#ffe9a8" stroke-width="10" stroke-linecap="round"/>';
+    [166,734].forEach(function(bx){
+      s+='<rect x="'+(bx-34)+'" y="520" width="68" height="26" rx="10" fill="#d98a1f"/>'
+        +'<rect x="'+(bx-34)+'" y="640" width="68" height="26" rx="10" fill="#d98a1f"/>';
+    });
+    s+='<path d="M404 196 h92 v34 a46 46 0 0 1 -92 0 Z" fill="#ffd35c" stroke="#d98a1f" stroke-width="5" stroke-linejoin="round"/>'
+      +'<path d="M404 206 q-38 4 -30 34 q6 24 40 20 M496 206 q38 4 30 34 q-6 24 -40 20" fill="none" stroke="#d98a1f" stroke-width="8" stroke-linecap="round"/>'
+      +'<path d="M450 276 v26 M418 322 h64 l-8 -20 h-48 Z" fill="#d98a1f"/>'
+      +'<path d="M450 214 l6 13 14 2 -10 10 2 14 -12 -7 -13 7 3 -14 -11 -10 15 -2 Z" fill="#fff3c4"/>'
+      +'<path d="M212 470 Q450 560 688 470" fill="none" stroke="#b83a2a" stroke-width="5"/>';
+    var buntCols=["#ff6b5e","#ffc93c","#57c46a","#4a9fd9","#b388ff"];
+    for(var bi=0;bi<5;bi++){
+      var bx2=290+bi*80,by2=505+Math.sin(bi/4*Math.PI)*34;
+      s+='<path d="M'+(bx2-24)+' '+(by2-16)+' L'+(bx2+24)+' '+(by2-16)+' L'+bx2+' '+(by2+34)+' Z" fill="'+buntCols[bi]+'" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>';
+    }
+  }
+  if(has("challenge-perfect-fountain")){
+    for(var si=0;si<20;si++){
+      var sx=60+(si*173)%780,sy=70+(si*97)%330;
+      s+='<path class="twinkle" style="animation-delay:'+(-si*0.37)+'s" d="M'+sx+' '+(sy-10)+' L'+(sx+3)+' '+(sy-3)+' L'+(sx+10)+' '+sy+' L'+(sx+3)+' '+(sy+3)+' L'+sx+' '+(sy+10)+' L'+(sx-3)+' '+(sy+3)+' L'+(sx-10)+' '+sy+' L'+(sx-3)+' '+(sy-3)+' Z" fill="#ffe27a"/>';
+    }
+    s+='<ellipse cx="450" cy="866" rx="238" ry="34" fill="#7ec8f7" opacity="0.75"/>'
+      +'<ellipse cx="450" cy="856" rx="238" ry="34" fill="none" stroke="#4a9fd9" stroke-width="7"/>'
+      +'<path d="M434 856 V742 h32 v114 Z" fill="#c7d3e0" stroke="#7e93a8" stroke-width="5" stroke-linejoin="round"/>'
+      +'<ellipse cx="450" cy="742" rx="86" ry="20" fill="#a8dcff" stroke="#4a9fd9" stroke-width="6"/>'
+      +'<path d="M450 742 C400 660 330 640 268 700 M450 742 C500 660 570 640 632 700 M450 742 V612" fill="none" stroke="#a8dcff" stroke-width="11" stroke-linecap="round" opacity="0.9"/>'
+      +'<path d="M450 560 l13 30 32 4 -24 21 7 32 -28 -17 -28 17 7 -32 -24 -21 32 -4 Z" fill="#ffd35c" stroke="#d98a1f" stroke-width="5" stroke-linejoin="round"/>';
+    for(var ci=0;ci<4;ci++)s+='<circle cx="'+(300+ci*100)+'" cy="'+(806+(ci%2)*22)+'" r="10" fill="#ffffff" opacity="0.85"/>';
+  }
+  if(has("challenge-trio-banner")){
+    [{x:150,color:"#ff8fab",dark:"#d94f7a"},{x:450,color:"#ffb03a",dark:"#d97a1f"},{x:750,color:"#57c46a",dark:"#2f9e4f"}].forEach(function(b){
+      s+='<path d="M'+b.x+' 900 V392" stroke="#7a4a2b" stroke-width="12" stroke-linecap="round"/>'
+        +'<circle cx="'+b.x+'" cy="380" r="15" fill="#ffc93c" stroke="#d98a1f" stroke-width="4"/>'
+        +'<g class="sway"><path d="M'+(b.x+6)+' 400 L'+(b.x+148)+' 434 L'+(b.x+6)+' 486 Z" fill="'+b.color+'" stroke="'+b.dark+'" stroke-width="5" stroke-linejoin="round"/>'
+        +'<g fill="#ffffff" opacity="0.92"><ellipse cx="'+(b.x+58)+'" cy="452" rx="17" ry="14"/>'
+        +'<circle cx="'+(b.x+36)+'" cy="434" r="7.5"/><circle cx="'+(b.x+52)+'" cy="426" r="7.5"/>'
+        +'<circle cx="'+(b.x+68)+'" cy="426" r="7.5"/><circle cx="'+(b.x+82)+'" cy="436" r="7.5"/></g></g>';
+    });
+  }
   if(!s)return"";
   return '<svg class="decor-overlay" viewBox="0 0 900 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+s+"</svg>";
 }
@@ -1664,7 +1797,7 @@ function bindDex(){
 /* ---------------- 成就＋每月登入禮包 ---------------- */
 function viewAwards(){
   var p=prof(),gift=loginGiftState(p),theme=gift.theme;
-  var ach=achievementStates(p),claimedCount=ach.filter(function(a){return a.claimed;}).length;
+  var ach=achievementStates(p);
   var gate=nextGate(p.petLevel||1),nextGem=gate!==null?gateItem(gate):null;
   var ownsNext=nextGem&&p.owned.indexOf(nextGem.id)>=0;
   var canExchange=p.gemFragments>=FRAGMENTS_PER_GEM&&nextGem&&!ownsNext;
@@ -1706,32 +1839,40 @@ function viewAwards(){
     +'<button type="button" class="btn blue" id="exchange-fragments" '+(canExchange?"":"disabled")
     +' aria-label="'+(nextGem?'合成「'+esc(nextGem.name)+'」（進化 Lv.'+gate+'），消耗 '+FRAGMENTS_PER_GEM+' 個碎片，合成前會先確認':'合成進化寶石，合成前會先確認')+'">合成寶石</button>'
     +'</div></section>';
-  h+='<h2 class="sec">🏆 '+esc(p.name)+'的學習成就 <span class="badge b-done">已達成 '+claimedCount+'/'+ach.length+'</span></h2>';
-  h+='<p class="muted">過去的打卡與課程紀錄都自動算進成就進度。獎勵有點數、體力藥水、進化寶石碎片（3 個合成下一階寶石）、限定裝飾與進化寶石。</p>';
-  ACHIEVEMENT_GROUPS.forEach(function(group){
-    var list=ach.filter(function(a){
-      return group[1]==="perfect-"?(a.def.id.indexOf("perfect-")===0||a.def.id.indexOf("wrong-")===0)
-        :a.def.id.indexOf(group[1])===0;
-    });
-    if(!list.length)return;
-    h+='<h3 style="color:#173a5e">'+group[0]+'</h3><div class="ach-grid">';
-    list.forEach(function(a){
+  function achSection(title,category,groups,icon,blurb){
+    var list=ach.filter(function(a){return a.def.category===category;});
+    var claimed=list.filter(function(a){return a.claimed;}).length;
+    var claimable=list.filter(function(a){return a.claimable;}).length;
+    var out='<h2 class="sec">'+icon+' '+esc(p.name)+'的'+title+' <span class="badge b-done">已達成 '+claimed+'/'+list.length+'</span>'
+      +(claimable?' <span class="claim-badge">'+claimable+' 個獎勵待領取</span>':"")+'</h2>';
+    if(blurb)out+='<p class="muted">'+blurb+'</p>';
+    groups.forEach(function(group){
+      var items=list.filter(function(a){return group[1](a.def);});
+      if(!items.length)return;
+      out+='<h3 style="color:#173a5e">'+group[0]+'</h3><div class="ach-grid">';
+      items.forEach(function(a){
       var pct=a.target?Math.min(100,a.current/a.target*100):0;
       var bg=(a.claimed||a.claimable)?"linear-gradient(135deg,#ffc93c,#ff8a3d)"
-        :a.def.subject?SUBJ_COLOR[a.def.subject]:"#9aa5ad";
-      h+='<article class="card ach-card'+(a.claimed?" claimed":a.claimable?" award-claimable":"")+'" style="margin-bottom:0">'
+        :a.def.subject?SUBJ_COLOR[a.def.subject]:a.def.category==="challenge"?"#d94f3d":"#9aa5ad";
+      out+='<article class="card ach-card'+(a.claimed?" claimed":a.claimable?" award-claimable":"")+'" style="margin-bottom:0">'
         +(a.claimed?'<span class="ach-done">已領取</span>':"")
         +'<div class="ach-ic" style="background:'+bg+'">'+a.def.icon+'</div>'
         +'<h3 style="margin:8px 0 2px">'+esc(a.def.name)+'</h3>'
         +'<p class="small muted" style="margin:2px 0">'+esc(a.def.desc)+'</p>'
         +'<p class="small" style="margin:4px 0"><b>獎勵：'+esc(a.rewardLabel)+'</b></p>'
-        +'<div class="progress" role="img" aria-label="進度 '+a.current+'/'+a.target+'" style="margin:8px 0 4px"><i style="width:'+pct+'%;background:'+((a.claimed||a.claimable)?"#ffc93c":"var(--green)")+'"></i></div>'
+        +'<div class="progress" role="img" aria-label="進度 '+a.current+'/'+a.target+'" style="margin:8px 0 4px"><i style="width:'+pct+'%;background:'+((a.claimed||a.claimable)?"#ffc93c":a.def.category==="challenge"?"#ff6b5e":"var(--green)")+'"></i></div>'
         +'<p class="small muted" style="margin:2px 0">'+a.current+'/'+a.target+'</p>'
         +(a.claimable?'<button type="button" class="btn small award-claimable" data-claim-ach="'+a.def.id+'" aria-label="領取成就「'+esc(a.def.name)+'」獎勵：'+esc(a.rewardLabel)+'">領取獎勵</button>':"")
         +'</article>';
+      });
+      out+='</div>';
     });
-    h+='</div>';
-  });
+    return out;
+  }
+  h+=achSection("學習成就","learning",LEARNING_GROUPS,"🏆",
+    "過去的打卡與課程紀錄都自動算進成就進度。獎勵有點數、體力藥水、進化寶石碎片（3 個合成下一階寶石）、限定裝飾與進化寶石。");
+  h+=achSection("挑戰成就","challenge",CHALLENGE_GROUPS,"⚔️",
+    "更難的長期挑戰：跨年級、全對、連續學習、寵物收藏都有，之前的紀錄也算數。獎勵有點數、體力藥水、寶石碎片，還有挑戰限定裝飾。");
   return h;
 }
 function bindAwards(){
@@ -1778,10 +1919,11 @@ function viewShop(){
       +'<span class="theme" style="background:'+meta[2]+';color:'+meta[3]+'">'+esc(it.theme)+'</span>'
       +'<div class="ic">'+SHOP_ICON[it.id]+'</div><h3 style="margin:6px 0">'+esc(it.name)+'</h3>'
       +'<p class="small muted" style="margin:2px 0;line-height:1.55">'+esc(it.blurb)+'</p>'
-      +'<p class="small muted" style="margin:2px 0">'+(it.rewardOnly?"學園裝飾・圖鑑限定（不販售）"
+      +'<p class="small muted" style="margin:2px 0">'+(it.rewardOnly?(it.group==="challenge"?"學園裝飾・挑戰限定（不販售）":"學園裝飾・圖鑑限定（不販售）")
         :it.kind==="accessory"?"寵物飾品":it.kind==="decor"?"學園裝飾":"進化道具・Lv."+gate)+'</p>';
     if(it.rewardOnly){
       h+=owned?'<button type="button" class="btn small '+(eq?"green":"ghost")+'" data-equip="'+it.id+'" aria-pressed="'+eq+'">'+(eq?"使用中・點我收起":"拿出來用")+'</button>'
+        :it.group==="challenge"?'<p class="price">完成挑戰成就領取</p><button type="button" class="btn ghost small" data-open-awards>看挑戰成就</button>'
         :'<p class="price">集滿進化圖鑑領取</p><button type="button" class="btn ghost small" data-open-dex>看進化圖鑑</button>';
     }else if(isEvo){
       if(gatePassed)h+='<p class="price" style="color:#1e7a38">✓ 已進化完成</p>';
@@ -1810,6 +1952,7 @@ function bindShop(){
   $all("[data-equip]").forEach(function(b){b.onclick=function(){toggleEquip(b.getAttribute("data-equip"));};});
   $all("[data-open-collection]").forEach(function(b){b.onclick=function(){go("collection");};});
   $all("[data-open-dex]").forEach(function(b){b.onclick=function(){openDex(false);};});
+  $all("[data-open-awards]").forEach(function(b){b.onclick=function(){go("awards");};});
   bindPendingGateBox(document);
 }
 function viewHome(){
@@ -1841,7 +1984,7 @@ function viewHome(){
   h+='<span class="ae-sub">本月已登入 '+gift.loginCount+' 天'
     +(nextMilestone?(nextMilestone.claimable?'・登入 '+nextMilestone.day+' 天禮包可以領了'
       :'・再登入 '+(nextMilestone.day-gift.loginCount)+' 天領「'+esc(nextMilestone.rewardLabel)+'」')
-      :'・本月禮包全部領完了，太厲害了')+'・學習成就也在這裡</span></span>';
+      :'・本月禮包全部領完了，太厲害了')+'・學習成就與挑戰成就也在這裡</span></span>';
   h+='<span class="ae-go" style="background:'+gift.theme.color+'">去領獎 ›</span></button>';
   h+='<div class="grid2"><div>'+petCardHTML(p)+'</div><div>';
   h+='<div class="card"><h2 class="sec">'+esc(p.name)+"，今天想學什麼？</h2>";
@@ -1999,8 +2142,8 @@ function finishQuiz(){
   var p=prof(),l=LESSON_BY_ID[quiz.lessonId];
   var correct=quiz.answers.filter(Boolean).length,total=l.quiz.length;
   var prev=p.progress[l.id],first=!prev;
-  /* 寵物經驗每次完成完整給（複習也一樣，約 3 週滿級）；
-     點數防刷：首次全額，複習僅答得比上次好 +10。 */
+  /* 寵物經驗每次完成完整給（複習也一樣，約 2 個月滿級）；
+     點數防刷：首次全額，複習僅答得比上次好 +10（不重複給點數）。 */
   var xpAward=l.grade===p.grade?30+10*correct:l.grade>p.grade?50+10*correct:15+5*correct;
   var award=first?xpAward:(correct>prev.best?10:0);
   var oldLevel=profileLevel(p);
@@ -2159,14 +2302,20 @@ function viewParent(){
     var coll=collectedTypes(p);
     h+='<div class="kv"><span>寵物收藏 '+coll.length+'/3</span><b>'+(coll.length?coll.map(function(t){var q=p.pets[t];return PET_LABEL[t]+"「"+esc(q.name)+"」Lv."+petLevelOf(q)+(t===p.petType?"・出戰中":"");}).join("、"):"尚未收藏")+"</b></div>";
     if(profilePendingGate(p)!==null)h+='<div class="kv"><span>進化提醒</span><b>出戰寵物經驗已達標，差進化道具就能進化到 Lv.'+profilePendingGate(p)+'（商店點數購買）</b></div>';
-    var achStates=achievementStates(p),achClaimed=achStates.filter(function(a){return a.claimed;}).length;
-    var achClaimable=achStates.filter(function(a){return a.claimable;}).length;
+    var achStates=achievementStates(p);
+    var achByCat=function(cat){var list=achStates.filter(function(a){return a.def.category===cat;});
+      return{total:list.length,claimed:list.filter(function(a){return a.claimed;}).length,
+             claimable:list.filter(function(a){return a.claimable;}).length};};
+    var achLearn=achByCat("learning"),achChal=achByCat("challenge");
     var giftState=loginGiftState(p);
     var giftsClaimed=giftState.milestones.filter(function(m){return m.claimed;}).length;
     var giftsClaimable=giftState.milestones.filter(function(m){return m.claimable;}).length;
-    var achRate=Math.round(achClaimed/achStates.length*100);
-    h+='<div class="kv"><span>學習成就 '+achClaimed+'/'+achStates.length+'（完成率 '+achRate+'%）'+(achClaimable?' <span class="claim-badge">'+achClaimable+' 個獎勵待領取</span>':"")+'</span><b>'+achRate+'%</b></div>';
+    var achRate=Math.round(achLearn.claimed/achLearn.total*100);
+    var chalRate=Math.round(achChal.claimed/achChal.total*100);
+    h+='<div class="kv"><span>學習成就 '+achLearn.claimed+'/'+achLearn.total+'（完成率 '+achRate+'%）'+(achLearn.claimable?' <span class="claim-badge">'+achLearn.claimable+' 個獎勵待領取</span>':"")+'</span><b>'+achRate+'%</b></div>';
     h+='<div class="progress" style="margin:2px 0 8px"><i style="width:'+achRate+'%"></i></div>';
+    h+='<div class="kv"><span>挑戰成就 '+achChal.claimed+'/'+achChal.total+'（完成率 '+chalRate+'%）'+(achChal.claimable?' <span class="claim-badge">'+achChal.claimable+' 個獎勵待領取</span>':"")+'</span><b>'+chalRate+'%</b></div>';
+    h+='<div class="progress" style="margin:2px 0 8px"><i style="width:'+chalRate+'%;background:#ff6b5e"></i></div>';
     h+='<div class="kv"><span>'+giftState.monthNumber+' 月'+giftState.theme.name+'：本月登入 '+giftState.loginCount+' 天，禮包已領 '+giftsClaimed+'/'+giftState.milestones.length+(giftsClaimable?'（'+giftsClaimable+' 份待領取）':"")+'</span><b>💎 碎片 ×'+p.gemFragments+'</b></div>';
     h+='<div class="kv"><span>錯題本</span><b>'+Object.keys(p.wrong).length+" 題</b></div>";
     h+='<div class="kv"><span>連續打卡 / 累計打卡</span><b>'+p.streak+" 天 / "+p.totalCheckins+" 次</b></div>";
@@ -2311,7 +2460,9 @@ function mergeProfile(local,cloud,localNewer,defaultName,grade){
   });
   m.stats={maxStreak:Math.max(a.stats.maxStreak,b.stats.maxStreak),
            perfectCount:Math.max(a.stats.perfectCount,b.stats.perfectCount),
-           wrongFixed:Math.max(a.stats.wrongFixed,b.stats.wrongFixed)};
+           wrongFixed:Math.max(a.stats.wrongFixed,b.stats.wrongFixed),
+           studyStreak:Math.max(num(a.stats.studyStreak),num(b.stats.studyStreak)),
+           maxDailyLessons:Math.max(num(a.stats.maxDailyLessons),num(b.stats.maxDailyLessons))};
   m.progress={};
   [a.progress,b.progress].forEach(function(src){
     Object.keys(src).forEach(function(id){
@@ -2524,7 +2675,7 @@ function cleanIndexHTML(){
 }
 function rootManifest(){return JSON.stringify({
   name:"快樂學習學院",short_name:"快樂學習學院",
-  description:"兩兄弟共用的學習學園：國語、數學、英語、自然、社會五間學院，小四、小五緩衝、小六（含國一先修 7 堂），另有英文進階 12 堂，共 "+LESSONS.length+" 堂課，課程測驗、體力制、寵物收藏與進化圖鑑、學習成就、每月登入禮包、季節節日商店與家長專區。",
+  description:"兩兄弟共用的學習學園：國語、數學、英語、自然、社會五間學院，小四、小五緩衝、小六（含國一先修 7 堂），另有英文進階 12 堂，共 "+LESSONS.length+" 堂課，課程測驗、體力制、寵物收藏與進化圖鑑、學習成就與挑戰成就、每月登入禮包、季節節日商店與家長專區。",
   lang:"zh-Hant",start_url:".",scope:".",display:"standalone",orientation:"any",
   background_color:"#eaf7ff",theme_color:"#ff8a3d",
   icons:[{src:"icon-192.png",sizes:"192x192",type:"image/png",purpose:"any"},
@@ -2560,8 +2711,10 @@ function readmeText(){return [
 "國語、數學、英語、自然、社會五間學院，小四 25 堂＋小五緩衝 25 堂＋小六 31 堂（含國一先修 7 堂，數學、自然各追加 2 堂；英文進階小四 5 堂＋小六 7 堂，依程度提升），",
 "共 "+LESSONS.length+" 堂課、"+LESSONS.reduce(function(n,l){return n+l.quiz.length;},0)+" 題測驗；弟弟先挑戰小五緩衝打底再上小六，哥哥複習小五鞏固基礎。體力制（每日 100 點）、",
 "貓／狗／恐龍寵物收藏制（各一隻、舊寵物留著、切換免費）與 10 級進化（Lv.3/6/9/10 需進化寶石，",
-"經驗門檻 Lv.10 共 4455、約 3 週滿級，複習給完整寵物經驗）、進化圖鑑與解鎖獎勵（Lv.10 剪影保密，",
-"家長預覽完整版）、14 個學習成就、每月登入禮包（累計 1/3/7/14/21/28 天）、進化寶石碎片合成、",
+"經驗門檻 Lv.10 共 13365、約 2 個月滿級，複習給完整寵物經驗但不重複給點數，",
+"既有寵物等級不降級）、進化圖鑑與解鎖獎勵（Lv.10 剪影保密，",
+"家長預覽完整版）、14 個學習成就＋15 個挑戰成就（跨級挑戰、全對、連續學習、",
+"寵物收藏等，過去紀錄回溯計算，含 3 件挑戰限定裝飾）、每月登入禮包（累計 1/3/7/14/21/28 天）、進化寶石碎片合成、",
 "季節（春櫻/夏海/秋楓/冬雪）與節日（聖誕/新年/萬聖/中秋/端午）商店裝飾、動態寵物、",
 "錯題本、每日打卡、家長 PIN 專區。舊版進度自動遷移：舊寵物成為收藏第一隻，等級不降級，",
 "點數／課程／錯題／打卡／PIN／商店全部保留。","",
@@ -2618,7 +2771,7 @@ function viewGuide(){
   var h='<div class="card"><h2 class="sec" style="font-size:25px">🚀 上架 GitHub（分享版 PWA）</h2>';
   h+='<p>這頁是給學園主人的上架手冊：下載檔案包、放上 GitHub Pages、開啟固定連結，別人就能安裝成 App 使用；每個家庭各自設定孩子名字與家長 PIN（預設六個 0，請提醒家長盡快改掉），進度互不干擾。</p>';
   h+='<p class="muted">目前模式：<b>'+esc(fb.syncState)+'</b>；Firebase 設定：'+(cfg?"已設定完成（專案 "+esc(cfg.projectId||"")+"，Google 登入已啟用、授權網域 coguly71.github.io 已加入）":"尚未填入，先用本機模式")+"</p>";
-  h+='<p class="muted">目前版本：<b>v'+APP_VERSION+'</b>・共 '+LESSONS.length+' 堂課、'+LESSONS.reduce(function(n,l){return n+l.quiz.length;},0)+' 題測驗（含小五緩衝 25 堂、英文進階 12 堂、國一先修 7 堂）。v8 英文課程升級為英文進階（小四 5 堂、小六 7 堂，課程 ID 不變、已完成進度保留）；v7 新增寵物收藏制、進化寶石門檻、進化圖鑑與獎勵、學習成就、每月登入禮包、季節節日裝飾與動態寵物；舊版進度（本機／Firebase）自動遷移不歸零。</p>';
+  h+='<p class="muted">目前版本：<b>v'+APP_VERSION+'</b>・共 '+LESSONS.length+' 堂課、'+LESSONS.reduce(function(n,l){return n+l.quiz.length;},0)+' 題測驗（含小五緩衝 25 堂、英文進階 12 堂、國一先修 7 堂）。v9 寵物升級門檻拉長 3 倍（Lv.10 共 13365 經驗、約 2 個月滿級，既有等級不降級、複習給完整寵物經驗但不重複給點數），新增 15 個挑戰成就（過去紀錄回溯計算，含 3 件挑戰限定裝飾）；v8 英文課程升級為英文進階（小四 5 堂、小六 7 堂，課程 ID 不變、已完成進度保留）；v7 新增寵物收藏制、進化寶石門檻、進化圖鑑與獎勵、學習成就、每月登入禮包、季節節日裝飾與動態寵物；舊版進度（本機／Firebase）自動遷移不歸零。</p>';
   h+='<div class="pinrow"><button type="button" class="btn blue" id="btn-login">'+(fb.user?"已用 Google 登入綁定":"用 Google 登入綁定進度")+'</button>';
   if(fb.user)h+='<button type="button" class="btn ghost" id="btn-logout">登出</button>';
   h+='<button type="button" class="btn green hidden" id="btn-install">安裝成 App</button></div>';

@@ -31,6 +31,10 @@ header.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-conte
 .chip .bar{display:inline-block;vertical-align:middle;width:90px;height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-left:6px}
 .chip .bar i{display:block;height:100%;background:linear-gradient(90deg,#35b26f,#8ee06a);border-radius:99px;transition:width .4s}
 .chip.low .bar i{background:linear-gradient(90deg,#ef4444,#ffb800)}
+.sound-chip{display:inline-flex;align-items:center;gap:8px}
+.sound-chip button{border:0;background:transparent;font:inherit;font-weight:900;color:inherit;padding:0;min-height:28px}
+.sound-chip input[type=range]{width:92px;accent-color:var(--orange)}
+@media(max-width:560px){.sound-chip input[type=range]{width:70px}}
 nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 16px;position:sticky;top:0;z-index:20;padding:8px 0;background:linear-gradient(180deg,rgba(191,233,255,.95),rgba(234,247,255,.9));backdrop-filter:blur(6px)}
 nav.tabs button{border:0;border-radius:999px;padding:9px 18px;font-weight:900;background:#fff;color:#3d6a8f;box-shadow:0 3px 10px rgba(23,58,94,.13)}
 nav.tabs button.on{background:linear-gradient(135deg,var(--orange),var(--pink));color:#fff}
@@ -567,11 +571,15 @@ pre{white-space:pre-wrap;word-break:break-word}
    28 天、其他月 30 天，獎勵改進化寶石碎片 ×2；每月登入禮包 2 月
    累計 28 天即全勤（閏年不要求第 29 天），28 天獎勵改碎片 ×2。
    小五緩衝維持分享版題目；舊版進度（本機／Firebase）自動遷移不歸零。
+   v12（v2026.12.20.2）：學園音效「遊戲電子」（復古電玩方波，
+   WebAudio 合成、不需音檔）預設啟用，答對／答錯／升級／領獎／
+   點寵物／打卡／進化 7 個事件與手機版同一觸發時機；頁首可調
+   音量與靜音，設定只存裝置本機，不影響進度。
    進度先存瀏覽器本機（localStorage）；用 Google 登入綁定後同步到
    Firestore，換裝置登入同一帳號可接續。首次登入會合併本機進度，不遺失。
    ================================================================ */
-var APP_VERSION = 11;
-var APP_VERSION_LABEL = "v2026.12.20.1（分享版 v11）";
+var APP_VERSION = 12;
+var APP_VERSION_LABEL = "v2026.12.20.2（分享版 v12）";
 var APP_VERSION_DATE = "2026-12-20";
 /* Firebase 設定（已設定完成：Google 登入已啟用、Firestore 已建立、
    授權網域 coguly71.github.io 已加入。Web 版 apiKey 是公開識別碼、不是密碼；
@@ -684,6 +692,144 @@ function $(s,r){return (r||document).querySelector(s);}
 function $all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
 var toastTimer=null;
 function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},3200);}
+/* ---- 學園音效「遊戲電子」（v12，固定風格、預設啟用） ----
+   復古電玩方波，WebAudio 合成、不需音檔。7 個事件：答對 correct、
+   答錯 wrong、升級 levelUp、領獎 claim、點寵物 petTap、打卡
+   checkIn、進化 evolution，觸發時機與手機版一致。音量與靜音
+   設定只存這台裝置的 localStorage，不進進度、不上雲。 */
+var SOUND_SETTINGS_KEY="happy-campus-sound-v1";
+var soundSettings=null,soundCtx=null,soundMaster=null;
+function getSoundSettings(){
+  if(soundSettings)return soundSettings;
+  soundSettings={volume:70,muted:false};
+  try{
+    var raw=localStorage.getItem(SOUND_SETTINGS_KEY);
+    if(raw){
+      var parsed=JSON.parse(raw);
+      if(typeof parsed.volume==="number"&&isFinite(parsed.volume))
+        soundSettings.volume=Math.min(100,Math.max(0,Math.round(parsed.volume)));
+      soundSettings.muted=parsed.muted===true;
+    }
+  }catch(e){/* 本機儲存不可用：本次開啟用預設值 */}
+  return soundSettings;
+}
+function updateSoundSettings(patch){
+  var next=getSoundSettings();
+  if(patch.volume!=null)next.volume=Math.min(100,Math.max(0,Math.round(patch.volume)));
+  if(patch.muted!=null)next.muted=patch.muted===true;
+  try{localStorage.setItem(SOUND_SETTINGS_KEY,JSON.stringify(next));}catch(e){}
+  applySoundVolume();
+  return next;
+}
+function ensureSoundContext(){
+  if(soundCtx){
+    if(soundCtx.state==="suspended")soundCtx.resume();
+    return soundCtx;
+  }
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return null;
+    soundCtx=new AC();
+    soundMaster=soundCtx.createGain();
+    var compressor=soundCtx.createDynamicsCompressor();
+    soundMaster.connect(compressor);
+    compressor.connect(soundCtx.destination);
+    if(soundCtx.state==="suspended")soundCtx.resume();
+    return soundCtx;
+  }catch(e){return null;}
+}
+/* 第一次點按／按鍵就解鎖 WebAudio，之後領獎、打卡等音效不被
+   瀏覽器自動播放政策擋下。 */
+function unlockCampusSound(){ensureSoundContext();}
+window.addEventListener("pointerdown",unlockCampusSound);
+window.addEventListener("keydown",unlockCampusSound);
+function applySoundVolume(){
+  if(!soundCtx||!soundMaster)return;
+  var s=getSoundSettings();
+  var level=s.muted?0:Math.pow(s.volume/100,1.5)*0.9;
+  soundMaster.gain.setTargetAtTime(level,soundCtx.currentTime,0.015);
+}
+/* 音符表：[MIDI 音高, 起始秒, 長度秒, 相對音量, 滑音目標 MIDI] */
+var SOUND_MELODIES={
+  correct:[[72,0,0.32,1],[76,0.09,0.32,1],[79,0.18,0.45,1]],
+  wrong:[[64,0,0.34,0.72],[60,0.17,0.48,0.72,59]],
+  levelUp:[[72,0,0.3,1],[76,0.1,0.3,1],[79,0.2,0.3,1],[84,0.3,0.7,1],[88,0.3,0.7,0.45]],
+  claim:[[76,0,0.26,1],[84,0.07,0.26,1],[88,0.14,0.42,0.9]],
+  petTap:[[79,0,0.2,0.85,86]],
+  checkIn:[[67,0,0.38,0.9],[72,0.12,0.38,0.9],[76,0.24,0.55,0.9]],
+  evolution:[[60,0,0.34,0.9],[64,0.13,0.34,0.9],[67,0.26,0.34,0.9],[72,0.39,0.36,1],
+    [76,0.52,0.36,1],[79,0.65,0.4,1],[84,0.8,0.95,1],[88,0.8,0.95,0.5],[91,0.88,0.85,0.4]]
+};
+function soundMidiFreq(midi){return 440*Math.pow(2,(midi-69)/12);}
+/* 播放一個事件的「遊戲電子」音效（方波＋二倍泛音、低通 2600Hz）。
+   靜音或音量 0 時不發聲；回傳音效長度毫秒（0＝沒播）。 */
+function playCampusSound(event){
+  var notes=SOUND_MELODIES[event];
+  if(!notes)return 0;
+  var s=getSoundSettings();
+  if(s.muted||s.volume<=0)return 0;
+  var ctx=ensureSoundContext();
+  if(!ctx||!soundMaster)return 0;
+  applySoundVolume();
+  var filter=ctx.createBiquadFilter();
+  filter.type="lowpass";filter.frequency.value=2600;
+  filter.connect(soundMaster);
+  var start=ctx.currentTime+0.02,endSec=0;
+  notes.forEach(function(note){
+    var noteStart=start+note[1];
+    var dur=Math.max(0.08,note[2]*0.75);
+    endSec=Math.max(endSec,note[1]+dur);
+    var peak=0.2*(note[3]==null?1:note[3]);
+    [[1,1],[2,0.18]].forEach(function(partial){
+      var osc=ctx.createOscillator();
+      osc.type="square";
+      osc.frequency.setValueAtTime(soundMidiFreq(note[0])*partial[0],noteStart);
+      if(note[4]!=null)
+        osc.frequency.exponentialRampToValueAtTime(
+          soundMidiFreq(note[4])*partial[0],noteStart+Math.min(dur,0.18));
+      var gain=ctx.createGain();
+      gain.gain.setValueAtTime(0,noteStart);
+      gain.gain.linearRampToValueAtTime(peak*partial[1],noteStart+0.004);
+      gain.gain.exponentialRampToValueAtTime(0.0001,noteStart+dur);
+      osc.connect(gain);gain.connect(filter);
+      osc.start(noteStart);osc.stop(noteStart+dur+0.05);
+    });
+  });
+  if(event==="evolution"){
+    /* 進化蓄力上滑音，墊在爬升音階下面 */
+    var sweep=ctx.createOscillator();
+    sweep.type="sawtooth";
+    sweep.frequency.setValueAtTime(220,start);
+    sweep.frequency.exponentialRampToValueAtTime(1320,start+0.8);
+    var sweepGain=ctx.createGain();
+    sweepGain.gain.setValueAtTime(0,start);
+    sweepGain.gain.linearRampToValueAtTime(0.05,start+0.25);
+    sweepGain.gain.exponentialRampToValueAtTime(0.0001,start+0.95);
+    sweep.connect(sweepGain);sweepGain.connect(filter);
+    sweep.start(start);sweep.stop(start+1);
+    endSec=Math.max(endSec,0.95);
+  }
+  window.__lastCampusSound={event:event,at:Date.now()};
+  return Math.round(endSec*1000);
+}
+/* 升級音去重（與手機版一致）：課程結果頁先播的升級、進化寶石
+   造成的升級，回首頁慶祝時不重播；其他管道（領獎、打卡、錯題
+   訂正）升級則在回首頁看到寵物卡時播一次。只記在記憶體。 */
+var soundSeenLevel={},soundPlayedLevel={};
+function markLevelUpSoundPlayed(profileId,level){
+  soundPlayedLevel[profileId]=level;
+  soundSeenLevel[profileId]=level;
+}
+function checkHomeLevelUpSound(){
+  var p=prof();if(!p)return;
+  var lvl=profileLevel(p),seen=soundSeenLevel[S.active];
+  soundSeenLevel[S.active]=lvl;
+  if(seen!=null&&lvl>seen&&p.petType&&soundPlayedLevel[S.active]!==lvl){
+    soundPlayedLevel[S.active]=lvl;
+    playCampusSound("levelUp");
+  }
+}
+
 function taipeiDate(d){d=d||new Date();var parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Taipei",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(d);var g=function(t){var x=parts.filter(function(p){return p.type===t;})[0];return x?x.value:"01";};return g("year")+"-"+g("month")+"-"+g("day");}
 function levelFromXp(xp){return Math.min(10,Math.floor(Math.sqrt(Math.max(0,xp)/165))+1);}
 function xpForLevel(l){return (l-1)*(l-1)*165;}
@@ -1454,7 +1600,7 @@ function doClaimStudyReward(segmentStart,milestoneDays){
   if(grant.foodItemId&&grant.foodAmount>0)addFood(p,grant.foodItemId,grant.foodAmount);
   p.studyClaims.push(segmentStart+":"+milestoneDays);
   addActivity(p,"study-reward","領取連續學習 "+milestoneDays+" 天大獎："+grant.label,grant.points);
-  save();render();
+  save();render();playCampusSound("claim");
   toast("連續學習 "+milestoneDays+" 天大獎領取成功！"+grant.label);
 }
 /* ---- 體力藥水：領取後立即回復今日體力（可超過 100、當天沒用完不保留），
@@ -1564,7 +1710,7 @@ function doClaimAchievement(id){
   var grant=grantReward(p,Object.assign({},st.def.reward,{foodAmount:achievementFoodAmount(st.def)}));
   p.achievementClaims.push(id);
   addActivity(p,"achievement","達成成就「"+st.def.name+"」，領取 "+grant.label,grant.points);
-  save();render();toast("成就達成「"+st.def.name+"」！領取 "+grant.label);
+  save();render();playCampusSound("claim");toast("成就達成「"+st.def.name+"」！領取 "+grant.label);
 }
 function claimLoginGift(milestone){
   var p=prof(),gift=loginGiftState(p);
@@ -1589,7 +1735,7 @@ function doClaimLoginGift(milestone){
   if(!p.loginGiftClaims[gift.month])p.loginGiftClaims[gift.month]=[];
   p.loginGiftClaims[gift.month].push(milestone);
   addActivity(p,"login-gift","領取"+gift.theme.name+"（本月登入 "+milestone+" 天）："+grant.label,grant.points);
-  save();render();toast(gift.theme.name+"領取成功！登入 "+milestone+" 天獎勵："+grant.label);
+  save();render();playCampusSound("claim");toast(gift.theme.name+"領取成功！登入 "+milestone+" 天獎勵："+grant.label);
 }
 function claimDexReward(kind,petType,level){
   var p=prof(),key,title,grant;
@@ -1621,7 +1767,7 @@ function claimDexReward(kind,petType,level){
   if(grant.foodItemId&&grant.foodAmount>0)addFood(p,grant.foodItemId,grant.foodAmount);
   grant.itemIds.forEach(function(id){if(p.owned.indexOf(id)<0)p.owned.push(id);});
   grant.equipItemIds.forEach(function(id){if(p.equipped.indexOf(id)<0)p.equipped.push(id);});
-  p.dexClaims.push(key);
+  p.dexClaims.push(key);playCampusSound("claim");
   addActivity(p,"dex-reward","圖鑑獎勵「"+title+"」：領取 "+grant.label,grant.points);
   save();render();toast("圖鑑獎勵領取成功「"+title+"」："+grant.label+"！");
 }
@@ -1690,6 +1836,8 @@ function useEvolution(itemId){
   syncPetMirror(p);
   addActivity(p,"evolution","使用「"+item.name+"」進化到 Lv."+toLevel,0);
   save();render();
+  playCampusSound("evolution");
+  markLevelUpSoundPlayed(S.active,toLevel);
   showEvolution({petType:p.petType,petName:p.petName||PET_LABEL[p.petType],
     equipped:pet?pet.equipped.slice():[],fromLevel:fromLevel,toLevel:toLevel,gate:item.gate,itemName:item.name});
 }
@@ -2393,6 +2541,9 @@ function headerHTML(){
   h+='<span class="chip" id="sync-chip">'+esc(fb.syncState)+"</span>";
   if(fb.user)h+='<button type="button" class="chip" id="btn-google-logout" style="border:0">登出</button>';
   else h+='<button type="button" class="chip" id="btn-google-login" style="border:0;background:linear-gradient(135deg,#2f9df4,#8b5cf6);color:#fff">🔐 用 Google 登入綁定進度</button>';
+  var snd=getSoundSettings();
+  h+='<span class="chip sound-chip"><button type="button" id="btn-sound-mute" aria-pressed="'+(snd.muted?"true":"false")+'" aria-label="'+(snd.muted?"取消靜音，開啟學園音效":"靜音學園音效")+'">'+(snd.muted?"🔇 靜音":"🔊 音效")+'</button>'
+    +'<input type="range" id="sound-volume" min="0" max="100" step="1" value="'+snd.volume+'" aria-label="學園音效音量"></span>';
   h+="</div>";
   var awardsBadge=awardsClaimableCount(p),wrongBadge=Object.keys(p.wrong).length;
   h+='<nav class="tabs">'+TABS.map(function(t){
@@ -2408,6 +2559,19 @@ function bindHeader(){
   $all("[data-tab]").forEach(function(b){b.onclick=function(){go(b.getAttribute("data-tab"));};});
   var li=$("#btn-google-login");if(li)li.onclick=function(){googleLogin();};
   var lo=$("#btn-google-logout");if(lo)lo.onclick=function(){if(fb.auth)fb.auth.signOut();};
+  var muteBtn=$("#btn-sound-mute");
+  if(muteBtn)muteBtn.onclick=function(){
+    var next=updateSoundSettings({muted:!getSoundSettings().muted});
+    muteBtn.textContent=next.muted?"🔇 靜音":"🔊 音效";
+    muteBtn.setAttribute("aria-pressed",next.muted?"true":"false");
+    muteBtn.setAttribute("aria-label",next.muted?"取消靜音，開啟學園音效":"靜音學園音效");
+    if(!next.muted)playCampusSound("petTap");
+  };
+  var vol=$("#sound-volume");
+  if(vol){
+    vol.oninput=function(){updateSoundSettings({volume:+vol.value});};
+    vol.onchange=function(){playCampusSound("petTap");};
+  }
 }
 
 /* ---- 2D 動態寵物正式版（全物種全等級） ---- */
@@ -2467,6 +2631,7 @@ function bindPetStage(){
     },9000);
   }
   stage.onclick=function(){
+    playCampusSound("petTap");
     reaction+=1;
     var cycle=["wave","jump",speciesTrick(p.petType)];
     var m=cycle[(reaction-1)%cycle.length];
@@ -2504,6 +2669,7 @@ function bindPlayablePets(root){
     var lastIndex=-1,timer=null;
     btn.onclick=function(ev){
       ev.stopPropagation();
+      playCampusSound("petTap");
       clearTimeout(timer);
       var inner=btn.querySelector(".pp-inner"),tag=btn.querySelector(".pp-tag");
       var old=btn.querySelector(".pet-speech");if(old)old.remove();
@@ -2666,6 +2832,7 @@ function bindHeroPet(){
     trickTimer=setTimeout(function(){trick=null;refresh();},ms);
   }
   function tap(){
+    playCampusSound("petTap");
     var sleeping=sleepy&&Date.now()>awakeUntil&&sim.mode!=="celebrate"&&sim.mode!=="drag";
     if(sleeping){
       awakeUntil=Date.now()+180000;playTrick("wave",2100);
@@ -3801,7 +3968,7 @@ function doCheckin(){
   addActivity(p,"checkin","每日打卡（連續 "+streak+" 天）"+(freeze?"，漏一天不中斷":"")
     +"：+"+award+" 點＋基本飼料 ×"+CHECKIN_BASIC_FEED_BONUS
     +"（今日免費飼料額度 "+(FREE_FEED_DAILY_LIMIT+CHECKIN_BASIC_FEED_BONUS)+" 份）",award);
-  save();render();toast("打卡成功！+"+award+" 點＋基本飼料 ×"+CHECKIN_BASIC_FEED_BONUS
+  save();render();playCampusSound("checkIn");toast("打卡成功！+"+award+" 點＋基本飼料 ×"+CHECKIN_BASIC_FEED_BONUS
     +"（今日免費飼料額度 "+(FREE_FEED_DAILY_LIMIT+CHECKIN_BASIC_FEED_BONUS)
     +" 份），連續 "+streak+" 天，本月登入天數 +1。連續學習要完成 2 堂課才算 1 天喔");
 }
@@ -3967,6 +4134,7 @@ function bindQuiz(){
   $all("[data-opt]").forEach(function(b){b.onclick=function(){
     var p=prof(),l=LESSON_BY_ID[quiz.lessonId],q=l.quiz[quiz.idx],oi=+b.getAttribute("data-opt");
     quiz.picked=oi;quiz.answers.push(oi===q.correct);
+    playCampusSound(oi===q.correct?"correct":"wrong");
     if(oi!==q.correct){var k=l.id+":"+quiz.idx;p.wrong[k]={lessonId:l.id,qIndex:quiz.idx,times:(p.wrong[k]?p.wrong[k].times+1:1)};save();}
     render();
   };});
@@ -4017,6 +4185,10 @@ function finishQuiz(){
     newGuideRetake:newGuideRetake,reviewPoints:reviewPoints,foodReward:foodReward,
     petFullness:petFullnessAfter,fullnessDecay:petAfter?FULLNESS_LESSON_DECAY:0};
   view="result";render();window.scrollTo(0,0);
+  if(newLevel>oldLevel&&p.petType){
+    playCampusSound("levelUp");
+    markLevelUpSoundPlayed(S.active,newLevel);
+  }
 }
 function viewResult(){
   var p=prof(),l=LESSON_BY_ID[quiz.lessonId];
@@ -4093,6 +4265,7 @@ function bindWrong(){
   $all("[data-wopt]").forEach(function(b){b.onclick=function(){
     var k=wrongRun.keys[wrongRun.idx],w=p.wrong[k],l=LESSON_BY_ID[w.lessonId],q=l.quiz[w.qIndex],oi=+b.getAttribute("data-wopt");
     wrongRun.picked=oi;
+    playCampusSound(oi===q.correct?"correct":"wrong");
     if(oi===q.correct){delete p.wrong[k];p.points+=5;addXp(p,5);wrongRun.fixed++;p.stats.wrongFixed++;addActivity(p,"wrong-fix","訂正錯題「"+l.title+"」",5);}
     else p.wrong[k].times++;
     save();render();
@@ -4148,7 +4321,7 @@ function viewParent(){
   }
   var h='<h2 class="sec">🔐 家長專區 <button type="button" class="btn ghost small" id="parent-lock">鎖定</button></h2>';
   h+='<p class="small muted" style="margin-top:0">快樂學習學院 '+APP_VERSION_LABEL+"・"+APP_VERSION_DATE
-    +' 更新：寵物飽足與食物背包（每隻獨立飽足、餵食動畫、基本飼料與商店食物）、每日打卡改為 +5 點＋基本飼料 ×2、登入禮包／成就／連續學習／圖鑑獎勵附食物禮包、體力消耗減半（自己課 10、跨年級 12、複習 5、錯題 3）、每堂課先學頁（目標→講解→範例→常見錯誤）與新版講解重上獎勵；小五緩衝英文 5 堂移除（目錄 76 堂），只刪該 5 堂進度、已賺點數與經驗保留。既有進度自動遷移不歸零。</p>';
+    +' 更新：學園音效「遊戲電子」預設啟用（答對／答錯／升級／領獎／點寵物／打卡／進化，頁首可調音量與靜音）；v11 寵物飽足與食物背包（每隻獨立飽足、餵食動畫、基本飼料與商店食物）、每日打卡改為 +5 點＋基本飼料 ×2、登入禮包／成就／連續學習／圖鑑獎勵附食物禮包、體力消耗減半（自己課 10、跨年級 12、複習 5、錯題 3）、每堂課先學頁（目標→講解→範例→常見錯誤）與新版講解重上獎勵；小五緩衝英文 5 堂移除（目錄 76 堂），只刪該 5 堂進度、已賺點數與經驗保留。既有進度自動遷移不歸零。</p>';
   h+='<button type="button" class="parent-dex-card" id="parent-dex"><span class="pd-ic">🐾</span><span class="pd-main">'
     +'<b style="font-size:17px">進化圖鑑與解鎖獎勵（家長預覽完整版）</b><br>'
     +'<span class="small">家長預覽：小貓、小狗、小恐龍 Lv.1–10 全部進化樣子、名字與經驗門檻一次看，含 Lv.10 完整版，方便你確認決定；孩子圖鑑的 Lv.10 目前只顯示剪影＋問號「???傳說」，實際進化到 Lv.10 才揭曉。每解鎖一階領點數，集滿單隻送限定裝飾＋進化寶石，三隻全圖鑑送傳說裝飾。'
@@ -4611,13 +4784,13 @@ function cleanIndexHTML(){
      只改已知的圖示／學園圖／manifest 路徑，內嵌的城門圖 data URI 原樣保留。 */
   var exported="<!doctype html>\n"+clone.outerHTML;
   ["academy.webp","icon-192.png","icon-512.png","icon-maskable-512.png","manifest.json"].forEach(function(f){
-    exported=exported.split("assets/"+f).join(f);
+    exported=exported.split(""+f).join(f);
   });
   return exported;
 }
 function rootManifest(){return JSON.stringify({
   name:"快樂學習學院",short_name:"快樂學習學院",
-  description:"兩兄弟共用的學習學園：國語、數學、英語、自然、社會五間學院，小四、小五緩衝、小六（含國一先修 7 堂），另有英文進階 12 堂，共 "+LESSONS.length+" 堂課，先學頁講解與解析、體力制（自己課 10、跨年級 12、複習 5、錯題 3）、寵物飽足與食物背包、連續學習大獎與 12 國每月限定城門、寵物收藏與進化圖鑑、學習成就與挑戰成就、每月登入禮包、季節節日商店與家長專區。",
+  description:"兩兄弟共用的學習學園：國語、數學、英語、自然、社會五間學院，小四、小五緩衝、小六（含國一先修 7 堂），另有英文進階 12 堂，共 "+LESSONS.length+" 堂課，先學頁講解與解析、體力制（自己課 10、跨年級 12、複習 5、錯題 3）、寵物飽足與食物背包、連續學習大獎與 12 國每月限定城門、寵物收藏與進化圖鑑、學習成就與挑戰成就、每月登入禮包、季節節日商店、家長專區與學園音效。",
   lang:"zh-Hant",start_url:".",scope:".",display:"standalone",orientation:"any",
   background_color:"#eaf7ff",theme_color:"#ff8a3d",
   icons:[{src:"icon-192.png",sizes:"192x192",type:"image/png",purpose:"any"},
@@ -4662,7 +4835,7 @@ function readmeText(){return [
 "12 國每月限定主題城門（依完成月份頒發、可收集，裝備後首頁主圖換成該國 Q 版場景、旗杆掛正確國旗，",
 "已擁有再完成滿月改給 500 點＋碎片 ×3＋食物 ×10）、體力藥水領取前確認（可延後領）、2D 動態寵物正式版（首頁散步互動、",
 "圖鑑收藏領養預覽可點按播放動作）、",
-"錯題本、每日打卡（+5 點＋基本飼料 ×2）、寵物飽足與食物背包（每隻獨立飽足 0～100 起始 70；平日 07:00～16:00 上學不下降、16:00～22:00 每小時 -8、假日白天共 -50、夜間共 -10 不自動全滿、完成課程 -2；免費基本飼料 +20 每日 4 份打卡再 +2、同寵物間隔 30 分鐘、當日不用完隔天歸零；商店食物進背包保留，貓魚乾／狗骨頭／龍烤肉 35 點最愛 +60 其他 +45、水果拼盤 30 點 +40、草莓蛋糕 80 點全滿，可重複購買；登入禮包點數里程碑減半並附食物，成就／連續學習／圖鑑獎勵附食物禮包）、家長 PIN 專區。舊版進度自動遷移：舊寵物成為收藏第一隻，等級不降級，",
+"錯題本、每日打卡（+5 點＋基本飼料 ×2）、寵物飽足與食物背包（每隻獨立飽足 0～100 起始 70；平日 07:00～16:00 上學不下降、16:00～22:00 每小時 -8、假日白天共 -50、夜間共 -10 不自動全滿、完成課程 -2；免費基本飼料 +20 每日 4 份打卡再 +2、同寵物間隔 30 分鐘、當日不用完隔天歸零；商店食物進背包保留，貓魚乾／狗骨頭／龍烤肉 35 點最愛 +60 其他 +45、水果拼盤 30 點 +40、草莓蛋糕 80 點全滿，可重複購買；登入禮包點數里程碑減半並附食物，成就／連續學習／圖鑑獎勵附食物禮包）、學園音效「遊戲電子」（復古電玩方波，WebAudio 合成不需音檔；答對／答錯／升級／領獎／點寵物／打卡／進化 7 個事件預設啟用，可調音量與靜音，設定只存裝置本機）、家長 PIN 專區。舊版進度自動遷移：舊寵物成為收藏第一隻，等級不降級，",
 "點數／課程／錯題／打卡／PIN／商店全部保留。","",
 "## 使用方式","","直接開 GitHub Pages 連結即可使用；手機瀏覽器可「加入主畫面」安裝成 App，離線也能上課。",
 "家長 PIN 預設為 000000（六個 0），首次使用請家長盡快到家長專區改掉，並可改孩子名字。",
@@ -4682,7 +4855,7 @@ function readmeText(){return [
 "若要換成自己的 Firebase 專案：到 console.firebase.google.com 建專案、啟用 Google 登入與 Firestore，",
 "把 Web 應用程式的 firebaseConfig 換進 `FIREBASE_CONFIG`，並在 Authentication 已授權網域加入你的 GitHub Pages 網域。","",
 "Web 版 apiKey 是公開識別碼、不是密碼；不要把服務帳戶私鑰放進倉庫。","",
-"## 版本管理","","目前版本 "+APP_VERSION_LABEL+"（"+APP_VERSION_DATE+" 更新，共 "+LESSONS.length+" 堂課）。v11 新增寵物飽足與食物背包、每日打卡改 +5 點＋基本飼料 ×2、登入禮包／成就／連續學習／圖鑑獎勵附食物禮包、體力消耗減半（自己課 10、跨年級 12、複習 5、錯題 3）、每堂課先學頁與新版講解重上獎勵；小五緩衝英文 5 堂移除（目錄 76 堂、小五緩衝 20 堂），只刪該 5 堂進度、已賺點數與經驗保留。舊版進度自動遷移不歸零。每次改版：覆蓋檔案 → Commit（寫清楚改了什麼）→ 重要版本打 Tag（例如 v1.0.0）。",
+"## 版本管理","","目前版本 "+APP_VERSION_LABEL+"（"+APP_VERSION_DATE+" 更新，共 "+LESSONS.length+" 堂課）。v12 新增學園音效「遊戲電子」（復古電玩方波，WebAudio 合成不需音檔）：答對、答錯、升級、領獎、點寵物、打卡、進化 7 個事件預設啟用，可調音量與靜音，設定只存裝置本機；既有進度不變。v11 新增寵物飽足與食物背包、每日打卡改 +5 點＋基本飼料 ×2、登入禮包／成就／連續學習／圖鑑獎勵附食物禮包、體力消耗減半（自己課 10、跨年級 12、複習 5、錯題 3）、每堂課先學頁與新版講解重上獎勵；小五緩衝英文 5 堂移除（目錄 76 堂、小五緩衝 20 堂），只刪該 5 堂進度、已賺點數與經驗保留。舊版進度自動遷移不歸零。每次改版：覆蓋檔案 → Commit（寫清楚改了什麼）→ 重要版本打 Tag（例如 v1.0.0）。",
 "改版時同步提高 `sw.js` 的 VERSION 與 `index.html` 的 APP_VERSION，使用者下次開啟自動更新。城門圖已內嵌於 `index.html`，GitHub 改版只需更新 `index.html`／`sw.js`／`README.md`，不需另外上傳城門圖；ZIP 內仍含 12 張城門圖檔案。","",
 "## 授權","","MIT License，自由使用與修改，保留授權聲明即可。",""].join("\n");}
 function licenseText(){return [
@@ -4718,7 +4891,7 @@ function viewGuide(){
   var h='<div class="card"><h2 class="sec" style="font-size:25px">🚀 上架 GitHub（分享版 PWA）</h2>';
   h+='<p>這頁是給學園主人的上架手冊：下載檔案包、放上 GitHub Pages、開啟固定連結，別人就能安裝成 App 使用；每個家庭各自設定孩子名字與家長 PIN（預設六個 0，請提醒家長盡快改掉），進度互不干擾。</p>';
   h+='<p class="muted">目前模式：<b>'+esc(fb.syncState)+'</b>；Firebase 設定：'+(cfg?"已設定完成（專案 "+esc(cfg.projectId||"")+"，Google 登入已啟用、授權網域 coguly71.github.io 已加入）":"尚未填入，先用本機模式")+"</p>";
-  h+='<p class="muted">目前版本：<b>'+APP_VERSION_LABEL+'</b>（'+APP_VERSION_DATE+' 更新）・共 '+LESSONS.length+' 堂課、'+LESSONS.reduce(function(n,l){return n+l.quiz.length;},0)+' 題測驗（含小五緩衝 20 堂、英文進階 12 堂、國一先修 7 堂）。v11 新增寵物飽足與食物背包、每日打卡 +5 點＋基本飼料 ×2、登入禮包／成就／連續學習／圖鑑獎勵附食物禮包、體力消耗減半（自己課 10、跨年級 12、複習 5、錯題 3）、每堂課先學頁與新版講解重上；小五緩衝英文 5 堂移除（目錄 76 堂），只刪該 5 堂進度、已賺點數與經驗保留。v10 新增連續學習大獎（每天 2 堂、漏 1 天不重置、連漏 2 天重置，2 月滿月 28 天）、12 國每月限定城門（依完成月份頒發、首頁可切換隱藏）、體力藥水領取前確認、2D 動態寵物正式版；「一個月全勤王」與登入滿月禮包改給碎片 ×2，碎片合成跳過已擁有階級。v9 寵物升級門檻拉長 3 倍（Lv.10 共 13365 經驗、約 2 個月滿級，既有等級不降級、複習給完整寵物經驗但不重複給點數），新增 15 個挑戰成就（過去紀錄回溯計算，含 3 件挑戰限定裝飾）；v8 英文課程升級為英文進階（小四 5 堂、小六 7 堂，課程 ID 不變、已完成進度保留）；v7 新增寵物收藏制、進化寶石門檻、進化圖鑑與獎勵、學習成就、每月登入禮包、季節節日裝飾與動態寵物；舊版進度（本機／Firebase）自動遷移不歸零。</p>';
+  h+='<p class="muted">目前版本：<b>'+APP_VERSION_LABEL+'</b>（'+APP_VERSION_DATE+' 更新）・共 '+LESSONS.length+' 堂課、'+LESSONS.reduce(function(n,l){return n+l.quiz.length;},0)+' 題測驗（含小五緩衝 20 堂、英文進階 12 堂、國一先修 7 堂）。v12 新增學園音效「遊戲電子」（復古電玩方波，WebAudio 合成不需音檔）：答對、答錯、升級、領獎、點寵物、打卡、進化 7 個事件預設啟用，頁首可調音量與靜音，設定只存裝置本機。v11 新增寵物飽足與食物背包、每日打卡 +5 點＋基本飼料 ×2、登入禮包／成就／連續學習／圖鑑獎勵附食物禮包、體力消耗減半（自己課 10、跨年級 12、複習 5、錯題 3）、每堂課先學頁與新版講解重上；小五緩衝英文 5 堂移除（目錄 76 堂），只刪該 5 堂進度、已賺點數與經驗保留。v10 新增連續學習大獎（每天 2 堂、漏 1 天不重置、連漏 2 天重置，2 月滿月 28 天）、12 國每月限定城門（依完成月份頒發、首頁可切換隱藏）、體力藥水領取前確認、2D 動態寵物正式版；「一個月全勤王」與登入滿月禮包改給碎片 ×2，碎片合成跳過已擁有階級。v9 寵物升級門檻拉長 3 倍（Lv.10 共 13365 經驗、約 2 個月滿級，既有等級不降級、複習給完整寵物經驗但不重複給點數），新增 15 個挑戰成就（過去紀錄回溯計算，含 3 件挑戰限定裝飾）；v8 英文課程升級為英文進階（小四 5 堂、小六 7 堂，課程 ID 不變、已完成進度保留）；v7 新增寵物收藏制、進化寶石門檻、進化圖鑑與獎勵、學習成就、每月登入禮包、季節節日裝飾與動態寵物；舊版進度（本機／Firebase）自動遷移不歸零。</p>';
   h+='<div class="pinrow"><button type="button" class="btn blue" id="btn-login">'+(fb.user?"已用 Google 登入綁定":"用 Google 登入綁定進度")+'</button>';
   if(fb.user)h+='<button type="button" class="btn ghost" id="btn-logout">登出</button>';
   h+='<button type="button" class="btn green hidden" id="btn-install">安裝成 App</button></div>';
@@ -4821,6 +4994,7 @@ function render(){
   app.innerHTML=headerHTML()+body;
   bindHeader();if(bind)bind();
   bindPlayablePets(document);
+  if(view==="home")checkHomeLevelUpSound();
 }
 S=normalizeState(S); /* 舊版進度無痛遷移：舊寵物進收藏、等級不降級 */
 render();

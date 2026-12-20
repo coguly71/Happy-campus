@@ -554,6 +554,12 @@ pre{white-space:pre-wrap;word-break:break-word}
    中間加小五先修課程（每科 5 堂、概念銜接不綁版本），弟弟先挑戰
    打底、哥哥複習鞏固。國一先修共 7 堂（負數、代數、正負數四則、
    一元一次方程式、細胞、顯微鏡、養分酵素與光合作用）。
+   v16（v2026.12.20.12，分享版 v16，與手機版 v2026.12.20.12 同步）：
+   唯一規則差異是拿掉免費基本飼料餵食冷卻；每日基本 2 份＋打卡
+   2 份、共 4 份上限不變，基本飼料 +20、當日不用完隔天歸零、
+   不進背包，可連續餵完不用等待。舊存檔的 lastFreeFedAt 冷卻
+   時間欄位在讀取／合併時清除，不再阻擋餵食；不重置任何進度，
+   課程與其他規則全部維持 v15。
    v15（v2026.12.20.11，分享版 v15，與手機版 v2026.12.20.11 同步）：
    弟弟小四英文確認為完整佳音 Tales of Joy 8（TJ8）8 個單元、每單元
    拆 10 堂子概念課共 80 堂（Which A or B 與 want／交通工具／月份
@@ -622,8 +628,8 @@ pre{white-space:pre-wrap;word-break:break-word}
    進度先存瀏覽器本機（localStorage）；用 Google 登入綁定後同步到
    Firestore，換裝置登入同一帳號可接續。首次登入會合併本機進度，不遺失。
    ================================================================ */
-var APP_VERSION = 15;
-var APP_VERSION_LABEL = "v2026.12.20.11（分享版 v15）";
+var APP_VERSION = 16;
+var APP_VERSION_LABEL = "v2026.12.20.12（分享版 v16）";
 var APP_VERSION_DATE = "2026-12-20";
 /* Firebase 設定（已設定完成：Google 登入已啟用、Firestore 已建立、
    授權網域 coguly71.github.io 已加入。Web 版 apiKey 是公開識別碼、不是密碼；
@@ -1846,14 +1852,14 @@ function num(v,d){v=Number(v);return isFinite(v)?v:(d||0);}
    增加，換上場才開始下降。狀態 ≥80 飽足、30–79 有點餓、<30 很餓；
    太餓只是沒精神，不扣點數/XP、不擋課、不降級。免費基本飼料 +20，
    每位孩子每日基本 2 份、打卡再 +2 共 4 份（+80 剛好補一天消耗），
-   同一隻免費餵食冷卻 30 分鐘，當日不用完隔天歸零、不進背包；
+   無餵食冷卻，可在每日額度內連續餵完；當日不用完隔天歸零、不進背包；
    商店／獎勵食物進食物背包保留，可重複購買。 */
 var FULLNESS_MAX=100,FULLNESS_START=70,FULLNESS_FULL_AT=80,FULLNESS_HUNGRY_AT=30;
 var FULLNESS_LESSON_DECAY=1,FREE_FEED_DAILY_LIMIT=2,CHECKIN_POINTS=2,CHECKIN_XP=5;
-var CHECKIN_BASIC_FEED_BONUS=2,FREE_FEED_COOLDOWN_MINUTES=30,BASIC_FEED_ID="basic-feed";
+var CHECKIN_BASIC_FEED_BONUS=2,BASIC_FEED_ID="basic-feed";
 var PET_FOODS=[
  {id:"basic-feed",name:"基本飼料",restore:20,favoriteFor:null,likedByAll:false,fillsToFull:false,price:0,
-  blurb:"免費基本飼料：飽足 +20，每天基本 2 份、打卡再 +2 份，共 4 份 +80 飽足剛好補一天消耗，同一隻寵物兩次免費餵食間隔 30 分鐘"},
+  blurb:"免費基本飼料：飽足 +20，每天基本 2 份、打卡再 +2 份，共 4 份 +80 飽足剛好補一天消耗；無餵食冷卻，可連續餵完不用等待"},
  {id:"cat-dried-fish",name:"貓魚乾",restore:45,favoriteFor:"cat",likedByAll:false,fillsToFull:false,price:35,
   blurb:"香香魚乾，小貓最愛：小貓吃飽足 +60，其他寵物 +45"},
  {id:"dog-bone",name:"狗骨頭",restore:45,favoriteFor:"dog",likedByAll:false,fillsToFull:false,price:35,
@@ -1954,11 +1960,6 @@ function freeFeedState(p){
   var checked=p.lastCheckin===today;
   var limit=FREE_FEED_DAILY_LIMIT+(checked?CHECKIN_BASIC_FEED_BONUS:0);
   return{date:today,used:used,limit:limit,remaining:Math.max(0,limit-used),checkedInToday:checked};
-}
-function freeFeedCooldownSeconds(pet,nowMs){
-  if(!pet||pet.lastFreeFedAt==null)return 0;
-  var ready=num(pet.lastFreeFedAt)+FREE_FEED_COOLDOWN_MINUTES*60000;
-  return Math.max(0,Math.ceil((ready-(nowMs==null?Date.now():nowMs))/1000));
 }
 function foodCountOf(p,foodId){return p.foodInventory?num(p.foodInventory[foodId]):0;}
 function addFood(p,foodId,amount){
@@ -2127,7 +2128,7 @@ function normalizeProfile(p,defaultName,grade){
       pet.name=pet.name||PET_LABEL[t];pet.xp=num(pet.xp);
       pet.fullness=pet.fullness==null?FULLNESS_START:clampFullness(num(pet.fullness,FULLNESS_START));
       pet.fullnessUpdatedAt=pet.fullnessUpdatedAt==null?Date.now():num(pet.fullnessUpdatedAt,Date.now());
-      pet.lastFreeFedAt=pet.lastFreeFedAt==null?null:num(pet.lastFreeFedAt);
+      delete pet.lastFreeFedAt; /* v16：舊存檔冷卻時間欄位清除，不再阻擋餵食 */
       pet.petLevel=pet.petLevel==null?oldLevelFromXp(pet.xp):Math.min(10,Math.max(1,num(pet.petLevel,1)));
       pet.equipped=uniq(accessoryIds(Array.isArray(pet.equipped)?pet.equipped:[]).filter(function(id){return p.owned.indexOf(id)>=0;}));
     }else delete p.pets[t];
@@ -2137,7 +2138,7 @@ function normalizeProfile(p,defaultName,grade){
     p.pets[p.petType]={name:p.petName||PET_LABEL[p.petType],xp:p.xp,
       petLevel:p.petLevel==null?oldLevelFromXp(p.xp):Math.min(10,Math.max(1,num(p.petLevel,1))),
       equipped:accessoryIds(p.equipped),
-      fullness:FULLNESS_START,fullnessUpdatedAt:Date.now(),fullnessFrozen:false,lastFreeFedAt:null};
+      fullness:FULLNESS_START,fullnessUpdatedAt:Date.now(),fullnessFrozen:false};
   }
   if(!p.petType){var types=collectedTypes(p);if(types.length)p.petType=types[0];}
   /* v14：只有出戰寵物下降。舊存檔的收藏寵物第一次讀取時結算到
@@ -2845,7 +2846,7 @@ function adoptOrAddPet(type,name){
   freezePetFullness(activePet(p));
   p.pets[type]={name:name,xp:isFirst?p.xp:0,petLevel:isFirst?(p.petLevel||1):1,
     equipped:isFirst?accessoryIds(p.equipped):[],
-    fullness:FULLNESS_START,fullnessUpdatedAt:Date.now(),fullnessFrozen:false,lastFreeFedAt:null};
+    fullness:FULLNESS_START,fullnessUpdatedAt:Date.now(),fullnessFrozen:false};
   p.petType=type;syncPetMirror(p);
   addActivity(p,isFirst?"pet-adopt":"pet-collect",
     isFirst?"領養第一隻寵物："+PET_LABEL[type]+"「"+name+"」（免費）"
@@ -4008,8 +4009,8 @@ function foodBackpackHTML(p){
         :"飽足 +"+food.restore)+'</p>'
       +'<p class="small muted" style="margin:2px 0;line-height:1.55">'
       +(isBasic?(free.checkedInToday
-          ?"今天已打卡，免費額度 "+free.limit+" 份（含打卡送的 "+CHECKIN_BASIC_FEED_BONUS+" 份）；同一隻間隔 "+FREE_FEED_COOLDOWN_MINUTES+" 分鐘。今日不用完隔天歸零，不累積"
-          :"每天基本 "+FREE_FEED_DAILY_LIMIT+" 份，打卡再 +"+CHECKIN_BASIC_FEED_BONUS+" 份；同一隻間隔 "+FREE_FEED_COOLDOWN_MINUTES+" 分鐘。今日不用完隔天歸零，不累積")
+          ?"今天已打卡，免費額度 "+free.limit+" 份（含打卡送的 "+CHECKIN_BASIC_FEED_BONUS+" 份），每日共 4 份上限；無餵食冷卻，可連續餵完。今日不用完隔天歸零，不累積"
+          :"每天基本 "+FREE_FEED_DAILY_LIMIT+" 份，打卡再 +"+CHECKIN_BASIC_FEED_BONUS+" 份，每日共 4 份上限；無餵食冷卻，可連續餵完。今日不用完隔天歸零，不累積")
         :esc(food.blurb))+'</p></div>';
   });
   h+='</div>';
@@ -4037,9 +4038,6 @@ function doFeedPet(type,foodId){
   var restore=food.fillsToFull?FULLNESS_MAX-before:foodRestoreFor(food,type);
   var favorite=food.favoriteFor===type,freeRemaining=null,foodCount=null;
   if(food.id===BASIC_FEED_ID){
-    var cooldown=freeFeedCooldownSeconds(pet,now);
-    if(cooldown>0)return{error:"「"+pet.name+"」剛吃過免費基本飼料，冷卻中：約 "+Math.ceil(cooldown/60)
-      +" 分鐘後才能再餵免費飼料（也可以選背包裡的商店食物，沒冷卻）。目前飽足 "+before+"/"+FULLNESS_MAX+"。"};
     var free=freeFeedState(p);
     if(free.used>=free.limit)return{error:free.checkedInToday
       ?"今天的免費基本飼料已經用完（"+free.used+"/"+free.limit+" 份，含打卡送的 "+CHECKIN_BASIC_FEED_BONUS
@@ -4047,7 +4045,6 @@ function doFeedPet(type,foodId){
       :"今天的免費基本飼料已經用完（"+free.used+"/"+free.limit+" 份），先去每日打卡可以再拿基本飼料 ×"
         +CHECKIN_BASIC_FEED_BONUS+"，或用背包裡的商店食物餵「"+pet.name+"」。目前飽足 "+before+"/"+FULLNESS_MAX+"。"};
     var after=settleFullness(pet,restore,now);
-    pet.lastFreeFedAt=now;
     p.freeFeed={date:free.date,used:free.used+1};
     freeRemaining=free.limit-free.used-1;
     addActivity(p,"pet-feed","餵「"+pet.name+"」吃"+food.name+"：飽足 "+before+" → "+after+"/"+FULLNESS_MAX
@@ -4076,7 +4073,7 @@ function feedPetConfirm(type){
   var p=prof(),pet=p.pets[type];
   if(!pet){toast("還沒收藏"+PET_LABEL[type]+"喔，先領養或新增收藏才能餵牠。");return;}
   var before=petFullness(pet),status=fullnessStatusOf(before),meta=fullnessMeta(status);
-  var free=freeFeedState(p),cooldown=freeFeedCooldownSeconds(pet);
+  var free=freeFeedState(p);
   var lvl=petLevelOf(pet);
   var body='<div class="feed-stage" id="feed-stage">'+petSVG(type,lvl,pet.equipped,150,{motion:status==="full"?"idle":status==="hungry"?"hungry":"tired"})+'</div>';
   body+='<p style="text-align:center;margin:8px 0 2px"><b>'+esc(pet.name)+'</b>・'+PET_LABEL[type]
@@ -4092,7 +4089,6 @@ function feedPetConfirm(type){
     var after=food.fillsToFull?FULLNESS_MAX:Math.min(FULLNESS_MAX,before+restore);
     var actual=after-before,favorite=food.favoriteFor===type;
     var reason=before>=FULLNESS_MAX?"已經滿格，先不用餵"
-      :isBasic&&cooldown>0?"免費飼料冷卻中，約 "+Math.ceil(cooldown/60)+" 分鐘後可再餵"
       :count<=0?(isBasic?(free.checkedInToday?"今日免費飼料用完了，明天補滿"
           :"今日免費飼料用完了，打卡再 +"+CHECKIN_BASIC_FEED_BONUS+" 份")
         :"背包沒有了，去商店買或領獎勵掉食物"):"";
@@ -4111,7 +4107,7 @@ function feedPetConfirm(type){
       +'</span></span></button>';
   });
   body+='</div><p class="small muted" style="line-height:1.65;margin:10px 0 0">'
-    +'基本飼料 +20（每天基本 '+FREE_FEED_DAILY_LIMIT+' 份、打卡再 +'+CHECKIN_BASIC_FEED_BONUS+' 份，共 4 份 +80），今日不用完隔天歸零；商店與禮包食物保留背包不歸零，+40～60（2 次差不多滿）・蛋糕全滿。收藏中的寵物休息凍結不下降，餵牠照樣增加。</p>';
+    +'基本飼料 +20（每天基本 '+FREE_FEED_DAILY_LIMIT+' 份、打卡再 +'+CHECKIN_BASIC_FEED_BONUS+' 份，每日共 4 份上限 +80），無餵食冷卻、可連續餵完，今日不用完隔天歸零；商店與禮包食物保留背包不歸零，+40～60（2 次差不多滿）・蛋糕全滿。收藏中的寵物休息凍結不下降，餵牠照樣增加。</p>';
   openConfirm({label:"選食物餵"+pet.name,title:"🍽️ 餵"+pet.name+"吃什麼？",body:body,
     cancelLabel:"先不餵了",confirmLabel:"關閉",
     hint:"點一種食物就餵牠；取消不會消耗任何食物。",
@@ -4673,7 +4669,7 @@ function viewShop(){
     +'<div style="flex:1;min-width:min(260px,100%)"><h2 class="sec" style="margin:0">🛍️ 點數商店</h2>'
     +'<p style="font-size:18px;margin:6px 0"><b>⭐ '+esc(p.name)+'有 '+p.points+' 點</b>　💎 碎片 ×'+p.gemFragments+'</p>'
     +'<p class="muted" style="line-height:1.7;margin:4px 0">'+(p.petType
-      ?'寵物食物買了進背包（可重複買）：基本飼料免費 +20，商店食物 +40～60、最愛吃 +60，蛋糕全滿。飾品穿在目前出戰的'+esc(p.petName)+'身上（每隻收藏寵物記住自己的飾品），季節與節日裝飾會出現在學園主圖上；「學習限定」是 12 國每月城門（連續學習 25 天領取、裝備後主圖整張換場景）；進化道具以出戰寵物的 Lv.3、6、9、10 階級為準，購買前會先跳確認框核對費用與餘額。'
+      ?'寵物食物買了進背包（可重複買）：基本飼料免費 +20（每日基本 2 份＋打卡 2 份、共 4 份上限，無餵食冷卻），商店食物 +40～60、最愛吃 +60，蛋糕全滿。飾品穿在目前出戰的'+esc(p.petName)+'身上（每隻收藏寵物記住自己的飾品），季節與節日裝飾會出現在學園主圖上；「學習限定」是 12 國每月城門（連續學習 25 天領取、裝備後主圖整張換場景）；進化道具以出戰寵物的 Lv.3、6、9、10 階級為準，購買前會先跳確認框核對費用與餘額。'
       :'先領養寵物，再幫牠買飾品！進化寶石購買前會先跳確認框核對費用與餘額。')+'</p>'
     +'<div class="btnrow" style="justify-content:flex-start"><button type="button" class="btn ghost small" data-open-collection>🐾 寵物收藏 '+collectedTypes(p).length+'/3'
     +(p.petType?'（出戰：'+esc(p.petName)+' Lv.'+profileLevel(p)+'）':"")+'</button>'
@@ -4864,7 +4860,7 @@ function viewHome(){
   else h+='<p class="muted">自己的課程全部完成了，太厲害了！可以去挑戰跨年級課程或錯題本。</p>';
   h+='<p><button type="button" class="btn blue" id="go-buffer">🌱 '+(p.grade<5?"先挑戰小五先修課程":"複習小五先修課程")+"</button></p>";
   h+='<p class="small muted">體力每天回滿 100 點：上自己的課 -'+COST.own+'、跨年級挑戰 -'+COST.cross+'、複習 -'+COST.review+'、錯題檢討 -'+COST.wrong+'，一天最多約 10 堂子概念課。每科每週新課上限 '+WEEKLY_SUBJECT_NEW_LIMIT+' 堂（複習與錯題不計），配合 20 週每週 26～29 堂、每天約 5～6 堂節奏。體力用完寵物休息，家長可用 PIN 補充或解除本週上限。</p>'
-    +'<p class="small muted">飽足看得見：寵物卡與食物背包都有飽足條＋數字（滿格 100，新寵物起始 70 有點餓，餵一次基本飼料 +20 到 90 接近滿格）。平日 07:00–16:00 上學中不下降，寵物休息不餓；放學後 16:00–22:00 每小時 -8，肚子開始餓；假日白天共 -50；夜間 22:00–07:00 睡覺只慢慢下降共 -10，不會自動全滿，早上醒來比前晚少約 10，記得早上餵一次，前晚沒餵早上會明顯餓。完成課程出戰寵物再 -1，只有出戰寵物會下降，收藏寵物休息凍結不下降（餵牠照樣增加，換上場才開始下降）。免費基本飼料每天基本 2 份、打卡再 +2 份。飽足時活潑跑跳愛心，有點餓會看食物流口水、肚子咕嚕叫，很餓趴下沒精神慢動作；選食物餵牠，基本飼料 +20、商店食物 +40～60、蛋糕全滿，餵完滿足打嗝恢復活潑。太餓不扣點數經驗、不擋學習、不降級。</p></div>';
+    +'<p class="small muted">飽足看得見：寵物卡與食物背包都有飽足條＋數字（滿格 100，新寵物起始 70 有點餓，餵一次基本飼料 +20 到 90 接近滿格）。平日 07:00–16:00 上學中不下降，寵物休息不餓；放學後 16:00–22:00 每小時 -8，肚子開始餓；假日白天共 -50；夜間 22:00–07:00 睡覺只慢慢下降共 -10，不會自動全滿，早上醒來比前晚少約 10，記得早上餵一次，前晚沒餵早上會明顯餓。完成課程出戰寵物再 -1，只有出戰寵物會下降，收藏寵物休息凍結不下降（餵牠照樣增加，換上場才開始下降）。免費基本飼料每天基本 2 份、打卡再 +2 份，每日共 4 份上限，無餵食冷卻、可一次餵完不用等待。飽足時活潑跑跳愛心，有點餓會看食物流口水、肚子咕嚕叫，很餓趴下沒精神慢動作；選食物餵牠，基本飼料 +20、商店食物 +40～60、蛋糕全滿，餵完滿足打嗝恢復活潑。太餓不扣點數經驗、不擋學習、不降級。</p></div>';
   var other=S.profiles[S.active==="elder"?"younger":"elder"];
   h+='<div class="card"><h2 class="sec">兄弟排行榜</h2><table><tr><th>名字</th><th>年級</th><th>寵物等級</th><th>點數</th><th>完成課程</th></tr>';
   ["elder","younger"].forEach(function(id){var q=S.profiles[id];h+="<tr><td><b>"+esc(q.name)+"</b></td><td>小"+(q.grade===6?"六":"四")+"</td><td>Lv."+profileLevel(q)+"</td><td>"+q.points+"</td><td>"+Object.keys(q.progress).length+" 堂</td></tr>";});
@@ -5590,7 +5586,7 @@ function viewParent(){
   }
   var h='<h2 class="sec">🔐 家長專區 <button type="button" class="btn ghost small" id="parent-lock">鎖定</button></h2>';
   h+='<p class="small muted" style="margin-top:0;line-height:1.8">快樂學習學院 '+APP_VERSION_LABEL+"・"+APP_VERSION_DATE
-    +' 更新：課程拆細版共 1300 堂子概念課（130 個單元每單元拆 10 堂；弟弟小四 520 堂全康軒、英文完整佳音 Tales of Joy 8（TJ8）80 堂；小五先修 200 堂概念銜接不綁版本；哥哥小六 580 堂含國一先修 70 堂，數學南一、國語康軒、自然社會翰林、英文佳音 MJ11 之後）。每堂先學講解四步各有小問題、答對才能繼續，再做 3 題測驗附解析；舊進度自動展開到 10 堂子課，點數／經驗／寵物／商店／打卡／PIN 全部保留。體力每日 100（自己課 10、跨年級 12、複習 5、錯題檢討 3），每科每週新課上限 10 堂（複習與錯題不計，家長可解除本週上限）；完成點數自己課 4＋2／答對、跨年級 8＋2、複習 2＋1。錯題檢討四步驟（看解析→重考原題→同概念題→結果，-3 體力只扣一次、原題答對 +2 點）。只有出戰寵物飽足下降，收藏寵物休息凍結；免費基本飼料每天基本 2 份＋打卡 2 份，每日打卡 +2 點。連續學習終點固定 25 天／累計 50 堂頒發每月城門。已領體力藥水紀錄已修正為減半後金額。學園音效「遊戲電子」預設啟用。</p>';
+    +' 更新：v16 拿掉免費基本飼料餵食冷卻（每日基本 2 份＋打卡 2 份、共 4 份上限不變，可連續餵完；不重置任何進度）。課程拆細版共 1300 堂子概念課（130 個單元每單元拆 10 堂；弟弟小四 520 堂全康軒、英文完整佳音 Tales of Joy 8（TJ8）80 堂；小五先修 200 堂概念銜接不綁版本；哥哥小六 580 堂含國一先修 70 堂，數學南一、國語康軒、自然社會翰林、英文佳音 MJ11 之後）。每堂先學講解四步各有小問題、答對才能繼續，再做 3 題測驗附解析；舊進度自動展開到 10 堂子課，點數／經驗／寵物／商店／打卡／PIN 全部保留。體力每日 100（自己課 10、跨年級 12、複習 5、錯題檢討 3），每科每週新課上限 10 堂（複習與錯題不計，家長可解除本週上限）；完成點數自己課 4＋2／答對、跨年級 8＋2、複習 2＋1。錯題檢討四步驟（看解析→重考原題→同概念題→結果，-3 體力只扣一次、原題答對 +2 點）。只有出戰寵物飽足下降，收藏寵物休息凍結；免費基本飼料每天基本 2 份＋打卡 2 份、每日共 4 份上限、無餵食冷卻，每日打卡 +2 點。連續學習終點固定 25 天／累計 50 堂頒發每月城門。已領體力藥水紀錄已修正為減半後金額。學園音效「遊戲電子」預設啟用。</p>';
   h+='<div class="card"><h3 style="margin-top:0">💰 經濟量化說明（家長參考）</h3>'
     +'<p class="small muted" style="line-height:1.8">商店全部商品總價約 '+SHOP.reduce(function(n,it){return n+it.price;},0)
     +' 點。照 20 週規劃上完自己的課程，弟弟約可得 6300 點、哥哥約 6800 點（課程＋成就＋登入禮包＋連續學習估計），夠買大部分裝飾與食物。寵物經驗門檻 Lv.10 共 6885，照規劃約 13 週滿級。免費體力藥水每月約 +100 體力（登入禮包＋連續學習）。</p></div>';
@@ -5783,7 +5779,7 @@ function mergeProfile(local,cloud,localNewer,defaultName,grade,keepLocalCourse,k
     if(!pa&&!pb)return;
     var win=!pb?pa:!pa?pb:(pa.xp>pb.xp?pa:pb.xp>pa.xp?pb:(localNewer?pa:pb));
     /* 飽足：以結算時間較新的一邊為準（舊存檔沒有飽足不會蓋掉新狀態）；
-       免費餵食冷卻取較晚的紀錄。 */
+       v16 起舊存檔的 lastFreeFedAt 冷卻欄位不帶入合併結果。 */
     var paT=(pa&&pa.fullnessUpdatedAt)||0,pbT=(pb&&pb.fullnessUpdatedAt)||0;
     var freshPet=paT>=pbT?pa:pb;
     m.pets[t]={name:win.name,xp:Math.max(pa?pa.xp:0,pb?pb.xp:0),
@@ -5791,8 +5787,7 @@ function mergeProfile(local,cloud,localNewer,defaultName,grade,keepLocalCourse,k
       equipped:uniq((pa?pa.equipped:[]).concat(pb?pb.equipped:[])),
       fullness:freshPet&&typeof freshPet.fullness==="number"?clampFullness(freshPet.fullness):FULLNESS_START,
       fullnessUpdatedAt:Math.max(paT,pbT)||Date.now(),
-      fullnessFrozen:!!(freshPet&&freshPet.fullnessFrozen),
-      lastFreeFedAt:Math.max((pa&&pa.lastFreeFedAt)||0,(pb&&pb.lastFreeFedAt)||0)||null};
+      fullnessFrozen:!!(freshPet&&freshPet.fullnessFrozen)};
   });
   var activeType=(localNewer?a.petType:b.petType);
   if(!activeType||!m.pets[activeType])activeType=(localNewer?b.petType:a.petType);
@@ -6100,7 +6095,7 @@ function cleanIndexHTML(){
 }
 function rootManifest(){return JSON.stringify({
   name:"快樂學習學院",short_name:"快樂學習學院",
-  description:"兩兄弟共用的學習學園：國語、數學、英語、自然、社會五間學院，130 個單元每單元拆 10 堂子概念課，共 "+LESSONS.length+" 堂（小四 520 堂全康軒＋英文完整佳音 TJ8、小五先修 200 堂概念銜接不綁版本、小六 580 堂含國一先修 70 堂，數學南一／國語康軒／自然社會翰林／英文佳音 MJ11 之後），先學講解小問題答對才能繼續、3 題測驗附解析、體力制（自己課 10、跨年級 12、複習 5、錯題檢討 3）與每科每週新課上限 10 堂、錯題檢討四步驟、只有出戰寵物飽足下降、連續學習 25 天大獎與 12 國每月限定城門、寵物收藏與進化圖鑑、成就、每月登入禮包、季節節日商店、家長專區與學園音效。v15 第一次開啟一次性重置課程進度（點數、寵物、成就、圖鑑、打卡、商店保留）。",
+  description:"兩兄弟共用的學習學園：國語、數學、英語、自然、社會五間學院，130 個單元每單元拆 10 堂子概念課，共 "+LESSONS.length+" 堂（小四 520 堂全康軒＋英文完整佳音 TJ8、小五先修 200 堂概念銜接不綁版本、小六 580 堂含國一先修 70 堂，數學南一／國語康軒／自然社會翰林／英文佳音 MJ11 之後），先學講解小問題答對才能繼續、3 題測驗附解析、體力制（自己課 10、跨年級 12、複習 5、錯題檢討 3）與每科每週新課上限 10 堂、錯題檢討四步驟、只有出戰寵物飽足下降、連續學習 25 天大獎與 12 國每月限定城門、寵物收藏與進化圖鑑、成就、每月登入禮包、季節節日商店、家長專區與學園音效。免費基本飼料每日基本 2 份＋打卡 2 份、共 4 份上限，無餵食冷卻。v16 不重置進度；v15 第一次開啟一次性重置課程進度（點數、寵物、成就、圖鑑、打卡、商店保留）。",
   lang:"zh-Hant",start_url:".",scope:".",display:"standalone",orientation:"any",
   background_color:"#eaf7ff",theme_color:"#ff8a3d",
   icons:[{src:"icon-192.png",sizes:"192x192",type:"image/png",purpose:"any"},
@@ -6145,10 +6140,11 @@ function readmeText(){return [
 "12 國每月限定主題城門（依完成月份在 25 天終點頒發、可收集，裝備後首頁主圖換成該國 Q 版場景、旗杆掛正確國旗，",
 "已擁有再完成 25 天改給 250 點＋碎片 ×3＋食物 ×10）、體力藥水領取前確認（可延後領）、2D 動態寵物正式版（首頁散步互動、",
 "圖鑑收藏領養預覽可點按播放動作）、",
-"錯題檢討四步驟（看解析：你選的／正確答案／為什麼錯／正確概念→重考原題選項重排→同概念題→檢討結果；-3 體力只扣一次、中途離開免費繼續、原題答對移出錯題本 +2 點、同概念題答錯加入錯題本）、每日打卡（+2 點＋基本飼料 ×2）、寵物飽足與食物背包（每隻獨立飽足 0～100 起始 70；只有出戰寵物下降、收藏寵物休息凍結、餵收藏寵物照樣增加；平日 07:00～16:00 上學不下降、16:00～22:00 每小時 -8、假日白天共 -50、夜間共 -10 不自動全滿、完成課程出戰寵物 -1；免費基本飼料 +20 每天基本 2 份＋打卡 2 份、同寵物間隔 30 分鐘、當日不用完隔天歸零；商店食物進背包保留，貓魚乾／狗骨頭／龍烤肉 35 點最愛 +60 其他 +45、水果拼盤 30 點 +40、草莓蛋糕 80 點全滿，可重複購買；登入禮包點數里程碑減半並附食物，成就／連續學習／圖鑑獎勵附食物禮包）、學園音效「遊戲電子」（復古電玩方波，WebAudio 合成不需音檔；答對／答錯／升級／領獎／點寵物／打卡／進化 7 個事件預設啟用，可調音量與靜音，設定只存裝置本機）、家長 PIN 專區。舊版進度自動遷移：舊寵物成為收藏第一隻，等級不降級，",
+"錯題檢討四步驟（看解析：你選的／正確答案／為什麼錯／正確概念→重考原題選項重排→同概念題→檢討結果；-3 體力只扣一次、中途離開免費繼續、原題答對移出錯題本 +2 點、同概念題答錯加入錯題本）、每日打卡（+2 點＋基本飼料 ×2）、寵物飽足與食物背包（每隻獨立飽足 0～100 起始 70；只有出戰寵物下降、收藏寵物休息凍結、餵收藏寵物照樣增加；平日 07:00～16:00 上學不下降、16:00～22:00 每小時 -8、假日白天共 -50、夜間共 -10 不自動全滿、完成課程出戰寵物 -1；免費基本飼料 +20 每天基本 2 份＋打卡 2 份、每日共 4 份上限、無餵食冷卻可連續餵完、當日不用完隔天歸零不進背包；商店食物進背包保留，貓魚乾／狗骨頭／龍烤肉 35 點最愛 +60 其他 +45、水果拼盤 30 點 +40、草莓蛋糕 80 點全滿，可重複購買；登入禮包點數里程碑減半並附食物，成就／連續學習／圖鑑獎勵附食物禮包）、學園音效「遊戲電子」（復古電玩方波，WebAudio 合成不需音檔；答對／答錯／升級／領獎／點寵物／打卡／進化 7 個事件預設啟用，可調音量與靜音，設定只存裝置本機）、家長 PIN 專區。舊版進度自動遷移：舊寵物成為收藏第一隻，等級不降級，",
 "點數／課程／錯題／打卡／PIN／商店全部保留。","",
 "## 使用方式","","直接開 GitHub Pages 連結即可使用；手機瀏覽器可「加入主畫面」安裝成 App，離線也能上課。",
 "家長 PIN 預設為 000000（六個 0），首次使用請家長盡快到家長專區改掉，並可改孩子名字。",
+"v16 起免費基本飼料無餵食冷卻（每日基本 2 份＋打卡 2 份、共 4 份上限不變），開啟新版不重置任何進度，舊存檔的冷卻時間欄位會被清除、不再阻擋餵食。",
 "v15 起第一次開啟會一次性重置課程進度（課程完成／先學完成／錯題本／本週新課計數清除，點數、經驗、寵物、成就已領、圖鑑、打卡、商店保留），之後不會再重複清除。",
 "進度先存在瀏覽器本機；按學園上方「用 Google 登入綁定進度」後同步到 Firebase Firestore，",
 "首次登入會合併本機進度、不遺失，換裝置登入同一帳號可接續。","",
@@ -6166,7 +6162,7 @@ function readmeText(){return [
 "若要換成自己的 Firebase 專案：到 console.firebase.google.com 建專案、啟用 Google 登入與 Firestore，",
 "把 Web 應用程式的 firebaseConfig 換進 `FIREBASE_CONFIG`，並在 Authentication 已授權網域加入你的 GitHub Pages 網域。","",
 "Web 版 apiKey 是公開識別碼、不是密碼；不要把服務帳戶私鑰放進倉庫。","",
-"## 版本管理","","目前版本 "+APP_VERSION_LABEL+"（"+APP_VERSION_DATE+" 更新，共 "+LESSONS.length+" 堂課）。v15：弟弟英文確認為完整佳音 TJ8 8 個單元共 80 堂（取代 TJ8 之後程度，更正先前說明誤寫已含完整 TJ8 的敘述；哥哥英文 MJ11 之後不變），課程總數維持 130 單元拆 1300 堂（小四 520／小五先修 200／小六 580 含國一先修 70）。全部使用者一次性重置課程進度：第一次開啟 v15 時清除全部孩子檔案的課程完成紀錄、先學完成紀錄、錯題本與本週新課計數，點數、經驗、寵物、成就已領紀錄、圖鑑、打卡、商店物品、體力／飽足／飼料保留，重上給新課全額點數；重置標記存本機並同步 Firestore，只執行一次、舊雲端進度不還原已清除紀錄。v14 課程拆細版 1300 堂子概念課（先學小問題、每科每週新課上限 10 堂與 20 週規劃、錯題檢討四步驟、只有出戰寵物飽足下降、基本飼料基本 2 份＋打卡 2 份、每日打卡 +2 點、連續學習終點固定 25 天／50 堂、已領體力藥水紀錄修正為減半後金額）。v13 課程擴充版 130 堂（小四 52／小五先修 20／小六 58 含國一先修 7，依實際教材版本每單元 1 堂、教材版本標示照手機版，舊課程合併進新單元進度保留），體力藥水獎勵減半。v12 新增學園音效「遊戲電子」（復古電玩方波，WebAudio 合成不需音檔）：答對、答錯、升級、領獎、點寵物、打卡、進化 7 個事件預設啟用，可調音量與靜音，設定只存裝置本機；既有進度不變。v11 新增寵物飽足與食物背包、每日打卡改 +5 點＋基本飼料 ×2、登入禮包／成就／連續學習／圖鑑獎勵附食物禮包、體力消耗減半（自己課 10、跨年級 12、複習 5、錯題 3）、每堂課先學頁與新版講解重上獎勵；小五緩衝英文 5 堂移除（目錄 76 堂、小五緩衝 20 堂），只刪該 5 堂進度、已賺點數與經驗保留。舊版進度自動遷移不歸零。每次改版：覆蓋檔案 → Commit（寫清楚改了什麼）→ 重要版本打 Tag（例如 v1.0.0）。",
+"## 版本管理","","目前版本 "+APP_VERSION_LABEL+"（"+APP_VERSION_DATE+" 更新，共 "+LESSONS.length+" 堂課）。v16：唯一規則差異是拿掉免費基本飼料餵食冷卻，保留每日基本 2 份＋打卡 2 份、共 4 份上限，基本飼料 +20、當日不用完隔天歸零、不進背包，可連續餵完不用等待；商店／禮包食物與其他餵食規則不變。舊存檔若有冷卻時間欄位，開啟新版後會清除且不再阻擋餵食；不重置任何進度，課程與其他規則維持 v15（1300 堂、弟弟完整 TJ8 80 堂、v15 一次性課程進度重置遷移標記與防重複／雲端不還原邏輯保留）。v15：弟弟英文確認為完整佳音 TJ8 8 個單元共 80 堂（取代 TJ8 之後程度，更正先前說明誤寫已含完整 TJ8 的敘述；哥哥英文 MJ11 之後不變），課程總數維持 130 單元拆 1300 堂（小四 520／小五先修 200／小六 580 含國一先修 70）。全部使用者一次性重置課程進度：第一次開啟 v15 時清除全部孩子檔案的課程完成紀錄、先學完成紀錄、錯題本與本週新課計數，點數、經驗、寵物、成就已領紀錄、圖鑑、打卡、商店物品、體力／飽足／飼料保留，重上給新課全額點數；重置標記存本機並同步 Firestore，只執行一次、舊雲端進度不還原已清除紀錄。v14 課程拆細版 1300 堂子概念課（先學小問題、每科每週新課上限 10 堂與 20 週規劃、錯題檢討四步驟、只有出戰寵物飽足下降、基本飼料基本 2 份＋打卡 2 份、每日打卡 +2 點、連續學習終點固定 25 天／50 堂、已領體力藥水紀錄修正為減半後金額）。v13 課程擴充版 130 堂（小四 52／小五先修 20／小六 58 含國一先修 7，依實際教材版本每單元 1 堂、教材版本標示照手機版，舊課程合併進新單元進度保留），體力藥水獎勵減半。v12 新增學園音效「遊戲電子」（復古電玩方波，WebAudio 合成不需音檔）：答對、答錯、升級、領獎、點寵物、打卡、進化 7 個事件預設啟用，可調音量與靜音，設定只存裝置本機；既有進度不變。v11 新增寵物飽足與食物背包、每日打卡改 +5 點＋基本飼料 ×2、登入禮包／成就／連續學習／圖鑑獎勵附食物禮包、體力消耗減半（自己課 10、跨年級 12、複習 5、錯題 3）、每堂課先學頁與新版講解重上獎勵；小五緩衝英文 5 堂移除（目錄 76 堂、小五緩衝 20 堂），只刪該 5 堂進度、已賺點數與經驗保留。舊版進度自動遷移不歸零。每次改版：覆蓋檔案 → Commit（寫清楚改了什麼）→ 重要版本打 Tag（例如 v1.0.0）。",
 "改版時同步提高 `sw.js` 的 VERSION 與 `index.html` 的 APP_VERSION，使用者下次開啟自動更新。12 張城門圖內嵌於 `index.html`（data URI），不需另外上傳城門圖檔案，`sw.js` 預快取只含 `./`、`index.html`、`manifest.json`、`academy.webp` 與三個 icon；改版只更新 `index.html`／`sw.js`／`README.md` 即可，ZIP 內含全部 11 個檔案、不含城門圖檔案。","",
 "## 授權","","MIT License，自由使用與修改，保留授權聲明即可。",""].join("\n");}
 function licenseText(){return [
@@ -6202,7 +6198,7 @@ function viewGuide(){
   var h='<div class="card"><h2 class="sec" style="font-size:25px">🚀 上架 GitHub（分享版 PWA）</h2>';
   h+='<p>這頁是給學園主人的上架手冊：下載檔案包、放上 GitHub Pages、開啟固定連結，別人就能安裝成 App 使用；每個家庭各自設定孩子名字與家長 PIN（預設六個 0，請提醒家長盡快改掉），進度互不干擾。</p>';
   h+='<p class="muted">目前模式：<b>'+esc(fb.syncState)+'</b>；Firebase 設定：'+(cfg?"已設定完成（專案 "+esc(cfg.projectId||"")+"，Google 登入已啟用、授權網域 coguly71.github.io 已加入）":"尚未填入，先用本機模式")+"</p>";
-  h+='<p class="muted">目前版本：<b>'+APP_VERSION_LABEL+'</b>（'+APP_VERSION_DATE+' 更新）・共 '+LESSONS.length+' 堂子概念課、'+LESSONS.reduce(function(n,l){return n+l.quiz.length;},0)+' 題測驗（小四 520 堂含英文完整 TJ8 80 堂、小五先修 200 堂、小六 580 堂含國一先修 70 堂）。v15：弟弟英文為完整佳音 TJ8 8 個單元共 80 堂（不是 TJ8 之後），全部使用者第一次開啟時一次性重置課程進度——清除全部孩子檔案的課程完成／先學完成／錯題本／本週新課計數，點數、經驗、寵物、成就已領、圖鑑、打卡、商店、體力／飽足／飼料保留，重上給新課全額點數；重置標記存本機並同步 Firestore，只執行一次、舊雲端進度不還原。v14 課程拆細版 130 單元每單元拆 10 堂（先學小問題、每科每週新課上限 10 堂、錯題檢討四步驟、只有出戰寵物飽足下降、連續學習終點固定 25 天／50 堂）、v13 課程擴充版 130 堂、v12 學園音效「遊戲電子」、v11 寵物飽足與食物背包為先前版本。</p>';
+  h+='<p class="muted">目前版本：<b>'+APP_VERSION_LABEL+'</b>（'+APP_VERSION_DATE+' 更新）・共 '+LESSONS.length+' 堂子概念課、'+LESSONS.reduce(function(n,l){return n+l.quiz.length;},0)+' 題測驗（小四 520 堂含英文完整 TJ8 80 堂、小五先修 200 堂、小六 580 堂含國一先修 70 堂）。v16：拿掉免費基本飼料餵食冷卻，保留每日基本 2 份＋打卡 2 份、共 4 份上限，可連續餵完；不重置任何進度，舊存檔冷卻時間欄位清除後不再阻擋餵食。v15：弟弟英文為完整佳音 TJ8 8 個單元共 80 堂（不是 TJ8 之後），全部使用者第一次開啟時一次性重置課程進度——清除全部孩子檔案的課程完成／先學完成／錯題本／本週新課計數，點數、經驗、寵物、成就已領、圖鑑、打卡、商店、體力／飽足／飼料保留，重上給新課全額點數；重置標記存本機並同步 Firestore，只執行一次、舊雲端進度不還原。v14 課程拆細版 130 單元每單元拆 10 堂（先學小問題、每科每週新課上限 10 堂、錯題檢討四步驟、只有出戰寵物飽足下降、連續學習終點固定 25 天／50 堂）、v13 課程擴充版 130 堂、v12 學園音效「遊戲電子」、v11 寵物飽足與食物背包為先前版本。</p>';
   h+='<div class="pinrow"><button type="button" class="btn blue" id="btn-login">'+(fb.user?"已用 Google 登入綁定":"用 Google 登入綁定進度")+'</button>';
   if(fb.user)h+='<button type="button" class="btn ghost" id="btn-logout">登出</button>';
   h+='<button type="button" class="btn green hidden" id="btn-install">安裝成 App</button></div>';
@@ -6243,7 +6239,7 @@ function viewGuide(){
   h+="<li>在上面第一步按「一鍵下載完整 ZIP 檔案包」，解壓縮（版本號已提高）。</li>";
   h+="<li>手機開 GitHub 倉庫 → Add file → Upload files → 逐個（或多選）選解壓出的平放檔案，覆蓋同名檔案 → Commit changes，訊息寫清楚這次改了什麼（例如「改無資料夾版，v"+APP_VERSION+"」）。12 張城門圖已內嵌於 <code>index.html</code>，不需另外上傳城門圖檔案，GitHub 改版可只更新 <code>index.html</code>／<code>sw.js</code>／<code>README.md</code>（首次上架或要完整備份時才需全部 11 個檔案；ZIP 不含城門圖檔案）。倉庫裡若還留著舊版的 <code>assets</code> 資料夾或舊城門圖檔案，不影響使用，之後有空再刪即可。</li>";
   h+="<li>等 1–2 分鐘 Pages 部署完成，開固定連結確認：課程總數（目前 "+LESSONS.length+" 堂）與新課程都有出現。</li>";
-  h+="<li>使用者下次開啟會自動更新到新版（舊快取自動清除），不用重裝。v15 第一次開啟會一次性重置課程進度（課程完成／先學完成／錯題本／本週新課計數清除；點數、經驗、寵物、成就已領、圖鑑、打卡、商店與家長 PIN 保留），只執行一次，之後改版進度照常保留。</li></ol>";
+  h+="<li>使用者下次開啟會自動更新到新版（舊快取自動清除），不用重裝。v16 只拿掉餵食冷卻、不重置任何進度；v15 第一次開啟會一次性重置課程進度（課程完成／先學完成／錯題本／本週新課計數清除；點數、經驗、寵物、成就已領、圖鑑、打卡、商店與家長 PIN 保留），只執行一次，之後改版進度照常保留。</li></ol>";
   h+='<p class="small muted">首次上架才需要建倉庫與開啟 Pages（第二步）；之後每次改版下載 ZIP 解壓覆蓋即可，固定連結不變，已安裝的 PWA 會自動更新。</p></div>';
   h+='<div class="card"><h2 class="sec">存檔備份</h2><p class="muted">已用 Google 登入綁定的人，進度在雲端、換裝置登入即可；未登入的人，清除瀏覽器資料前先匯出存檔，換裝置可匯入接續。</p>';
   h+='<div class="pinrow"><button type="button" class="btn ghost small" id="export-save">匯出存檔 JSON</button>';

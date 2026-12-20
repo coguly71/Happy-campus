@@ -554,6 +554,23 @@ pre{white-space:pre-wrap;word-break:break-word}
    中間加小五先修課程（每科 5 堂、概念銜接不綁版本），弟弟先挑戰
    打底、哥哥複習鞏固。國一先修共 7 堂（負數、代數、正負數四則、
    一元一次方程式、細胞、顯微鏡、養分酵素與光合作用）。
+   v15（v2026.12.20.11，分享版 v15，與手機版 v2026.12.20.11 同步）：
+   弟弟小四英文確認為完整佳音 Tales of Joy 8（TJ8）8 個單元、每單元
+   拆 10 堂子概念課共 80 堂（Which A or B 與 want／交通工具／月份
+   與季節／天氣／序數／科目與三餐食物／複數名詞與 There is/are／
+   There is/are + V-ing 與捲舌音），不用 TJ8 之後程度；哥哥英文
+   佳音 MJ11 之後不變。課程總數維持 130 單元拆 1300 堂（小四 520／
+   小五先修 200／小六 580 含國一先修 70），每堂先學講解四步各有
+   小問題、答對才能繼續，再 3 題測驗含解析。
+   一次性課程進度重置（全部使用者）：第一次開啟 v15 時，一次性清除
+   全部孩子檔案的課程完成紀錄、先學完成紀錄、錯題本與本週新課
+   計數（舊進度不換算，重上給新課全額點數）；點數、經驗、寵物、
+   成就已領紀錄、圖鑑、打卡、商店物品、體力／飽足／飼料全部保留。
+   重置標記 courseResetV15 隨進度存本機並同步 Firestore：任一邊
+   已有標記，課程類欄位只取有標記的一邊，舊雲端進度不得還原已
+   清除的紀錄，合併後立即寫回雲端；兩邊都沒有標記則合併保留項目
+   後清除課程類欄位並寫回；新使用者直接帶標記、無副作用。家長
+   PIN 維持預設六個 0，音效只有「遊戲電子」一組。
    v14（v2026.12.20.9）：130 個單元每單元拆 10 堂子概念課共 1300 堂
    （弟弟小四 520 堂全康軒、英文佳音完整 TJ8；小五先修 200 堂概念
    銜接不綁版本；哥哥小六 580 堂含國一先修，數學南一、國語康軒、
@@ -570,10 +587,10 @@ pre{white-space:pre-wrap;word-break:break-word}
    10 堂子課（新版講解徽章保留、可重上給複習獎勵），點數／經驗／
    寵物／商店／打卡／PIN 全部保留不扣、不重複發獎；已領體力藥水
    紀錄修正為減半後金額。與手機版同步（家長 PIN 維持預設六個 0）。
-   體積優化（不改 v14 功能／課程／規則／版本顯示）：課程 DATA 改為
-   gzip＋base64 內嵌、開啟時解壓後再初始化；12 張城門圖改為外部
-   檔案引用（分享版預覽在 assets/、發布版在倉庫根目錄平放），
-   讓發布版 index.html 小於 3 MB、可順利推送 GitHub。
+   體積優化：課程 DATA 以 gzip＋base64 內嵌、開啟時解壓後再初始化
+   （解壓失敗顯示明確錯誤）；12 張城門圖以 data URI 內嵌於
+   index.html，不引用外部 gate-*.webp 檔案，sw.js 預快取也不含
+   城門圖；發布版 index.html 壓在 3 MB 以下、可順利推送 GitHub。
    v13（v2026.12.20.3）：課程擴充版共 130 堂（弟弟小四 52 堂全康軒、
    英文佳音 TJ8 之後；哥哥小六 58 堂含國一先修 7 堂，數學南一、國語
    康軒、自然社會翰林、英文佳音 MJ11 之後；小五先修 20 堂取代舊
@@ -605,8 +622,8 @@ pre{white-space:pre-wrap;word-break:break-word}
    進度先存瀏覽器本機（localStorage）；用 Google 登入綁定後同步到
    Firestore，換裝置登入同一帳號可接續。首次登入會合併本機進度，不遺失。
    ================================================================ */
-var APP_VERSION = 14;
-var APP_VERSION_LABEL = "v2026.12.20.9（分享版 v14）";
+var APP_VERSION = 15;
+var APP_VERSION_LABEL = "v2026.12.20.11（分享版 v15）";
 var APP_VERSION_DATE = "2026-12-20";
 /* Firebase 設定（已設定完成：Google 登入已啟用、Firestore 已建立、
    授權網域 coguly71.github.io 已加入。Web 版 apiKey 是公開識別碼、不是密碼；
@@ -1402,7 +1419,7 @@ function showCourseDataError(err){
   var app=document.querySelector("#app");
   if(app){
     app.innerHTML='<div class="card" role="alert"><h2 class="sec">課程資料載入失敗</h2>'
-      +'<p style="line-height:1.8">學園的課程資料無法解壓，所以先停在這裡，沒有清除或更改你的進度。請確認瀏覽器已更新到較新版本、網路與發布檔案完整後，再重新載入；若是自己上架的版本，請確認 <code>index.html</code> 與根目錄 12 張 <code>gate-*.webp</code> 城門圖都已完整上傳。</p>'
+      +'<p style="line-height:1.8">學園的課程資料無法解壓，所以先停在這裡，沒有清除或更改你的進度。請確認瀏覽器已更新到較新版本、網路與發布檔案完整後，再重新載入；若是自己上架的版本，請確認 <code>index.html</code> 已完整上傳（課程資料與 12 張城門圖都內嵌在這個檔案裡）。</p>'
       +'<p class="small muted" id="course-data-error-detail"></p>'
       +'<p><button type="button" class="btn" id="course-data-retry">重新載入</button></p></div>';
     var detail=document.querySelector("#course-data-error-detail");
@@ -1515,7 +1532,7 @@ var PET_TRAITS={
 /* ---------------- 狀態 ---------------- */
 var LS_KEY="happy-academy-v1", LS_CFG="happy-academy-firebase-config";
 function freshProfile(name,grade){return{name:name,grade:grade,points:0,xp:0,petType:null,petName:"",petLevel:1,pets:{},owned:[],equipped:[],streak:0,lastCheckin:null,totalCheckins:0,checkinDates:[],progress:{},wrong:{},stamina:{date:"",used:0,bonus:0,lifted:false},activity:[],gemFragments:0,achievementClaims:[],loginGiftClaims:{},dexClaims:[],studyClaims:[],lessonDays:{},lastGateId:null,foodInventory:{},freeFeed:{date:"",used:0},guideDone:[],guideRetaken:[],weeklyNew:{weekStart:"",ids:[]},weeklyCapLiftWeek:"",stats:{maxStreak:0,perfectCount:0,wrongFixed:0,studyStreak:0,maxDailyLessons:0,fullMonthStreakQualified:false,fullMonthStreakDays:null},xpCurveV9:true};}
-function freshState(){return{v:3,active:"elder",setupDone:false,updatedAt:0,pin:null,profiles:{elder:freshProfile("哥哥",6),younger:freshProfile("弟弟",4)}};}
+function freshState(){return{v:3,active:"elder",setupDone:false,updatedAt:0,pin:null,courseResetV15:true,profiles:{elder:freshProfile("哥哥",6),younger:freshProfile("弟弟",4)}};}
 var S=freshState();
 try{var raw=localStorage.getItem(LS_KEY);if(raw){var p=JSON.parse(raw);if(p&&p.profiles&&p.profiles.elder&&p.profiles.younger)S=p;}}catch(e){}
 function save(){S.updatedAt=Date.now();try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){}queueSync();}
@@ -2205,11 +2222,26 @@ function normalizeProfile(p,defaultName,grade){
            fullMonthStreakDays:fmDays};
   return p;
 }
+/* v15 一次性課程進度重置：只清課程完成／先學完成／錯題本／本週
+   新課計數，點數、經驗、寵物、成就已領、圖鑑、打卡、商店、體力、
+   飽足、飼料全部保留；重上課程視為新課、給全額點數。 */
+function clearCourseProgress(p){
+  p.progress={};p.guideDone=[];p.guideRetaken=[];p.wrong={};
+  p.weeklyNew={weekStart:"",ids:[]};
+}
 function normalizeState(state){
   if(!state||typeof state!=="object")state=freshState();
   if(!state.profiles)state.profiles={};
   state.profiles.elder=normalizeProfile(state.profiles.elder,"哥哥",6);
   state.profiles.younger=normalizeProfile(state.profiles.younger,"弟弟",4);
+  /* 一次性遷移標記：沒有標記的舊存檔（本機開啟／匯入）清除一次並
+     補上標記；已有標記就不再清除之後新累積的進度。雲端合併的
+     標記優先邏輯在 mergeStates，合併結果一律帶標記。 */
+  if(state.courseResetV15!==true){
+    clearCourseProgress(state.profiles.elder);
+    clearCourseProgress(state.profiles.younger);
+    state.courseResetV15=true;
+  }
   if(state.active!=="elder"&&state.active!=="younger")state.active="elder";
   state.v=3;
   return state;
@@ -5736,7 +5768,7 @@ function cloudRef(){return fb.db.collection("users").doc(fb.user.uid);}
 /* 合併本機與雲端進度：首次登入、換裝置、離線玩過再登入都不遺失。
    課程完成取聯集（最佳成績取高）、點數／經驗／打卡取高、商店物品取聯集、
    錯題本取聯集；名字、寵物、家長 PIN 以有設定的一邊為準，兩邊都有時以較新的一邊為準。 */
-function mergeProfile(local,cloud,localNewer,defaultName,grade){
+function mergeProfile(local,cloud,localNewer,defaultName,grade,keepLocalCourse,keepCloudCourse){
   var a=normalizeProfile(local&&typeof local==="object"?JSON.parse(JSON.stringify(local)):freshProfile(defaultName,grade),defaultName,grade);
   var b=normalizeProfile(cloud&&typeof cloud==="object"?JSON.parse(JSON.stringify(cloud)):freshProfile(defaultName,grade),defaultName,grade);
   var m=freshProfile(defaultName,grade);
@@ -5788,10 +5820,15 @@ function mergeProfile(local,cloud,localNewer,defaultName,grade){
   var fa=a.freeFeed||{date:"",used:0},fb=b.freeFeed||{date:"",used:0};
   m.freeFeed=fa.date===fb.date?{date:fa.date,used:Math.max(fa.used||0,fb.used||0)}
     :fa.date>fb.date?{date:fa.date,used:fa.used||0}:{date:fb.date,used:fb.used||0};
-  /* 新版講解紀錄：兩邊取聯集 */
-  m.guideDone=uniq((a.guideDone||[]).concat(b.guideDone||[]))
+  /* v15 重置標記優先：課程完成／先學／錯題／本週計數只取帶重置
+     標記的一邊（兩邊都有標記才取聯集；兩邊都沒有＝本次合併即
+     執行重置，課程類欄位全清）。舊雲端進度不得還原已清除紀錄。 */
+  var courseSrc=[];
+  if(keepLocalCourse)courseSrc.push(a);
+  if(keepCloudCourse)courseSrc.push(b);
+  m.guideDone=uniq(courseSrc.reduce(function(acc,x){return acc.concat(x.guideDone||[]);},[]))
     .filter(function(id){return !!LESSON_BY_ID[id];});
-  m.guideRetaken=uniq((a.guideRetaken||[]).concat(b.guideRetaken||[]))
+  m.guideRetaken=uniq(courseSrc.reduce(function(acc,x){return acc.concat(x.guideRetaken||[]);},[]))
     .filter(function(id){return m.guideDone.indexOf(id)>=0;});
   m.achievementClaims=uniq(a.achievementClaims.concat(b.achievementClaims));
   m.dexClaims=uniq(a.dexClaims.concat(b.dexClaims));
@@ -5820,7 +5857,7 @@ function mergeProfile(local,cloud,localNewer,defaultName,grade){
         .filter(function(v){return v!==null&&v!==undefined;});
       return vals.length?Math.min.apply(null,vals):null;})()};
   m.progress={};
-  [a.progress,b.progress].forEach(function(src){
+  courseSrc.map(function(x){return x.progress;}).forEach(function(src){
     Object.keys(src).forEach(function(id){
       var cur=m.progress[id],v=src[id]||{};
       m.progress[id]={best:Math.max(cur?cur.best:0,v.best||0),
@@ -5829,7 +5866,7 @@ function mergeProfile(local,cloud,localNewer,defaultName,grade){
     });
   });
   m.wrong={};
-  [a.wrong,b.wrong].forEach(function(src){
+  courseSrc.map(function(x){return x.wrong;}).forEach(function(src){
     Object.keys(src).forEach(function(k){
       var cur=m.wrong[k],v=src[k]||{};
       var winReview=v.reviewRunId?v:(cur&&cur.reviewRunId?cur:null);
@@ -5843,9 +5880,14 @@ function mergeProfile(local,cloud,localNewer,defaultName,grade){
                   reviewConceptCorrect:winReview?winReview.reviewConceptCorrect:null};
     });
   });
-  /* 每科每週新課上限：同一週取聯集，跨週取較新的一週；家長解除取較新週次 */
-  var wa=a.weeklyNew||{weekStart:"",ids:[]},wb=b.weeklyNew||{weekStart:"",ids:[]};
-  m.weeklyNew=wa.weekStart===wb.weekStart
+  /* 每科每週新課計數同屬課程類欄位：只取帶標記的一邊（兩邊都有
+     標記時同一週取聯集、跨週取較新的一週）；家長解除取較新週次 */
+  var wa=keepLocalCourse?(a.weeklyNew||{weekStart:"",ids:[]}):null,
+      wb=keepCloudCourse?(b.weeklyNew||{weekStart:"",ids:[]}):null;
+  m.weeklyNew=!wa&&!wb?{weekStart:"",ids:[]}
+    :!wb?{weekStart:wa.weekStart,ids:(wa.ids||[]).slice()}
+    :!wa?{weekStart:wb.weekStart,ids:(wb.ids||[]).slice()}
+    :wa.weekStart===wb.weekStart
     ?{weekStart:wa.weekStart,ids:uniq((wa.ids||[]).concat(wb.ids||[]))}
     :(wa.weekStart>wb.weekStart?{weekStart:wa.weekStart,ids:(wa.ids||[]).slice()}
                                :{weekStart:wb.weekStart,ids:(wb.ids||[]).slice()});
@@ -5873,8 +5915,14 @@ function mergeStates(local,cloud){
   m.active=local.active||cloud.active||"elder";
   m.setupDone=!!(local.setupDone||cloud.setupDone);
   m.pin=(local.pin&&cloud.pin)?(localNewer?local.pin:cloud.pin):(local.pin||cloud.pin||null);
-  m.profiles.elder=mergeProfile(local.profiles&&local.profiles.elder,cloud.profiles&&cloud.profiles.elder,localNewer,"哥哥",6);
-  m.profiles.younger=mergeProfile(local.profiles&&local.profiles.younger,cloud.profiles&&cloud.profiles.younger,localNewer,"弟弟",4);
+  /* v15 一次性重置標記：任一邊已有標記，課程類欄位只取該邊，
+     不把舊的另一邊已清除紀錄合併回來，也不重複清除新進度；
+     兩邊都沒有標記時本次合併即清除課程類欄位。結果一律帶標記，
+     pullCloud 合併後立即寫回雲端，本機也存同一份。 */
+  var localReset=local.courseResetV15===true,cloudReset=cloud.courseResetV15===true;
+  m.courseResetV15=true;
+  m.profiles.elder=mergeProfile(local.profiles&&local.profiles.elder,cloud.profiles&&cloud.profiles.elder,localNewer,"哥哥",6,localReset,cloudReset);
+  m.profiles.younger=mergeProfile(local.profiles&&local.profiles.younger,cloud.profiles&&cloud.profiles.younger,localNewer,"弟弟",4,localReset,cloudReset);
   m.updatedAt=Math.max(local.updatedAt||0,cloud.updatedAt||0);
   return m;
 }
@@ -5883,7 +5931,7 @@ function pullCloud(){
     if(doc.exists){
       var data=doc.data();
       if(data.state&&data.state.profiles&&data.state.profiles.elder&&data.state.profiles.younger){
-        /* 不直接覆蓋：先把這台裝置的本機進度與雲端合併，再寫回雲端 */
+        /* 不直接覆蓋：先把這台裝置的本機進度與雲端合併（v15 重置標記優先，舊雲端課程紀錄不還原），再立即寫回雲端 */
         S=normalizeState(mergeStates(S,data.state));
         S.updatedAt=Date.now();
         try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){}
@@ -6043,16 +6091,16 @@ function cleanIndexHTML(){
   Array.prototype.slice.call(clone.querySelectorAll('script[src*="gstatic.com/firebasejs"]')).forEach(function(s){s.remove();});
   /* 無資料夾版：匯出的 index.html 把圖示、學園圖路徑改成根目錄平放，
      手機逐個選檔上傳即可。只改已知的圖示／學園圖／manifest 路徑
-     （assets/ 前綴移除）；12 張城門圖為 data URI 內嵌，不需另外上傳。 */
+     （ 前綴移除）；12 張城門圖為 data URI 內嵌，不需另外上傳。 */
   var exported="<!doctype html>\n"+clone.outerHTML;
   ["academy.webp","icon-192.png","icon-512.png","icon-maskable-512.png","manifest.json"].forEach(function(f){
-    exported=exported.split("assets/"+f).join(f);
+    exported=exported.split(""+f).join(f);
   });
   return exported;
 }
 function rootManifest(){return JSON.stringify({
   name:"快樂學習學院",short_name:"快樂學習學院",
-  description:"兩兄弟共用的學習學園：國語、數學、英語、自然、社會五間學院，130 個單元每單元拆 10 堂子概念課，共 "+LESSONS.length+" 堂（小四 520 堂全康軒＋英文完整佳音 TJ8、小五先修 200 堂概念銜接不綁版本、小六 580 堂含國一先修 70 堂，數學南一／國語康軒／自然社會翰林／英文佳音 MJ11 之後），先學講解小問題答對才能繼續、3 題測驗附解析、體力制（自己課 10、跨年級 12、複習 5、錯題檢討 3）與每科每週新課上限 10 堂、錯題檢討四步驟、只有出戰寵物飽足下降、連續學習 25 天大獎與 12 國每月限定城門、寵物收藏與進化圖鑑、成就、每月登入禮包、季節節日商店、家長專區與學園音效。",
+  description:"兩兄弟共用的學習學園：國語、數學、英語、自然、社會五間學院，130 個單元每單元拆 10 堂子概念課，共 "+LESSONS.length+" 堂（小四 520 堂全康軒＋英文完整佳音 TJ8、小五先修 200 堂概念銜接不綁版本、小六 580 堂含國一先修 70 堂，數學南一／國語康軒／自然社會翰林／英文佳音 MJ11 之後），先學講解小問題答對才能繼續、3 題測驗附解析、體力制（自己課 10、跨年級 12、複習 5、錯題檢討 3）與每科每週新課上限 10 堂、錯題檢討四步驟、只有出戰寵物飽足下降、連續學習 25 天大獎與 12 國每月限定城門、寵物收藏與進化圖鑑、成就、每月登入禮包、季節節日商店、家長專區與學園音效。v15 第一次開啟一次性重置課程進度（點數、寵物、成就、圖鑑、打卡、商店保留）。",
   lang:"zh-Hant",start_url:".",scope:".",display:"standalone",orientation:"any",
   background_color:"#eaf7ff",theme_color:"#ff8a3d",
   icons:[{src:"icon-192.png",sizes:"192x192",type:"image/png",purpose:"any"},
@@ -6086,7 +6134,7 @@ function swCode(){return [
 function readmeText(){return [
 "# 快樂學習學院","","兩兄弟共用的學習學園 PWA：小六哥哥 + 小四弟弟，各自檔案與進度。",
 "國語、數學、英語、自然、社會五間學院，課程拆細版 130 個單元每單元拆 10 堂子概念課：弟弟小四 520 堂（全康軒、英文完整佳音 Tales of Joy 8（TJ8）80 堂）＋小五先修 200 堂（概念銜接、不綁版本）＋哥哥小六 580 堂（含國一先修 70 堂；數學南一、國語康軒、自然社會翰林、英文佳音 MJ11 之後），",
-"共 "+LESSONS.length+" 堂課、"+LESSONS.reduce(function(n,l){return n+l.quiz.length;},0)+" 題測驗；弟弟先挑戰小五先修打底再上小六，哥哥複習小五先修鞏固基礎。每堂子概念課先學講解（學習目標→重點講解→範例示範→常見錯誤，四步各有小問題、答對才能繼續）再做 3 題測驗含情境應用／推理題，答題顯示解析；舊完成單元展開為 10 堂子課完成，新版講解徽章保留、重上給複習點 2＋1／答對＋最愛食物 ×1，點數／經驗／寵物／商店／打卡／PIN 全部保留不扣。體力制（每日 100 點，自己課 10、跨年級 12、複習 5、錯題檢討 3，一天最多約 10 堂；每科每週新課上限 10 堂，複習與錯題不計，家長 PIN 可解除本週上限；20 週每週 26～29 堂節奏）、完成點數（自己課 4＋2／答對、跨年級 8＋2、複習 2＋1，重上只給分數進步 +2）、",
+"共 "+LESSONS.length+" 堂課、"+LESSONS.reduce(function(n,l){return n+l.quiz.length;},0)+" 題測驗；弟弟先挑戰小五先修打底再上小六，哥哥複習小五先修鞏固基礎。每堂子概念課先學講解（學習目標→重點講解→範例示範→常見錯誤，四步各有小問題、答對才能繼續）再做 3 題測驗含情境應用／推理題，答題顯示解析。弟弟英文為完整佳音 Tales of Joy 8（TJ8）8 個單元共 80 堂（Which A or B 與 want、交通工具、月份與季節、天氣、序數、科目與三餐食物、複數名詞與 There is/are、There is/are + V-ing 與捲舌音），不是 TJ8 之後的程度；哥哥英文為佳音 MJ11 之後。v15 一次性課程進度重置：第一次開啟 v15 時，一次性清除全部孩子檔案的課程完成紀錄、先學完成紀錄、錯題本與本週新課計數（課程由 130 堂細分 1300 堂，舊進度不換算，重上給新課全額點數）；點數、經驗、寵物、成就已領紀錄、圖鑑、打卡、商店物品、體力／飽足／飼料全部保留不扣。重置有一次性標記，本機與雲端（Firestore）都只重置一次，舊雲端進度不會把已清除的課程紀錄還原回來。體力制（每日 100 點，自己課 10、跨年級 12、複習 5、錯題檢討 3，一天最多約 10 堂；每科每週新課上限 10 堂，複習與錯題不計，家長 PIN 可解除本週上限；20 週每週 26～29 堂節奏）、完成點數（自己課 4＋2／答對、跨年級 8＋2、複習 2＋1，重上只給分數進步 +2）、",
 "貓／狗／恐龍寵物收藏制（各一隻、舊寵物留著、切換免費）與 10 級進化（Lv.3/6/9/10 需進化寶石，",
 "經驗門檻 Lv.10 共 6885、照 20 週規劃約 13 週滿級，複習給完整寵物經驗但不重複給點數，",
 "既有寵物等級不降級）、進化圖鑑與解鎖獎勵（Lv.10 剪影保密，",
@@ -6101,6 +6149,7 @@ function readmeText(){return [
 "點數／課程／錯題／打卡／PIN／商店全部保留。","",
 "## 使用方式","","直接開 GitHub Pages 連結即可使用；手機瀏覽器可「加入主畫面」安裝成 App，離線也能上課。",
 "家長 PIN 預設為 000000（六個 0），首次使用請家長盡快到家長專區改掉，並可改孩子名字。",
+"v15 起第一次開啟會一次性重置課程進度（課程完成／先學完成／錯題本／本週新課計數清除，點數、經驗、寵物、成就已領、圖鑑、打卡、商店保留），之後不會再重複清除。",
 "進度先存在瀏覽器本機；按學園上方「用 Google 登入綁定進度」後同步到 Firebase Firestore，",
 "首次登入會合併本機進度、不遺失，換裝置登入同一帳號可接續。","",
 "## 檔案結構","","- `index.html` — 學園本體（課程資料以 gzip＋base64 內嵌、開啟時解壓，程式都在裡面；12 國城門圖以 data URI 內嵌於此檔，不需另外上傳城門圖檔案）",
@@ -6117,7 +6166,7 @@ function readmeText(){return [
 "若要換成自己的 Firebase 專案：到 console.firebase.google.com 建專案、啟用 Google 登入與 Firestore，",
 "把 Web 應用程式的 firebaseConfig 換進 `FIREBASE_CONFIG`，並在 Authentication 已授權網域加入你的 GitHub Pages 網域。","",
 "Web 版 apiKey 是公開識別碼、不是密碼；不要把服務帳戶私鑰放進倉庫。","",
-"## 版本管理","","目前版本 "+APP_VERSION_LABEL+"（"+APP_VERSION_DATE+" 更新，共 "+LESSONS.length+" 堂課）。v14 課程拆細版 1300 堂子概念課（小四 520／小五先修 200／小六 580 含國一先修 70，弟弟英文完整 TJ8；先學小問題、每科每週新課上限 10 堂與 20 週規劃、錯題檢討四步驟、只有出戰寵物飽足下降、基本飼料基本 2 份＋打卡 2 份、每日打卡 +2 點、連續學習終點固定 25 天／50 堂、已領體力藥水紀錄修正為減半後金額；舊進度自動展開不歸零）。v13 課程擴充版 130 堂（小四 52／小五先修 20／小六 58 含國一先修 7，依實際教材版本每單元 1 堂、教材版本標示照手機版，舊課程合併進新單元進度保留），體力藥水獎勵減半。v12 新增學園音效「遊戲電子」（復古電玩方波，WebAudio 合成不需音檔）：答對、答錯、升級、領獎、點寵物、打卡、進化 7 個事件預設啟用，可調音量與靜音，設定只存裝置本機；既有進度不變。v11 新增寵物飽足與食物背包、每日打卡改 +5 點＋基本飼料 ×2、登入禮包／成就／連續學習／圖鑑獎勵附食物禮包、體力消耗減半（自己課 10、跨年級 12、複習 5、錯題 3）、每堂課先學頁與新版講解重上獎勵；小五緩衝英文 5 堂移除（目錄 76 堂、小五緩衝 20 堂），只刪該 5 堂進度、已賺點數與經驗保留。舊版進度自動遷移不歸零。每次改版：覆蓋檔案 → Commit（寫清楚改了什麼）→ 重要版本打 Tag（例如 v1.0.0）。",
+"## 版本管理","","目前版本 "+APP_VERSION_LABEL+"（"+APP_VERSION_DATE+" 更新，共 "+LESSONS.length+" 堂課）。v15：弟弟英文確認為完整佳音 TJ8 8 個單元共 80 堂（取代 TJ8 之後程度，更正先前說明誤寫已含完整 TJ8 的敘述；哥哥英文 MJ11 之後不變），課程總數維持 130 單元拆 1300 堂（小四 520／小五先修 200／小六 580 含國一先修 70）。全部使用者一次性重置課程進度：第一次開啟 v15 時清除全部孩子檔案的課程完成紀錄、先學完成紀錄、錯題本與本週新課計數，點數、經驗、寵物、成就已領紀錄、圖鑑、打卡、商店物品、體力／飽足／飼料保留，重上給新課全額點數；重置標記存本機並同步 Firestore，只執行一次、舊雲端進度不還原已清除紀錄。v14 課程拆細版 1300 堂子概念課（先學小問題、每科每週新課上限 10 堂與 20 週規劃、錯題檢討四步驟、只有出戰寵物飽足下降、基本飼料基本 2 份＋打卡 2 份、每日打卡 +2 點、連續學習終點固定 25 天／50 堂、已領體力藥水紀錄修正為減半後金額）。v13 課程擴充版 130 堂（小四 52／小五先修 20／小六 58 含國一先修 7，依實際教材版本每單元 1 堂、教材版本標示照手機版，舊課程合併進新單元進度保留），體力藥水獎勵減半。v12 新增學園音效「遊戲電子」（復古電玩方波，WebAudio 合成不需音檔）：答對、答錯、升級、領獎、點寵物、打卡、進化 7 個事件預設啟用，可調音量與靜音，設定只存裝置本機；既有進度不變。v11 新增寵物飽足與食物背包、每日打卡改 +5 點＋基本飼料 ×2、登入禮包／成就／連續學習／圖鑑獎勵附食物禮包、體力消耗減半（自己課 10、跨年級 12、複習 5、錯題 3）、每堂課先學頁與新版講解重上獎勵；小五緩衝英文 5 堂移除（目錄 76 堂、小五緩衝 20 堂），只刪該 5 堂進度、已賺點數與經驗保留。舊版進度自動遷移不歸零。每次改版：覆蓋檔案 → Commit（寫清楚改了什麼）→ 重要版本打 Tag（例如 v1.0.0）。",
 "改版時同步提高 `sw.js` 的 VERSION 與 `index.html` 的 APP_VERSION，使用者下次開啟自動更新。12 張城門圖內嵌於 `index.html`（data URI），不需另外上傳城門圖檔案，`sw.js` 預快取只含 `./`、`index.html`、`manifest.json`、`academy.webp` 與三個 icon；改版只更新 `index.html`／`sw.js`／`README.md` 即可，ZIP 內含全部 11 個檔案、不含城門圖檔案。","",
 "## 授權","","MIT License，自由使用與修改，保留授權聲明即可。",""].join("\n");}
 function licenseText(){return [
@@ -6153,7 +6202,7 @@ function viewGuide(){
   var h='<div class="card"><h2 class="sec" style="font-size:25px">🚀 上架 GitHub（分享版 PWA）</h2>';
   h+='<p>這頁是給學園主人的上架手冊：下載檔案包、放上 GitHub Pages、開啟固定連結，別人就能安裝成 App 使用；每個家庭各自設定孩子名字與家長 PIN（預設六個 0，請提醒家長盡快改掉），進度互不干擾。</p>';
   h+='<p class="muted">目前模式：<b>'+esc(fb.syncState)+'</b>；Firebase 設定：'+(cfg?"已設定完成（專案 "+esc(cfg.projectId||"")+"，Google 登入已啟用、授權網域 coguly71.github.io 已加入）":"尚未填入，先用本機模式")+"</p>";
-  h+='<p class="muted">目前版本：<b>'+APP_VERSION_LABEL+'</b>（'+APP_VERSION_DATE+' 更新）・共 '+LESSONS.length+' 堂子概念課、'+LESSONS.reduce(function(n,l){return n+l.quiz.length;},0)+' 題測驗（小四 520 堂含英文完整 TJ8 80 堂、小五先修 200 堂、小六 580 堂含國一先修 70 堂）。v14 課程拆細版：130 個單元每單元拆 10 堂，先學講解四步各有小問題答對才能繼續；每科每週新課上限 10 堂與 20 週規劃；錯題檢討四步驟；只有出戰寵物飽足下降、基本飼料基本 2 份＋打卡 2 份、每日打卡 +2 點；連續學習終點固定 25 天／累計 50 堂；舊進度自動展開保留不歸零。v13 課程擴充版 130 堂、v12 學園音效「遊戲電子」、v11 寵物飽足與食物背包為先前版本。</p>';
+  h+='<p class="muted">目前版本：<b>'+APP_VERSION_LABEL+'</b>（'+APP_VERSION_DATE+' 更新）・共 '+LESSONS.length+' 堂子概念課、'+LESSONS.reduce(function(n,l){return n+l.quiz.length;},0)+' 題測驗（小四 520 堂含英文完整 TJ8 80 堂、小五先修 200 堂、小六 580 堂含國一先修 70 堂）。v15：弟弟英文為完整佳音 TJ8 8 個單元共 80 堂（不是 TJ8 之後），全部使用者第一次開啟時一次性重置課程進度——清除全部孩子檔案的課程完成／先學完成／錯題本／本週新課計數，點數、經驗、寵物、成就已領、圖鑑、打卡、商店、體力／飽足／飼料保留，重上給新課全額點數；重置標記存本機並同步 Firestore，只執行一次、舊雲端進度不還原。v14 課程拆細版 130 單元每單元拆 10 堂（先學小問題、每科每週新課上限 10 堂、錯題檢討四步驟、只有出戰寵物飽足下降、連續學習終點固定 25 天／50 堂）、v13 課程擴充版 130 堂、v12 學園音效「遊戲電子」、v11 寵物飽足與食物背包為先前版本。</p>';
   h+='<div class="pinrow"><button type="button" class="btn blue" id="btn-login">'+(fb.user?"已用 Google 登入綁定":"用 Google 登入綁定進度")+'</button>';
   if(fb.user)h+='<button type="button" class="btn ghost" id="btn-logout">登出</button>';
   h+='<button type="button" class="btn green hidden" id="btn-install">安裝成 App</button></div>';
@@ -6194,7 +6243,7 @@ function viewGuide(){
   h+="<li>在上面第一步按「一鍵下載完整 ZIP 檔案包」，解壓縮（版本號已提高）。</li>";
   h+="<li>手機開 GitHub 倉庫 → Add file → Upload files → 逐個（或多選）選解壓出的平放檔案，覆蓋同名檔案 → Commit changes，訊息寫清楚這次改了什麼（例如「改無資料夾版，v"+APP_VERSION+"」）。12 張城門圖已內嵌於 <code>index.html</code>，不需另外上傳城門圖檔案，GitHub 改版可只更新 <code>index.html</code>／<code>sw.js</code>／<code>README.md</code>（首次上架或要完整備份時才需全部 11 個檔案；ZIP 不含城門圖檔案）。倉庫裡若還留著舊版的 <code>assets</code> 資料夾或舊城門圖檔案，不影響使用，之後有空再刪即可。</li>";
   h+="<li>等 1–2 分鐘 Pages 部署完成，開固定連結確認：課程總數（目前 "+LESSONS.length+" 堂）與新課程都有出現。</li>";
-  h+="<li>使用者下次開啟會自動更新到新版（舊快取自動清除），孩子進度、點數、寵物與家長 PIN 都保留，不用重裝。</li></ol>";
+  h+="<li>使用者下次開啟會自動更新到新版（舊快取自動清除），不用重裝。v15 第一次開啟會一次性重置課程進度（課程完成／先學完成／錯題本／本週新課計數清除；點數、經驗、寵物、成就已領、圖鑑、打卡、商店與家長 PIN 保留），只執行一次，之後改版進度照常保留。</li></ol>";
   h+='<p class="small muted">首次上架才需要建倉庫與開啟 Pages（第二步）；之後每次改版下載 ZIP 解壓覆蓋即可，固定連結不變，已安裝的 PWA 會自動更新。</p></div>';
   h+='<div class="card"><h2 class="sec">存檔備份</h2><p class="muted">已用 Google 登入綁定的人，進度在雲端、換裝置登入即可；未登入的人，清除瀏覽器資料前先匯出存檔，換裝置可匯入接續。</p>';
   h+='<div class="pinrow"><button type="button" class="btn ghost small" id="export-save">匯出存檔 JSON</button>';
@@ -6254,7 +6303,8 @@ function render(){
 showCourseDataLoading();
 loadCourseData().then(function(){
   try{
-    S=normalizeState(S); /* 舊版進度無痛遷移：舊寵物進收藏、等級不降級 */
+    S=normalizeState(S); /* 舊版進度遷移＋v15 一次性課程重置（標記防重複） */
+    try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){}
     render();
     initFirebase();
   }catch(err){showCourseDataError(err);}

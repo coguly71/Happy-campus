@@ -1,5 +1,5 @@
 /* 快樂學習學院 Service Worker — 離線快取。改版時把 VERSION 加一號，舊快取會自動清除。 */
-var VERSION = 'happy-academy-v18';
+var VERSION = 'happy-academy-v19';
 var PRECACHE = ['./', 'index.html', 'manifest.json', 'academy.webp', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png']; /* 城門圖內嵌於 index.html，不需預快取外部城門圖檔案 */
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(PRECACHE); }).then(function () { return self.skipWaiting(); }));

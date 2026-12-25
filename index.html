@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ff8a3d">
-<meta name="description" content="快樂學習學院：兩兄弟共用的學習學園，國語、數學、英語、自然、社會五間學院，136 個單元每單元拆 10 堂子概念課共 1360 堂（小四 580 堂、小五先修 200 堂、小六 580 堂含國一先修），依實際教材版本（弟弟全康軒、英文佳音先 TJ7 複習 60 堂再完整 TJ8 80 堂；哥哥數學南一、國語康軒、自然社會翰林、英文佳音 MJ11 之後；小五先修概念銜接不綁版本），先學講解插小問題、3 題測驗附解析，20 週學期規劃與每科每週新課上限，寵物飽足、錯題檢討、連續學習大獎與家長專區。">
+<meta name="description" content="快樂學習學院：兩兄弟共用的學習學園，國語、數學、英語、自然、社會五間學院，136 個單元每單元拆 10 堂子概念課共 1360 堂（小四 580 堂、小五先修 200 堂、小六 580 堂含國一先修），依實際教材版本（弟弟全康軒、英文佳音先 TJ7 複習 60 堂再完整 TJ8 80 堂；哥哥數學南一、國語康軒、自然社會翰林、英文佳音 MJ11 之後；小五先修概念銜接不綁版本），先學講解插小問題、3 題測驗附解析，20 週學期規劃與每科每週新課上限，英文單字卡間隔重複（哥哥國一先修 72 張、弟弟 TJ7／TJ8 程度 64 張）、寵物飽足、錯題檢討、連續學習大獎與家長專區。">
 <title>快樂學習學院</title>
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
@@ -539,6 +539,90 @@ pre{white-space:pre-wrap;word-break:break-word}
 .hero-pet-food{position:absolute;right:-8%;top:38%;font-size:34px;pointer-events:none;animation:feed-eat 1.5s ease-in-out both;z-index:3}
 .pet-hungry-note{font-weight:900}
 @media(prefers-reduced-motion:reduce){.feed-eaten,.hero-pet-food{animation:none}}
+
+/* ---- v18：英文單字卡（與手機版 v2026.12.25.1 一致） ---- */
+.flash-entry{display:flex;flex-wrap:wrap;align-items:center;gap:12px;width:100%;text-align:left;background:#eef0ff;color:#23265e;border:2px solid #aab4ff;border-radius:22px;padding:14px 16px;margin-bottom:16px;box-shadow:0 8px 24px rgba(74,95,217,.16);font:inherit}
+.flash-entry-ic{display:flex;align-items:center;justify-content:center;width:48px;height:48px;flex-shrink:0;background:#4a5fd9;color:#fff;border:2px solid #fff;border-radius:38%;transform:rotate(-3deg);box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.flash-entry-ic svg{width:26px;height:26px}
+.flash-entry-main{flex:1 1 220px;min-width:0}
+.flash-entry-title{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:18px;font-weight:900}
+.flash-entry-sub{display:block;margin-top:2px;font-size:14px;font-weight:700;line-height:1.5}
+.flash-badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:900;white-space:nowrap}
+.flash-badge-red{background:#d94f3d;color:#fff}
+.flash-badge-soft{background:rgba(255,255,255,.85);color:#4a5fd9}
+.flash-entry-go{flex-shrink:0;margin-left:auto;background:#4a5fd9;color:#fff;border-radius:999px;padding:8px 14px;font-weight:900}
+.flash-wrap{max-width:760px;margin:0 auto}
+.flash-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.flash-head h1{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:23px;margin:0;color:#173a5e}
+.flash-head h1 svg{width:24px;height:24px;color:#4a5fd9;flex-shrink:0}
+.flash-subtitle{background:#eef0ff;color:#4a5fd9;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:900}
+.flash-chips{display:flex;flex-wrap:wrap;gap:6px;font-size:14px;font-weight:900}
+.flash-chip{border-radius:999px;padding:4px 11px}
+.flash-chip-due{background:#ffe3de;color:#b83a2a}
+.flash-chip-new{background:#eef0ff;color:#4a5fd9}
+.flash-chip-dim{background:#eef4fb;color:var(--muted)}
+.flash-chip-next{background:#fff3d6;color:#8a5a00}
+.flash-bar{height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:12px}
+.flash-bar i{display:block;height:100%;background:#4a5fd9;border-radius:99px;transition:width .35s}
+.flash-bar.green i{background:#57c46a}
+.flash-how{margin:10px 0 0;font-size:14px;font-weight:700;line-height:1.65;color:var(--muted)}
+.flash-summary{background:#e7f6ec;color:#123c24;border:2px solid #8fd0a5;text-align:center}
+.flash-summary .trophy{font-size:40px;line-height:1.1}
+.flash-summary h2{margin:4px 0;font-size:21px}
+.flash-rewards{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-weight:900;margin:10px 0}
+.flash-rewards span{background:rgba(255,255,255,.85);border-radius:999px;padding:6px 14px}
+.flash-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.flash-start{text-align:center}
+.flash-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-weight:900;margin-bottom:8px}
+.flash-feedback{text-align:center;font-size:14px;font-weight:900;color:var(--muted);margin:12px 0 0}
+.flash-hintline{text-align:center;font-size:14px;font-weight:700;color:var(--muted);margin:12px 0 0}
+.flashcard-scene{perspective:1200px;margin-top:12px}
+.flashcard-inner{position:relative;height:400px;transform-style:preserve-3d;transition:transform .45s ease}
+@media(min-width:640px){.flashcard-inner{height:380px}}
+.flashcard-inner.is-flipped{transform:rotateY(180deg)}
+.flashcard-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border-radius:26px;padding:20px}
+.flashcard-front{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#fff;text-align:center;box-shadow:0 12px 32px rgba(23,58,94,.18);border:2px solid #aab4ff}
+.flash-pos{background:#eef0ff;color:#4a5fd9;border-radius:999px;padding:4px 13px;font-size:14px;font-weight:900}
+.flash-word{font-size:52px;font-weight:900;line-height:1.15;margin:0;overflow-wrap:anywhere}
+@media(min-width:640px){.flash-word{font-size:60px}}
+.flash-speak{border:0;border-radius:999px;background:#4a5fd9;color:#fff;font-weight:900;padding:10px 20px}
+.flash-flip{border:0;border-radius:999px;background:#eef4fb;color:var(--ink);font-weight:900;padding:10px 20px;margin-top:6px}
+.flashcard-face-back{transform:rotateY(180deg);display:flex;flex-direction:column;gap:10px;overflow-y:auto;background:#23265e;color:#fff;box-shadow:0 12px 32px rgba(23,58,94,.25)}
+.flash-back-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flash-back-word{font-size:30px;font-weight:900;overflow-wrap:anywhere}
+.flash-back-pos{background:rgba(255,255,255,.2);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:900}
+.flash-back-speak{margin-left:auto;border:0;border-radius:999px;background:rgba(255,255,255,.2);color:#fff;font-weight:900;padding:6px 13px}
+.flash-meaning{font-size:24px;font-weight:900;color:#ffd35c;margin:0}
+.flash-example{background:rgba(255,255,255,.1);border-radius:16px;padding:12px}
+.flash-example p{margin:0;font-weight:700;line-height:1.55}
+.flash-example .zh{margin-top:4px;font-size:14px;color:rgba(255,255,255,.85)}
+.flash-example-row{display:flex;align-items:flex-start;gap:8px}
+.flash-example-row span{flex:1;min-width:0}
+.flash-ex-speak{flex-shrink:0;border:0;border-radius:999px;background:rgba(255,255,255,.2);color:#fff;padding:5px 10px;font-weight:900}
+.flash-tip{background:rgba(255,211,92,.15);color:#ffe9a8;border-radius:16px;padding:12px;font-size:14px;font-weight:700;line-height:1.6;margin:0}
+.flash-grade{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.flash-grade button{border-radius:18px;padding:14px 10px;font-weight:900;display:flex;flex-direction:column;align-items:center;gap:2px}
+.flash-grade .big{font-size:18px}
+.flash-grade .sub{font-size:12px;font-weight:700}
+.flash-forgot{background:#ffe3de;color:#b83a2a;border:2px solid #ff9d8f}
+.flash-remembered{background:#dcf5e2;color:#1e7a38;border:2px solid #8fd0a5}
+.flash-deck h2{font-size:17px;margin:4px 0 10px;color:#173a5e}
+.flash-theme{margin-bottom:14px}
+.flash-theme h3{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px;font-size:16px}
+.flash-theme-name{background:#eef0ff;color:#4a5fd9;border-radius:999px;padding:3px 11px;font-size:14px;font-weight:900}
+.flash-theme-count{font-size:14px;font-weight:700;color:var(--muted)}
+.flash-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.flash-row{display:flex;align-items:center;gap:8px;background:#f4f8fc;border-radius:16px;padding:8px 12px;min-width:0}
+.flash-row-main{flex:1;min-width:0}
+.flash-row-word{font-weight:900}
+.flash-row-meaning{font-size:14px;font-weight:700;color:var(--muted);margin-left:6px}
+.flash-status{flex-shrink:0;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:900;white-space:nowrap}
+.flash-status-unlearned{background:#eef4fb;color:var(--muted)}
+.flash-status-due{background:#ffe3de;color:#b83a2a}
+.flash-status-mastered{background:#dcf5e2;color:#1e7a38}
+.flash-status-learning{background:#fff3d6;color:#8a5a00}
+.flash-row-speak{flex-shrink:0;border:0;border-radius:999px;background:#fff;color:#4a5fd9;box-shadow:0 2px 8px rgba(23,58,94,.14);padding:6px 11px;font-weight:900}
+@media(prefers-reduced-motion:reduce){.flashcard-inner{transition:none}}
 </style>
 </head>
 <body>
@@ -554,6 +638,19 @@ pre{white-space:pre-wrap;word-break:break-word}
    中間加小五先修課程（每科 5 堂、概念銜接不綁版本），弟弟先挑戰
    打底、哥哥複習鞏固。國一先修共 7 堂（負數、代數、正負數四則、
    一元一次方程式、細胞、顯微鏡、養分酵素與光合作用）。
+   v18（v2026.12.25.1，分享版 v18，與手機版 v2026.12.25.1 同步）：
+   新增英文單字卡：哥哥國一先修牌組 72 張（MJ11 之後，詞根字首
+   字尾＋易混淆字，每天新卡最多 10 張）、弟弟英文單字卡 64 張
+   （TJ7 複習／TJ8 程度，自然拼讀＋同音族，每天新卡最多 8 張），
+   兩人卡包、進度與到期排程各自獨立；首頁與課程搜尋「單字卡」／
+   英文學院都有入口。翻卡自評記得／不記得，間隔重複
+   1→3→7→14→30 天、不記得隔天重來；一輪最多 10 張（到期卡先、
+   新卡後）、體力 -5 同複習課程，未翻完可免費繼續，完成一輪
+   點數 2＋記得張數/3、寵物經驗 5＋記得張數/2；錯題本單字不
+   自動收集。既有 1360 堂課程內容與順序不變；單字卡進度為新增
+   欄位，舊存檔開啟自動補齊空進度，Firebase 合併逐卡保留本機／
+   雲端排程，不重置任何既有進度、不重演 v15 重置。
+   家長 PIN 預設六個 0，音效只有「遊戲電子」一組。
    v17（v2026.12.22.1，分享版 v17，與手機版 v2026.12.22.1 同步）：
    弟弟英文新增「英文・TJ7複習」6 單元共 60 堂（want/wants、
    可數/不可數、量詞、星期、方位、雙母音與圓唇音，每單元拆
@@ -640,9 +737,9 @@ pre{white-space:pre-wrap;word-break:break-word}
    進度先存瀏覽器本機（localStorage）；用 Google 登入綁定後同步到
    Firestore，換裝置登入同一帳號可接續。首次登入會合併本機進度，不遺失。
    ================================================================ */
-var APP_VERSION = 17;
-var APP_VERSION_LABEL = "v2026.12.22.1（分享版 v17）";
-var APP_VERSION_DATE = "2026-12-22";
+var APP_VERSION = 18;
+var APP_VERSION_LABEL = "v2026.12.25.1（分享版 v18）";
+var APP_VERSION_DATE = "2026-12-25";
 /* Firebase 設定（已設定完成：Google 登入已啟用、Firestore 已建立、
    授權網域 coguly71.github.io 已加入。Web 版 apiKey 是公開識別碼、不是密碼；
    每位使用者只能讀寫自己進度的 Firestore 規則見「上架 GitHub」頁） */
@@ -1495,7 +1592,7 @@ var SUBJ_ICON = {chinese:"📖",math:"🔢",english:"🔤",science:"🔬",social
 var TRACK = {elementary:["國小課程","b-elem"],bridge:["銜接強化","b-bridge"],preview:["國一先修","b-preview"],buffer:["小五先修","b-buffer"],tj7Review:["英文・TJ7複習","b-tj7"],advanced:["英文進階","b-advanced"]};
 var GRADE_NUM = {4:"四",5:"五",6:"六"};
 function gradeName(g){return "小"+(GRADE_NUM[g]||g);}
-var STAMINA_MAX = 100, COST = {own:10,cross:12,review:5,wrong:3};
+var STAMINA_MAX = 100, COST = {own:10,cross:12,review:5,wrong:3,cards:5};
 var PET_LABEL = {cat:"小貓",dog:"小狗",dino:"小恐龍"};
 var PET_EVO = {
   cat:["小奶貓","跳跳貓","機靈貓","星光貓","夜行獵手","月影貓","星輝獵手","幻影神貓","銀河守護貓","月影神貓・傳說"],
@@ -1574,7 +1671,7 @@ var PET_TRAITS={
 
 /* ---------------- 狀態 ---------------- */
 var LS_KEY="happy-academy-v1", LS_CFG="happy-academy-firebase-config";
-function freshProfile(name,grade){return{name:name,grade:grade,points:0,xp:0,petType:null,petName:"",petLevel:1,pets:{},owned:[],equipped:[],streak:0,lastCheckin:null,totalCheckins:0,checkinDates:[],progress:{},wrong:{},stamina:{date:"",used:0,bonus:0,lifted:false},activity:[],gemFragments:0,achievementClaims:[],loginGiftClaims:{},dexClaims:[],studyClaims:[],lessonDays:{},lastGateId:null,foodInventory:{},freeFeed:{date:"",used:0},guideDone:[],guideRetaken:[],weeklyNew:{weekStart:"",ids:[]},weeklyCapLiftWeek:"",stats:{maxStreak:0,perfectCount:0,wrongFixed:0,studyStreak:0,maxDailyLessons:0,fullMonthStreakQualified:false,fullMonthStreakDays:null},xpCurveV9:true};}
+function freshProfile(name,grade){return{name:name,grade:grade,points:0,xp:0,petType:null,petName:"",petLevel:1,pets:{},owned:[],equipped:[],streak:0,lastCheckin:null,totalCheckins:0,checkinDates:[],progress:{},wrong:{},stamina:{date:"",used:0,bonus:0,lifted:false},activity:[],gemFragments:0,achievementClaims:[],loginGiftClaims:{},dexClaims:[],studyClaims:[],lessonDays:{},lastGateId:null,foodInventory:{},freeFeed:{date:"",used:0},guideDone:[],guideRetaken:[],weeklyNew:{weekStart:"",ids:[]},weeklyCapLiftWeek:"",flashcards:{progress:{},session:null},stats:{maxStreak:0,perfectCount:0,wrongFixed:0,studyStreak:0,maxDailyLessons:0,fullMonthStreakQualified:false,fullMonthStreakDays:null},xpCurveV9:true};}
 function freshState(){return{v:3,active:"elder",setupDone:false,updatedAt:0,pin:null,courseResetV15:true,profiles:{elder:freshProfile("哥哥",6),younger:freshProfile("弟弟",4)}};}
 var S=freshState();
 try{var raw=localStorage.getItem(LS_KEY);if(raw){var p=JSON.parse(raw);if(p&&p.profiles&&p.profiles.elder&&p.profiles.younger)S=p;}}catch(e){}
@@ -2125,6 +2222,8 @@ function normalizeProfile(p,defaultName,grade){
   p.weeklyNew={weekStart:typeof p.weeklyNew.weekStart==="string"?p.weeklyNew.weekStart:"",
     ids:uniq((Array.isArray(p.weeklyNew.ids)?p.weeklyNew.ids:[]).filter(function(id){return !!LESSON_BY_ID[id];}))};
   p.weeklyCapLiftWeek=typeof p.weeklyCapLiftWeek==="string"?p.weeklyCapLiftWeek:"";
+  /* v18 英文單字卡：新增欄位，舊存檔自動補齊空進度，不重置任何既有進度 */
+  p.flashcards=normalizeFlashcards(p.flashcards,grade);
   /* v14：已發布／已領的體力藥水獎勵紀錄修正為減半後金額
      （+50→+25、+100→+50，含待領的定義已是減半後金額）；
      依獎勵來源判斷，減半後合法的 +50（跨級探險家／單日衝刺王／
@@ -3575,13 +3674,13 @@ function headerHTML(){
   h+='<nav class="tabs">'+TABS.map(function(t){
     var badge=t[0]==="awards"&&awardsBadge>0?'<span class="tab-badge">'+awardsBadge+'</span>'
       :t[0]==="wrong"&&wrongBadge>0?'<span class="tab-badge">'+wrongBadge+'</span>':"";
-    var on=view===t[0]||(t[0]==="home"&&(view==="dex"||view==="collection"));
+    var on=view===t[0]||(t[0]==="home"&&(view==="dex"||view==="collection"||view==="cards"));
     return '<button type="button" data-tab="'+t[0]+'" class="'+(on?"on":"")+'">'+t[1]+badge+"</button>";
   }).join("")+"</nav>";
   return h;
 }
 function bindHeader(){
-  $all("[data-profile]").forEach(function(b){b.onclick=function(){S.active=b.getAttribute("data-profile");save();quiz=null;wrongRun=null;if(view==="lesson"||view==="quiz"||view==="result")view="home";if(view==="dex"){var q=prof();dexStateUI.species=q.petType||dexStateUI.species;dexStateUI.selected=q.petType?profileLevel(q):10;}render();};});
+  $all("[data-profile]").forEach(function(b){b.onclick=function(){S.active=b.getAttribute("data-profile");save();quiz=null;wrongRun=null;cardUI={flipped:false,feedback:"",summary:null};if(view==="lesson"||view==="quiz"||view==="result")view="home";if(view==="dex"){var q=prof();dexStateUI.species=q.petType||dexStateUI.species;dexStateUI.selected=q.petType?profileLevel(q):10;}render();};});
   $all("[data-tab]").forEach(function(b){b.onclick=function(){go(b.getAttribute("data-tab"));};});
   var li=$("#btn-google-login");if(li)li.onclick=function(){googleLogin();};
   var lo=$("#btn-google-logout");if(lo)lo.onclick=function(){if(fb.auth)fb.auth.signOut();};
@@ -4823,6 +4922,443 @@ function bindShop(){
   $all("[data-open-awards]").forEach(function(b){b.onclick=function(){go("awards");};});
   bindPendingGateBox(document);
 }
+
+/* ---------------- 英文單字卡（v18，與手機版 v2026.12.25.1 一致） ----------------
+   兩人各一包、程度分開：哥哥國一先修（MJ11 之後，詞根字首字尾＋
+   易混淆提示）、弟弟 TJ7 複習／TJ8 程度（自然拼讀同音族提示）。
+   翻卡自評記得／不記得，間隔重複 1→3→7→14→30 天、不記得隔天
+   重來；一輪最多 10 張（到期卡先、新卡後，新卡每日上限哥哥 10、
+   弟弟 8），體力 -5 同複習課程、未翻完免費繼續，完成一輪點數
+   2＋記得張數/3、寵物經驗 5＋記得張數/2。英文錯題多為文法填空、
+   不是單字，所以不自動收進卡包。進度存在各自檔案的 flashcards
+   欄位（本機＋Firebase 同步），舊存檔自動補齊空進度。 */
+var FLASHCARD_SESSION_SIZE=10;
+var FLASHCARD_INTERVALS=[1,3,7,14,30];
+var FLASHCARD_MAX_STAGE=FLASHCARD_INTERVALS.length;
+var FLASHCARD_MASTERED_STAGE=4; /* stage>=4（14 天間隔）算熟練 */
+function flashcardDeck(profileId,title,subtitle,dailyNewLimit,themes){
+  var cards=[];
+  themes.forEach(function(pair){
+    pair[1].forEach(function(c){
+      cards.push({id:profileId+"-"+c[0].toLowerCase().replace(/[^a-z]+/g,"-"),
+        word:c[0],pos:c[1],meaning:c[2],example:c[3],exampleZh:c[4],hint:c[5],theme:pair[0]});
+    });
+  });
+  return{profileId:profileId,title:title,subtitle:subtitle,dailyNewLimit:dailyNewLimit,cards:cards};
+}
+var FLASHCARD_DECKS={
+elder:flashcardDeck("elder","國一先修單字卡","MJ11 之後・升國一橋接：詞根字首字尾＋易混淆字",10,[
+["學校與學習",[["subject","名詞","科目","Math is my favorite subject this year.","數學是我今年最喜歡的科目。","sub-（在下面）＋ject（丟）：被「丟」到你面前要學的，就是科目。"],["schedule","名詞","行程表；課表","Our class schedule changes next week.","我們班的課表下週會變。","不要和 school 混淆：schedule 是「時間表」，唸起來像「死給就」。"],["dictionary","名詞","字典","Look up the new word in your dictionary.","用字典查這個新單字。","dict- 是「說」：dictionary 是把字「說」清楚的書；dictation 是聽寫。"],["library","名詞","圖書館","We can borrow three books from the library.","我們可以從圖書館借三本書。","libr- 是「書」：library 圖書館；注意不要唸成「賴不哩」漏掉中間的 r。"],["practice","動詞／名詞","練習","Practice the piano for twenty minutes every day.","每天練鋼琴二十分鐘。","practice makes perfect（熟能生巧）；美式拼法動詞名詞都是 practice。"],["prepare","動詞","準備","Prepare your bag before you go to bed.","睡覺前先把書包準備好。","pre- 是「先」：pre（先）＋pare（弄好）＝事先弄好，就是準備。"],["review","動詞／名詞","複習","Review today's lesson before dinner.","晚餐前複習今天的課。","re-（再）＋view（看）＝再看一次，就是複習；preview 則是預習。"],["memory","名詞","記憶；回憶","I have a good memory for songs.","我對歌曲的記憶力很好。","memor- 是「記」：memory 記憶、remember 記得、memorize 背起來。"],["mistake","名詞","錯誤","Everyone makes mistakes when learning.","學習時每個人都會犯錯。","mis-（錯）＋take（拿）＝拿錯了；make a mistake 是固定搭配。"],["textbook","名詞","課本","Open your textbook to page thirty.","把課本翻到第30頁。","text（課文）＋book（書）的合成字；notebook 是筆記本。"],["uniform","名詞","制服","Students wear a uniform at our school.","我們學校的學生穿制服。","uni-（一）＋form（形狀）＝大家同一個樣子；unicycle 是獨輪車。"],["grade","名詞","年級；成績","He got a good grade on the English test.","他英文考試拿到好成績。","grade 不要和 great（很棒的）混淆：grade 是年級或分數。"]]],
+["日常動詞",[["arrive","動詞","到達","We arrived at the station at seven.","我們七點到達車站。","arrive at 小地點、arrive in 大城市；不要和 alive（活著的）混淆。"],["borrow","動詞","借入（向別人借）","Can I borrow your pen for a minute?","我可以借你的筆用一下嗎？","borrow 是「借進來」，lend 是「借出去」：borrow from、lend to。"],["choose","動詞","選擇","Choose one book and read it this week.","選一本書，這週把它讀完。","不規則變化：choose→chose→chosen；choice 是名詞「選擇」。"],["decide","動詞","決定","We decided to camp by the river.","我們決定在河邊露營。","de-（切下）＋cide（切）：一刀切下去就是決定；名詞是 decision。"],["happen","動詞","發生","What happened to your bike?","你的腳踏車怎麼了？","happen 是「事情發生」；What happened? 是問「發生什麼事了」。"],["invite","動詞","邀請","She invited us to her birthday party.","她邀請我們去她的生日派對。","invite someone to…；名詞 invitation（邀請函）重音往後移。"],["promise","動詞／名詞","答應；承諾","I promise to finish my homework first.","我答應先寫完功課。","promise to + 原形動詞；keep a promise 是「守信用」。"],["receive","動詞","收到","I received a letter from my cousin.","我收到表哥寄來的信。","拼法注意 ei：re-ceive；receive 是被動「收到」，get 比較口語。"],["share","動詞","分享；共用","Share your snacks with your brother.","把點心分給弟弟一起吃。","share with someone；share 也可以當名詞「一份」。"],["spend","動詞","花費（時間／金錢）","We spent two hours on the science project.","我們花了兩小時做自然專題。","spend 時間／錢 on something；過去式 spent。"],["travel","動詞／名詞","旅行","They travel to Japan every winter.","他們每年冬天去日本旅行。","travel 是動詞也是名詞；trip 是「一趟旅行」，journey 是長途旅程。"],["worry","動詞","擔心","Don't worry about the test. You studied hard.","不要擔心考試，你已經很努力了。","worry about…；形容詞 worried（感到擔心的）：I'm worried."]]],
+["形容詞與感受",[["afraid","形容詞","害怕的","My little brother is afraid of thunder.","我弟弟怕打雷。","be afraid of + 名詞／V-ing；afraid 不能放在名詞前面修飾。"],["careful","形容詞","小心的；仔細的","Be careful when you cross the street.","過馬路時要小心。","care（小心）＋-ful（充滿）＝滿是小心；反義字 careless 粗心的。"],["different","形容詞","不同的","The two brothers have different hobbies.","兩兄弟有不同的興趣。","differ（不同）＋-ent；different from…（和…不同）。"],["difficult","形容詞","困難的","This math question is difficult for me.","這道數學題對我來說很難。","difficult 的反義是 easy；口語也常說 hard（難的）。"],["excited","形容詞","興奮的（人的感受）","We are excited about the school trip.","我們對校外教學感到興奮。","excited 是人「感到」興奮，exciting 是事情「令人」興奮，別混用。"],["famous","形容詞","有名的","Taipei 101 is famous around the world.","台北101在全世界都很有名。","fame（名聲）＋-ous；famous for…（因…而有名）。"],["healthy","形容詞","健康的","Eating vegetables keeps you healthy.","吃蔬菜讓你保持健康。","health（健康）＋-y；unhealthy 是不健康的。"],["important","形容詞","重要的","Sleep is important for students.","睡眠對學生很重要。","import- 有「帶進來」的意思＋-ant；名詞 importance。"],["interested","形容詞","感興趣的","He is interested in insects and plants.","他對昆蟲和植物有興趣。","interested 是人感到有興趣，interesting 是東西有趣；be interested in…。"],["nervous","形容詞","緊張的","I feel nervous before a big game.","大比賽前我會緊張。","nerve 是「神經」，nervous 是神經繃緊的感覺。"],["popular","形容詞","受歡迎的","Basketball is popular at our school.","籃球在我們學校很受歡迎。","popul- 是「人民」：popular 是受大眾喜歡的；population 是人口。"],["useful","形容詞","有用的","A map is useful when you travel.","旅行時地圖很有用。","use（用）＋-ful；反義字 useless（沒用的）。"]]],
+["自然與科學",[["climate","名詞","氣候","Taiwan has a warm and wet climate.","台灣的氣候溫暖潮濕。","climate 是長期的氣候，weather 是短期的天氣，國中常考差別。"],["earth","名詞","地球；土地","The earth goes around the sun.","地球繞著太陽轉。","Earth 大寫指地球；earth 小寫也可指泥土。"],["energy","名詞","能量；精力","Solar energy comes from the sun.","太陽能來自太陽。","energy 是能量也是精力：full of energy（精力充沛）。"],["experiment","名詞","實驗","We did an experiment with magnets today.","我們今天做了一個磁鐵實驗。","do an experiment 是固定搭配；experi- 有「嘗試」的意思。"],["forest","名詞","森林","Many animals live in the forest.","很多動物住在森林裡。","forest 是大森林；jungle 是熱帶叢林。"],["island","名詞","島嶼","Green Island is a small island near Taiwan.","綠島是台灣附近的小島。","island 的 s 不發音，唸「愛倫」；不要唸出 s。"],["mountain","名詞","山","We climbed a mountain last Sunday.","我們上週日爬了一座山。","mountain 比 hill（小山丘）高；Mt. Jade 是玉山。"],["ocean","名詞","海洋","The Pacific Ocean is the largest ocean.","太平洋是最大的海洋。","ocean 是大洋，sea 是海；Pacific Ocean 太平洋。"],["planet","名詞","行星","Mars is called the red planet.","火星被叫做紅色行星。","planet 繞恆星轉；Earth、Mars 都是 planet。"],["river","名詞","河流","The river is clean and full of fish.","這條河很乾淨，有很多魚。","river 是河，lake 是湖；river bank 是河岸。"],["temperature","名詞","溫度","The temperature drops at night in the mountains.","山上夜晚溫度會下降。","temperature 字長但拆開唸：tem-pe-ra-ture；take one's temperature 量體溫。"],["volcano","名詞","火山","There is a volcano on the island.","這座島上有一座火山。","volcano 複數是 volcanoes；火山爆發是 erupt。"]]],
+["社會與生活",[["airport","名詞","機場","We arrived at the airport two hours early.","我們提早兩小時到機場。","air（空中）＋port（港口）＝飛機的港口，就是機場。"],["bridge","名詞","橋","The bridge crosses the wide river.","這座橋跨過寬闊的河。","bridge 的 dge 發「吉」音；不要和 fridge（冰箱）混淆，尾音相同。"],["building","名詞","建築物；大樓","That tall building is our new library.","那棟高樓是我們的新圖書館。","build（建造）＋-ing；build 的過去式是 built。"],["culture","名詞","文化","Night markets are part of Taiwan's culture.","夜市是台灣文化的一部分。","culture 也指培養；cultural 是形容詞「文化的」。"],["festival","名詞","節慶；節日活動","The lantern festival is in February.","元宵節燈會在二月。","fest- 是「節慶」：festival 節慶活動；holiday 是假日。"],["history","名詞","歷史","We learn about Taiwan's history in social class.","我們在社會課學台灣歷史。","history 是歷史，story 是故事；historical 是歷史的。"],["market","名詞","市場","Mom buys vegetables at the market.","媽媽在市場買蔬菜。","night market 夜市；supermarket 超級市場。"],["museum","名詞","博物館","The science museum has a dinosaur show.","科學博物館有恐龍展。","museum 重音在第二音節：mu-SE-um。"],["neighbor","名詞","鄰居","Our neighbor has a friendly dog.","我們鄰居有一隻友善的狗。","neigh-（近）＋bor（住的人）：住得近的人就是鄰居。"],["village","名詞","村莊","My grandparents live in a small village.","我祖父母住在一個小村莊。","village 比 town（鎮）小、比 city（城市）小很多。"],["capital","名詞","首都","Taipei is the capital of Taiwan.","台北是台灣的首都。","capital 也指大寫字母（capital letter），看句子分辨。"],["language","名詞","語言","English is a useful language.","英文是一種有用的語言。","language 是語言系統；tongue 除了舌頭也指母語。"]]],
+["時間與頻率",[["already","副詞","已經","I have already finished my homework.","我已經寫完功課了。","already 是一個字「已經」；all ready 是兩個字「全部準備好了」。"],["early","形容詞／副詞","早的；提早","Get up early and you won't be late.","早點起床就不會遲到。","early 的反義是 late；earlier 是比較級「更早」。"],["finally","副詞","終於；最後","We finally reached the top of the mountain.","我們終於到達山頂。","final（最後的）＋-ly；finally 常放在動詞前面。"],["future","名詞","未來","I want to be a scientist in the future.","我未來想當科學家。","in the future 是「在未來」；future 也是形容詞「未來的」。"],["moment","名詞","片刻；時刻","Wait a moment, please.","請等一下。","a moment 是短短一下；at the moment 是「目前」。"],["never","副詞","從不","He never eats breakfast at home.","他從不在家吃早餐。","never 本身是否定，不要再加 don't：He never eats…。"],["often","副詞","常常","We often play basketball after school.","我們放學後常常打籃球。","often 的 t 常常不發音，唸「歐分」；頻率比 sometimes 高。"],["past","名詞／形容詞","過去；過去的","In the past, people wrote letters by hand.","過去人們用手寫信。","past 是名詞「過去」；passed 是 pass 的過去式，發音相同別寫錯。"],["recently","副詞","最近","She recently joined the swimming club.","她最近加入了游泳社。","recent（最近的）＋-ly；recently 常和現在完成式一起用。"],["sometimes","副詞","有時候","Sometimes it rains in the afternoon.","有時候下午會下雨。","some＋times 合成；sometimes 放句首或動詞前都可以。"],["usually","副詞","通常","I usually walk to school.","我通常走路去學校。","usual（平常的）＋-ly；頻率 usually > often > sometimes > never。"],["twice","副詞","兩次","Brush your teeth twice a day.","一天刷兩次牙。","once 一次、twice 兩次；three times 是三次。"]]]
+]),
+younger:flashcardDeck("younger","英文單字卡","TJ7 複習／TJ8 程度：自然拼讀＋同音族",8,[
+["食物",[["breakfast","名詞","早餐","I eat eggs for breakfast.","我早餐吃蛋。","break＋fast 合成字：睡了一晚沒吃東西，早上「打破」空腹就是早餐。"],["sandwich","名詞","三明治","Mom made a cheese sandwich for me.","媽媽幫我做了一個起司三明治。","sand-wich 拆兩段唸；ch 在字尾發「吃」的音。"],["chicken","名詞","雞肉；雞","We have chicken and rice for dinner.","我們晚餐吃雞肉飯。","ch- 開頭髮「吃」：chicken、cheese、chair 都是同一族。"],["noodles","名詞","麵條","These noodles are hot and yummy.","這些麵熱熱的、很好吃。","oo 發長音「嗚」：noodles、zoo、cool 都是 oo 族。"],["bread","名詞","麵包","I want some bread and milk.","我想要一些麵包和牛奶。","ea 在這裡發短音 e：bread、head、ready 同一族。"],["cheese","名詞","起司","The mouse likes cheese.","老鼠喜歡起司。","ch- 開頭＋ee 長音：cheese 和 chicken 是 ch 族好朋友。"],["soup","名詞","湯","Drink some hot soup. It is cold today.","喝點熱湯，今天很冷。","ou 發「嗚」：soup 和 group 同族；不要和 soap（肥皂）搞混。"],["fruit","名詞","水果","Apples and bananas are fruit.","蘋果和香蕉都是水果。","ui 發「嗚」：fruit、juice 都是 ui 族。"]]],
+["動物",[["elephant","名詞","大象","The elephant has big ears.","大象有大大的耳朵。","ph 發 f 的音：elephant、phone 都是 ph 族。"],["giraffe","名詞","長頸鹿","A giraffe has a very long neck.","長頸鹿的脖子很長。","g 在 i 前面發「吉」：giraffe、giant 同族。"],["monkey","名詞","猴子","The monkey is eating a banana.","猴子正在吃香蕉。","-ey 結尾發「一」：monkey、donkey、hockey 同族。"],["panda","名詞","熊貓","The panda is black and white.","熊貓是黑白色的。","pan-da 兩段唸；a 在這裡發短音。"],["rabbit","名詞","兔子","The rabbit can jump high.","兔子可以跳很高。","雙寫 bb：rabbit、happy 都有雙寫字母，中間停一下。"],["tiger","名詞","老虎","The tiger is strong and fast.","老虎強壯又跑得快。","i 發長音「愛」：tiger、bike、write 同族。"],["turtle","名詞","烏龜","The turtle walks slowly.","烏龜走得很慢。","ur 發「呃」：turtle、purple、nurse 同族。"],["zebra","名詞","斑馬","A zebra has black and white lines.","斑馬身上有黑白條紋。","z 開頭的字不多：zebra、zoo 都是 z 族。"]]],
+["天氣與季節",[["sunny","形容詞","晴天的","It is sunny today. Let's go to the park.","今天是晴天，我們去公園吧。","sun＋ny：雙寫 n 再加 y，天氣字常這樣變：sunny、rainy、cloudy。"],["rainy","形容詞","下雨天的","Take an umbrella. It is rainy.","帶傘，下雨了。","ai 發長音「欸」：rain、train、wait 同族；rain＋y 變 rainy。"],["cloudy","形容詞","多雲的","It is cloudy and cool today.","今天多雲又涼爽。","ou 發「奧」：cloud、house、mouse 同族；cloud＋y 變 cloudy。"],["windy","形容詞","風大的","Hold your hat. It is windy.","抓緊帽子，風很大。","wind＋y 變 windy；wind 的 i 是短音。"],["snowy","形容詞","下雪的","It is snowy in winter in Japan.","日本冬天會下雪。","ow 發「歐」：snow、window、yellow 同族；snow＋y 變 snowy。"],["warm","形容詞","溫暖的","Spring is warm and nice.","春天溫暖又舒服。","ar 在 w 後面發「喔」：warm、water 開頭同族。"],["cool","形容詞","涼爽的","Fall is cool. I like fall.","秋天涼爽，我喜歡秋天。","oo 長音：cool、zoo、noodles 同族。"],["storm","名詞","暴風雨","A storm is coming. Stay at home.","暴風雨要來了，待在家裡。","or 發「喔」：storm、short、horse 同族。"]]],
+["學校",[["English","名詞","英文","We have English class on Monday.","我們星期一有英文課。","科目和語言開頭要大寫：English、Chinese、Math。"],["math","名詞","數學","Math is fun. I like numbers.","數學很好玩，我喜歡數字。","th 咬舌音：math、three、thank 同族。"],["music","名詞","音樂","We sing songs in music class.","我們在音樂課唱歌。","c 在字尾發 k：music、picnic 同族。"],["science","名詞","自然科學","In science class, we watch plants grow.","自然課我們觀察植物生長。","sc- 開頭，c 發 s：science、scissors 同族。"],["classroom","名詞","教室","Our classroom is on the second floor.","我們的教室在二樓。","class＋room 合成字：上課的房間就是教室。"],["teacher","名詞","老師","My teacher is kind and funny.","我的老師親切又有趣。","teach＋er：做某件事的人加 -er，teacher、singer、player 同族。"],["homework","名詞","功課；回家作業","I do my homework after dinner.","我晚餐後寫功課。","home＋work 合成字：在家做的「工作」就是功課。"],["library","名詞","圖書館","We read books in the library.","我們在圖書館看書。","li-bra-ry 三段唸；中間的 r 不要漏掉。"]]],
+["地點",[["park","名詞","公園","We play soccer in the park.","我們在公園踢足球。","ar 發「啊」：park、farm、card 同族。"],["market","名詞","市場","Grandma buys fish at the market.","奶奶在市場買魚。","mar-ket 兩段唸；night market 是夜市。"],["hospital","名詞","醫院","The doctor works in a hospital.","醫生在醫院工作。","hos-pi-tal 三段唸，h 要發氣音。"],["station","名詞","車站","The train station is near my home.","火車站離我家很近。","-tion 結尾發「神」：station、action 同族。"],["beach","名詞","海灘","We swim and play at the beach.","我們在海灘游泳玩耍。","ea 長音＋ch：beach、teach、peach 同族。"],["farm","名詞","農場","There are cows and pigs on the farm.","農場裡有牛和豬。","ar 族：farm、park、card 一起記。"],["zoo","名詞","動物園","We see elephants at the zoo.","我們在動物園看大象。","oo 長音：zoo、cool、noodles 同族。"],["river","名詞","河流","Fish swim in the river.","魚在河裡游泳。","ri-ver 兩段唸；v 要咬下唇。"]]],
+["交通工具",[["bus","名詞","公車","I go to school by bus.","我搭公車去學校。","by bus 是「搭公車」；bus 的 u 是短音。"],["train","名詞","火車","We take the train to Taipei.","我們搭火車去台北。","ai 長音：train、rain、wait 同族。"],["plane","名詞","飛機","The plane flies over the sea.","飛機飛過大海。","a_e 發長音「欸」：plane、cake、lake 同族。"],["boat","名詞","小船","The boat is on the lake.","小船在湖面上。","oa 發「歐」：boat、coat、road 同族。"],["ship","名詞","大船","A big ship is on the ocean.","一艘大船在海上。","sh- 開頭：ship、shop、sheep 同族；ship 比 boat 大。"],["taxi","名詞","計程車","We take a taxi to the station.","我們搭計程車去車站。","x 發「克斯」：taxi、box、fox 同族。"],["bike","名詞","腳踏車","I ride my bike in the park.","我在公園騎腳踏車。","i_e 長音：bike、tiger 的 i 同族；ride a bike 騎車。"],["truck","名詞","卡車","The truck is big and loud.","卡車又大又吵。","ck 結尾發 k：truck、duck、sick 同族。"]]],
+["動作",[["swim","動詞","游泳","I can swim in the pool.","我會在游泳池游泳。","sw- 開頭：swim、swing 同族；swimming 要雙寫 m。"],["jump","動詞","跳","The frog can jump far.","青蛙可以跳很遠。","ju-mp，u 短音；jump rope 是跳繩。"],["sing","動詞","唱歌","We sing a song together.","我們一起唱一首歌。","-ing 鼻音：sing、king、morning 同族。"],["dance","動詞","跳舞","She can dance very well.","她跳舞跳得很好。","ce 結尾發 s：dance、nice、face 同族。"],["read","動詞","讀；看（書）","I read a story before bed.","我睡前讀一個故事。","ea 長音：read、beach、teach 同族。"],["write","動詞","寫","Write your name here, please.","請在這裡寫你的名字。","wr- 的 w 不發音：write、wrong 同族；i_e 長音。"],["draw","動詞","畫畫","I draw a picture of my family.","我畫了一張我家人的圖。","aw 發「喔」：draw、strawberry 同族。"],["cook","動詞","煮；做菜","Dad cooks dinner on Sundays.","爸爸星期天煮晚餐。","oo 短音：cook、book、look 同族，和 zoo 的長音不一樣。"]]],
+["感受與身體",[["happy","形容詞","開心的","I am happy today.","我今天很開心。","雙寫 pp＋y：happy、rabbit 都有雙寫字母。"],["hungry","形容詞","肚子餓的","I am hungry. I want some noodles.","我肚子餓了，我想吃麵。","hun-gry 兩段唸；hungry 和 angry 只差開頭，別搞混。"],["tired","形容詞","累的","I am tired. I want to sleep.","我累了，我想睡覺。","i_e 長音：tired、bike、write 同族。"],["angry","形容詞","生氣的","The cat is angry. Do not touch it.","貓生氣了，不要摸牠。","an-gry 兩段唸；和 hungry 長得很像，意思不一樣。"],["sick","形容詞","生病的","He is sick today. He stays at home.","他今天生病，待在家裡。","ck 結尾：sick、duck、truck 同族。"],["tall","形容詞","高的","My brother is tall.","我哥哥很高。","-all 發「喔」：tall、ball、small 同族。"],["short","形容詞","矮的；短的","The dog has short legs.","這隻狗的腿很短。","or 族：short、storm、horse 一起記。"],["strong","形容詞","強壯的","The elephant is big and strong.","大象又大又強壯。","-ong 鼻音：strong、song、long 同族。"]]]
+])
+};
+var FLASHCARD_BY_ID={};
+["elder","younger"].forEach(function(k){
+  FLASHCARD_DECKS[k].cards.forEach(function(c){FLASHCARD_BY_ID[c.id]=c;});
+});
+function flashcardDeckFor(p){return p.grade===4?FLASHCARD_DECKS.younger:FLASHCARD_DECKS.elder;}
+function validDateStr(s){return typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s);}
+function addDaysStr(date,days){
+  return new Date(Date.parse(date+"T00:00:00Z")+days*86400000).toISOString().slice(0,10);
+}
+function normalizeFlashcards(raw,grade){
+  var deck=grade===4?FLASHCARD_DECKS.younger:FLASHCARD_DECKS.elder;
+  var inDeck={};deck.cards.forEach(function(c){inDeck[c.id]=1;});
+  var out={progress:{},session:null};
+  if(!raw||typeof raw!=="object")return out;
+  var src=(raw.progress&&typeof raw.progress==="object")?raw.progress:{};
+  Object.keys(src).forEach(function(id){
+    var r=src[id];if(!inDeck[id]||!r||typeof r!=="object")return;
+    out.progress[id]={
+      stage:Math.min(FLASHCARD_MAX_STAGE,Math.max(0,Math.floor(num(r.stage)))),
+      dueDate:validDateStr(r.dueDate)?r.dueDate:taipeiDate(),
+      seenCount:Math.max(0,Math.floor(num(r.seenCount))),
+      rememberedCount:Math.max(0,Math.floor(num(r.rememberedCount))),
+      forgottenCount:Math.max(0,Math.floor(num(r.forgottenCount))),
+      lastReviewedDate:validDateStr(r.lastReviewedDate)?r.lastReviewedDate:null};
+  });
+  var s=raw.session;
+  if(s&&typeof s==="object"&&Array.isArray(s.cardIds)){
+    var ids=uniq(s.cardIds.filter(function(id){return !!inDeck[id];})).slice(0,FLASHCARD_SESSION_SIZE);
+    if(ids.length){
+      var graded={},gsrc=(s.graded&&typeof s.graded==="object")?s.graded:{};
+      ids.forEach(function(id){
+        if(Object.prototype.hasOwnProperty.call(gsrc,id))
+          graded[id]=(gsrc[id]===1||gsrc[id]===true)?1:0;
+      });
+      out.session={
+        sessionId:typeof s.sessionId==="string"&&s.sessionId?s.sessionId:"cards-"+taipeiDate(),
+        date:validDateStr(s.date)?s.date:"",
+        cardIds:ids,graded:graded,
+        status:(s.status==="completed"||Object.keys(graded).length>=ids.length)?"completed":"active",
+        pointsAwarded:Math.max(0,Math.floor(num(s.pointsAwarded))),
+        xpAwarded:Math.max(0,Math.floor(num(s.xpAwarded)))};
+    }
+  }
+  return out;
+}
+function mergeFlashcards(local,cloud,localNewer){
+  var progress={};
+  [[local,true],[cloud,false]].forEach(function(pair){
+    var src=(pair[0]&&pair[0].progress)||{},isLocal=pair[1];
+    Object.keys(src).forEach(function(id){
+      var r=src[id];if(!r||typeof r!=="object")return;
+      var cur=progress[id];
+      if(!cur){progress[id]=JSON.parse(JSON.stringify(r));return;}
+      var rDate=r.lastReviewedDate||"",cDate=cur.lastReviewedDate||"";
+      var rSeen=num(r.seenCount),cSeen=num(cur.seenCount);
+      var rWin=rDate>cDate||(rDate===cDate&&(rSeen>cSeen||(rSeen===cSeen&&isLocal===!!localNewer)));
+      var win=rWin?r:cur;
+      progress[id]={stage:num(win.stage),dueDate:win.dueDate,
+        seenCount:Math.max(rSeen,cSeen),
+        rememberedCount:Math.max(num(r.rememberedCount),num(cur.rememberedCount)),
+        forgottenCount:Math.max(num(r.forgottenCount),num(cur.forgottenCount)),
+        lastReviewedDate:win.lastReviewedDate||null};
+    });
+  });
+  var sa=local&&local.session,sb=cloud&&cloud.session,session=null;
+  if(sa&&sb){
+    var ga=Object.keys(sa.graded||{}).length,gb=Object.keys(sb.graded||{}).length;
+    if(sa.sessionId===sb.sessionId)
+      session=sa.status==="completed"?sa:sb.status==="completed"?sb
+        :ga>gb?sa:gb>ga?sb:(localNewer?sa:sb);
+    else if(sa.status==="active"&&sb.status!=="active")session=sa;
+    else if(sb.status==="active"&&sa.status!=="active")session=sb;
+    else if(ga!==gb)session=ga>gb?sa:sb;
+    else if((sa.date||"")!==(sb.date||""))session=(sa.date||"")>(sb.date||"")?sa:sb;
+    else session=localNewer?sa:sb;
+  }else session=sa||sb||null;
+  return{progress:progress,session:session?JSON.parse(JSON.stringify(session)):null};
+}
+function flashcardStats(p){
+  var deck=flashcardDeckFor(p),today=taipeiDate();
+  var fc=p.flashcards||{progress:{},session:null};
+  var mine=deck.cards.filter(function(c){return !!fc.progress[c.id];});
+  var active=(fc.session&&fc.session.status==="active")?fc.session:null;
+  var inActive={};if(active)active.cardIds.forEach(function(id){inActive[id]=1;});
+  var due=mine.filter(function(c){
+    return fc.progress[c.id].dueDate<=today&&!inActive[c.id];});
+  var newIntroducedToday=mine.filter(function(c){
+    var r=fc.progress[c.id];
+    return r.seenCount>0&&r.lastReviewedDate===today&&r.rememberedCount+r.forgottenCount===1;
+  }).length;
+  var activeNewCount=active?active.cardIds.filter(function(id){return !fc.progress[id];}).length:0;
+  var futureDue=mine.map(function(c){return fc.progress[c.id].dueDate;})
+    .filter(function(d){return d>today;}).sort();
+  return{deck:deck,totalCards:deck.cards.length,learnedCount:mine.length,
+    masteredCount:mine.filter(function(c){return fc.progress[c.id].stage>=FLASHCARD_MASTERED_STAGE;}).length,
+    dueCount:due.length,newLimit:deck.dailyNewLimit,
+    newIntroducedToday:newIntroducedToday,
+    newAvailableToday:Math.max(0,Math.min(
+      deck.cards.length-mine.length-activeNewCount,
+      deck.dailyNewLimit-newIntroducedToday-activeNewCount)),
+    todayReviewed:mine.filter(function(c){return fc.progress[c.id].lastReviewedDate===today;}).length,
+    nextDueDate:futureDue.length?futureDue[0]:null,
+    activeSession:active?{total:active.cardIds.length,
+      gradedCount:Object.keys(active.graded).length}:null};
+}
+var cardUI={flipped:false,feedback:"",summary:null};
+function openCards(){
+  cardUI={flipped:false,feedback:"",summary:null};
+  view="cards";quiz=null;wrongRun=null;render();window.scrollTo(0,0);
+}
+function speakFlashcard(text){
+  var p=prof();
+  try{
+    var synth=window.speechSynthesis;
+    if(!synth){toast("這個瀏覽器不支援發音，唸給自己聽也可以喔");return;}
+    synth.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang="en-US";u.rate=p.grade===4?0.85:0.95;
+    var voice=synth.getVoices().filter(function(v){
+      return v.lang.toLowerCase().indexOf("en")===0;})[0];
+    if(voice)u.voice=voice;
+    synth.speak(u);
+  }catch(e){toast("發音暫時不能用，唸給自己聽也可以喔");}
+}
+function flashcardEntryHTML(p){
+  var stats=flashcardStats(p),active=stats.activeSession;
+  var todayCount=stats.dueCount+stats.newAvailableToday;
+  var badge=active?"進行中 "+active.gradedCount+"/"+active.total+" 張"
+    :todayCount>0?"今日 "+todayCount+" 張待複習":"今日完成";
+  var sub=active?"上一輪還沒翻完，繼續不用再扣體力。"
+    :todayCount>0?"到期 "+stats.dueCount+" 張＋新卡 "+stats.newAvailableToday
+      +" 張，一輪最多 "+FLASHCARD_SESSION_SIZE+" 張、體力 -"+COST.cards+"，翻卡自評記得／不記得。"
+    :"今天的卡都複習完了"+(stats.nextDueDate?"，下一批 "+stats.nextDueDate+" 到期":"")+"。";
+  return '<button type="button" class="flash-entry" data-open-cards aria-label="'
+    +esc(stats.deck.title+"："+p.name+"今日到期 "+stats.dueCount+" 張、新卡 "+stats.newAvailableToday+" 張"
+      +(active?"，有一輪進行中 "+active.gradedCount+"/"+active.total:"")+"，進入單字卡")+'">'
+    +'<span class="flash-entry-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span>'
+    +'<span class="flash-entry-main"><span class="flash-entry-title">'+esc(stats.deck.title)
+    +' <span class="flash-badge flash-badge-red">'+badge+'</span>'
+    +' <span class="flash-badge flash-badge-soft">已學 '+stats.learnedCount+"/"+stats.totalCards
+    +"・熟練 "+stats.masteredCount+'</span></span>'
+    +'<span class="flash-entry-sub">'+sub+'</span></span>'
+    +'<span class="flash-entry-go">'+(active?"繼續":"開始")+' ›</span></button>';
+}
+function bindFlashcardEntry(){
+  $all("[data-open-cards]").forEach(function(b){b.onclick=openCards;});
+}
+function startFlashcardSession(){
+  var p=prof(),deck=flashcardDeckFor(p),today=taipeiDate();
+  if(!p.flashcards)p.flashcards={progress:{},session:null};
+  var fc=p.flashcards;
+  if(fc.session&&fc.session.status==="active"){
+    cardUI={flipped:false,feedback:"繼續上一輪，不用再扣體力。",summary:null};
+    render();return;
+  }
+  var stats=flashcardStats(p);
+  var dueIds=deck.cards.filter(function(c){
+      var r=fc.progress[c.id];return r&&r.dueDate<=today;})
+    .sort(function(a,b){
+      var ra=fc.progress[a.id],rb=fc.progress[b.id];
+      return ra.dueDate<rb.dueDate?-1:ra.dueDate>rb.dueDate?1:ra.stage-rb.stage;})
+    .map(function(c){return c.id;});
+  var newIds=deck.cards.filter(function(c){return !fc.progress[c.id];})
+    .slice(0,stats.newAvailableToday).map(function(c){return c.id;});
+  var ids=dueIds.concat(newIds).slice(0,FLASHCARD_SESSION_SIZE);
+  if(!ids.length){
+    toast(stats.learnedCount>=stats.totalCards
+      ?"這包單字卡全部學過了，今天也沒有到期的卡。"
+        +(stats.nextDueDate?"下一批 "+stats.nextDueDate+" 到期，":"")+"明天再來複習吧！"
+      :"今天的單字卡都完成了：到期卡複習完了，新卡也學滿 "+stats.newLimit
+        +" 張。明天會有新的到期卡和新卡喔！");
+    render();return;
+  }
+  if(!spendStamina(p,COST.cards)){
+    toast("體力不夠，明天再來或請家長補充");render();return;
+  }
+  fc.session={sessionId:"cards-"+today+"-"+Math.random().toString(36).slice(2,10),
+    date:today,cardIds:ids,graded:{},status:"active",pointsAwarded:0,xpAwarded:0};
+  cardUI={flipped:false,summary:null,
+    feedback:"開始一輪 "+ids.length+" 張，體力 -"+COST.cards+"。先想意思，再翻卡確認！"};
+  save();render();
+}
+function gradeFlashcard(cardId,remembered){
+  var p=prof(),deck=flashcardDeckFor(p),today=taipeiDate();
+  var fc=p.flashcards,session=fc&&fc.session;
+  var card=FLASHCARD_BY_ID[cardId];
+  if(!card||deck.cards.indexOf(card)<0){toast("找不到這張單字卡");return;}
+  if(!session||session.status!=="active"){
+    toast("這一輪單字卡已經結束了，請回單字卡頁開始新的一輪。");render();return;}
+  if(session.cardIds.indexOf(cardId)<0){toast("這張卡不在這一輪裡面喔。");return;}
+  if(Object.prototype.hasOwnProperty.call(session.graded,cardId)){
+    toast("這張卡已經評過了，換下一張吧。");return;}
+  var existing=fc.progress[cardId];
+  var stage=remembered?Math.min((existing?existing.stage:0)+1,FLASHCARD_MAX_STAGE):0;
+  var intervalDays=remembered?FLASHCARD_INTERVALS[stage-1]:1;
+  var nextDueDate=addDaysStr(today,intervalDays);
+  fc.progress[cardId]={stage:stage,dueDate:nextDueDate,
+    seenCount:(existing?existing.seenCount:0)+1,
+    rememberedCount:(existing?existing.rememberedCount:0)+(remembered?1:0),
+    forgottenCount:(existing?existing.forgottenCount:0)+(remembered?0:1),
+    lastReviewedDate:today};
+  session.graded[cardId]=remembered?1:0;
+  var gradedCount=Object.keys(session.graded).length;
+  var rememberedCount=Object.keys(session.graded)
+    .filter(function(id){return session.graded[id]===1;}).length;
+  cardUI.flipped=false;
+  if(gradedCount>=session.cardIds.length){
+    var pointsAwarded=2+Math.floor(rememberedCount/3);
+    var xpAwarded=5+Math.floor(rememberedCount/2);
+    session.status="completed";
+    session.pointsAwarded=pointsAwarded;session.xpAwarded=xpAwarded;
+    p.points+=pointsAwarded;addXp(p,xpAwarded);
+    addActivity(p,"flashcards",deck.title+"一輪：記得 "+rememberedCount+"/"+session.cardIds.length,pointsAwarded);
+    cardUI.summary={profileId:S.active,rememberedCount:rememberedCount,
+      total:session.cardIds.length,pointsAwarded:pointsAwarded,xpAwarded:xpAwarded};
+    cardUI.feedback="";
+  }else{
+    cardUI.feedback=remembered
+      ?"記得！這張 "+intervalDays+" 天後（"+nextDueDate+"）再複習。"
+      :"沒關係，明天會再出現一次，多看幾次就記住了。";
+  }
+  save();render();
+}
+function flashcardStatusChip(p,card){
+  var r=p.flashcards.progress[card.id],today=taipeiDate();
+  if(!r)return{label:"未學",cls:"flash-status-unlearned"};
+  if(r.dueDate<=today)return{label:"今日到期",cls:"flash-status-due"};
+  if(r.stage>=FLASHCARD_MASTERED_STAGE)
+    return{label:"熟練・"+r.dueDate+" 複習",cls:"flash-status-mastered"};
+  return{label:"學習中・"+r.dueDate+" 複習",cls:"flash-status-learning"};
+}
+function viewCards(){
+  var p=prof(),stats=flashcardStats(p),deck=stats.deck,st=staminaOf(p);
+  var fc=p.flashcards,active=stats.activeSession;
+  var todayCount=stats.dueCount+stats.newAvailableToday;
+  var canAfford=st.lifted||st.remaining>=COST.cards;
+  var summary=(cardUI.summary&&cardUI.summary.profileId===S.active)?cardUI.summary:null;
+  var session=(!summary&&fc.session&&fc.session.status==="active")?fc.session:null;
+  var h='<div class="flash-wrap">';
+  h+='<div class="flash-head"><button type="button" class="btn ghost small" id="cards-back" aria-label="回學園首頁">‹ 首頁</button>'
+    +'<h1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>'
+    +esc(p.name)+"的"+esc(deck.title)+'</h1>'
+    +'<span class="flash-subtitle">'+esc(deck.subtitle)+'</span></div>';
+  h+='<section class="card" aria-label="單字卡進度"><div class="flash-chips">'
+    +'<span class="flash-chip flash-chip-due">今日到期 '+stats.dueCount+' 張</span>'
+    +'<span class="flash-chip flash-chip-new">今日新卡 '+stats.newAvailableToday
+    +" 張（每天最多 "+stats.newLimit+' 張）</span>'
+    +'<span class="flash-chip flash-chip-dim">已學 '+stats.learnedCount+"/"+stats.totalCards
+    +"・熟練 "+stats.masteredCount+' 張</span>'
+    +(stats.nextDueDate?'<span class="flash-chip flash-chip-next">📅 下一批 '
+      +stats.nextDueDate+' 到期</span>':"")
+    +'</div><div class="flash-bar" role="img" aria-label="已學 '+stats.learnedCount
+    +" / "+stats.totalCards+' 張"><i style="width:'
+    +(stats.totalCards?stats.learnedCount/stats.totalCards*100:0)+'%"></i></div>'
+    +'<p class="flash-how">玩法：先看單字想意思、按喇叭聽發音，再翻卡看中文、例句和'
+    +(p.grade===6?"詞根／易混淆提示":"自然拼讀提示")
+    +"，最後誠實自評。記得的卡會拉長間隔（"+FLASHCARD_INTERVALS.join("→")
+    +" 天），不記得的明天再來。一輪最多 "+FLASHCARD_SESSION_SIZE+" 張、體力 -"+COST.cards
+    +'（同複習課程），完成一輪給點數和寵物經驗。</p></section>';
+  if(summary){
+    h+='<section class="card flash-summary" aria-label="這一輪完成">'
+      +'<div class="trophy" aria-hidden="true">🏆</div><h2>這一輪完成了！</h2>'
+      +'<p style="font-weight:700;margin:4px 0">記得 '+summary.rememberedCount+"/"+summary.total+" 張"
+      +(summary.rememberedCount===summary.total?"，全部記得，太厲害了！":"，不記得的明天會再出現。")+'</p>'
+      +'<p class="flash-rewards"><span>🪙 +'+summary.pointsAwarded+' 點</span>'
+      +'<span>✨ 寵物經驗 +'+summary.xpAwarded+'</span></p>'
+      +'<div class="flash-actions">'
+      +(todayCount>0?'<button type="button" class="btn green" id="cards-start"'
+        +(canAfford?"":" disabled")+'>↻ 再來一輪（還有 '+todayCount+" 張・體力 -"+COST.cards+'）</button>':"")
+      +'<button type="button" class="btn ghost" id="cards-home">回首頁</button></div>'
+      +(todayCount>0&&!canAfford?'<p class="small" style="font-weight:700">體力只剩 '
+        +st.remaining+"，不夠再來一輪（需要 "+COST.cards+'）。明天回滿，或請家長補充。</p>':"")
+      +'</section>';
+  }else if(session){
+    var index=session.cardIds.findIndex(function(id){
+      return !Object.prototype.hasOwnProperty.call(session.graded,id);});
+    if(index<0)index=0;
+    var card=FLASHCARD_BY_ID[session.cardIds[index]];
+    var gradedCount=Object.keys(session.graded).length;
+    var rememberedSoFar=Object.keys(session.graded)
+      .filter(function(id){return session.graded[id]===1;}).length;
+    var row=fc.progress[card.id];
+    var rememberedInterval=FLASHCARD_INTERVALS[Math.min(row?row.stage:0,FLASHCARD_INTERVALS.length-1)];
+    h+='<section aria-label="翻卡複習"><div class="flash-meta"><span>第 '+(index+1)
+      +" / "+session.cardIds.length+' 張 '
+      +(row?'<span class="flash-badge" style="background:#ffe3de;color:#b83a2a">到期複習</span>'
+           :'<span class="flash-badge flash-badge-soft">新卡</span>')
+      +' <span class="flash-badge flash-badge-dim" style="background:#eef4fb;color:var(--muted)">'
+      +esc(card.theme)+'</span></span>'
+      +'<span class="small muted">已評 '+gradedCount+" 張・記得 "+rememberedSoFar+' 張</span></div>'
+      +'<div class="flash-bar green" role="img" aria-label="這一輪已評 '+gradedCount
+      +" / "+session.cardIds.length+' 張"><i style="width:'
+      +(gradedCount/session.cardIds.length*100)+'%"></i></div>'
+      +'<div class="flashcard-scene"><div class="flashcard-inner'+(cardUI.flipped?" is-flipped":"")+'">'
+      +'<div class="flashcard-face flashcard-front">'
+      +'<span class="flash-pos">'+esc(card.pos)+'</span>'
+      +'<p class="flash-word">'+esc(card.word)+'</p>'
+      +'<button type="button" class="flash-speak" data-speak="'+esc(card.word)
+      +'" aria-label="聽 '+esc(card.word)+' 的發音">🔊 聽發音</button>'
+      +'<button type="button" class="flash-flip" id="card-flip" aria-label="翻開 '
+      +esc(card.word)+' 看中文意思">↻ 想好了，翻卡看答案</button></div>'
+      +'<div class="flashcard-face flashcard-face-back">'
+      +'<div class="flash-back-head"><span class="flash-back-word">'+esc(card.word)+'</span>'
+      +'<span class="flash-back-pos">'+esc(card.pos)+'</span>'
+      +'<button type="button" class="flash-back-speak" data-speak="'+esc(card.word)
+      +'" aria-label="再聽一次 '+esc(card.word)+' 的發音">🔊 發音</button></div>'
+      +'<p class="flash-meaning">'+esc(card.meaning)+'</p>'
+      +'<div class="flash-example"><p class="flash-example-row"><span>'+esc(card.example)+'</span>'
+      +'<button type="button" class="flash-ex-speak" data-speak="'+esc(card.example)
+      +'" aria-label="聽例句發音">🔊</button></p>'
+      +'<p class="zh">'+esc(card.exampleZh)+'</p></div>'
+      +'<p class="flash-tip">✨ '+(p.grade===6?"詞根／易混淆提示：":"自然拼讀提示：")
+      +esc(card.hint)+'</p></div>'
+      +'</div></div>'
+      +(cardUI.feedback?'<p class="flash-feedback" role="status">'+esc(cardUI.feedback)+'</p>':"")
+      +(cardUI.flipped
+        ?'<div class="flash-grade">'
+          +'<button type="button" class="flash-forgot" data-grade-card="'+card.id
+          +'" data-remembered="0" aria-label="不記得 '+esc(card.word)+'，明天再複習">'
+          +'<span class="big">✕ 不記得</span><span class="sub">明天再出現一次</span></button>'
+          +'<button type="button" class="flash-remembered" data-grade-card="'+card.id
+          +'" data-remembered="1" aria-label="記得 '+esc(card.word)+"，"+rememberedInterval+' 天後再複習">'
+          +'<span class="big">✓ 記得</span><span class="sub">'+rememberedInterval+' 天後再複習</span></button></div>'
+        :'<p class="flash-hintline">先在心裡說出中文意思，再翻卡確認，記得更牢喔。</p>')
+      +'</section>';
+  }else{
+    h+='<section class="card flash-start" aria-label="開始單字卡">';
+    if(active){
+      h+='<p style="font-weight:900;margin:4px 0">有一輪進行中：已評 '+active.gradedCount
+        +"/"+active.total+' 張，繼續不用再扣體力。</p>'
+        +'<p><button type="button" class="btn blue" id="cards-start">▶ 繼續這一輪</button></p>';
+    }else if(todayCount>0){
+      h+='<p style="font-weight:900;margin:4px 0">今天可以翻 '+Math.min(todayCount,FLASHCARD_SESSION_SIZE)+' 張'
+        +(todayCount>FLASHCARD_SESSION_SIZE?"（共 "+todayCount+" 張，分幾輪）":"")
+        +"：到期 "+stats.dueCount+" 張＋新卡 "+stats.newAvailableToday+' 張。</p>'
+        +'<p class="small muted" style="font-weight:700">⚡ 體力 -'+COST.cards
+        +"（同複習課程）・目前體力 "+(st.lifted?"無限":st.remaining)+'</p>';
+      if(canAfford){
+        h+='<p><button type="button" class="btn blue" id="cards-start">▶ 開始一輪（體力 -'
+          +COST.cards+'）</button></p>';
+      }else{
+        h+='<p style="font-weight:700;color:#b83a2a">體力只剩 '+st.remaining
+          +"，不夠開始一輪（需要 "+COST.cards+'）。明天自動回滿，或請家長補充。</p>'
+          +'<p><button type="button" class="btn blue" id="cards-refill">🔑 家長補充體力</button></p>';
+      }
+    }else{
+      h+='<p style="font-weight:900;margin:4px 0">今天的單字卡都完成了！'
+        +(stats.nextDueDate?"下一批 "+stats.nextDueDate+" 到期，明天再來。"
+                           :"明天會有新的到期卡和新卡。")+'</p>';
+    }
+    h+='</section>';
+  }
+  var themes=[],themeMap={};
+  deck.cards.forEach(function(c){
+    if(!themeMap[c.theme]){themeMap[c.theme]=[];themes.push(c.theme);}
+    themeMap[c.theme].push(c);
+  });
+  h+='<section class="flash-deck" aria-label="整包單字卡"><h2>整包卡片（'
+    +stats.totalCards+" 張・已學 "+stats.learnedCount+"・熟練 "+stats.masteredCount+'）</h2>';
+  themes.forEach(function(theme){
+    var cards=themeMap[theme];
+    var learned=cards.filter(function(c){return !!fc.progress[c.id];}).length;
+    h+='<div class="card flash-theme"><h3><span class="flash-theme-name">'+esc(theme)
+      +'</span><span class="flash-theme-count">'+learned+"/"+cards.length+' 張已學</span></h3>'
+      +'<ul class="flash-list">';
+    cards.forEach(function(card){
+      var chip=flashcardStatusChip(p,card);
+      h+='<li class="flash-row"><span class="flash-row-main">'
+        +'<span class="flash-row-word">'+esc(card.word)+'</span>'
+        +'<span class="flash-row-meaning">'+esc(card.meaning)+'</span></span>'
+        +'<span class="flash-status '+chip.cls+'">'+chip.label+'</span>'
+        +'<button type="button" class="flash-row-speak" data-speak="'+esc(card.word)
+        +'" aria-label="聽 '+esc(card.word)+' 的發音">🔊</button></li>';
+    });
+    h+='</ul></div>';
+  });
+  h+='</section></div>';
+  return h;
+}
+function bindCards(){
+  var back=$("#cards-back");if(back)back.onclick=function(){go("home");};
+  var home=$("#cards-home");if(home)home.onclick=function(){go("home");};
+  var start=$("#cards-start");if(start)start.onclick=startFlashcardSession;
+  var refill=$("#cards-refill");if(refill)refill.onclick=function(){go("parent");};
+  var flip=$("#card-flip");
+  if(flip)flip.onclick=function(){cardUI.flipped=true;render();};
+  $all("[data-speak]").forEach(function(b){
+    b.onclick=function(){speakFlashcard(b.getAttribute("data-speak"));};});
+  $all("[data-grade-card]").forEach(function(b){
+    b.onclick=function(){
+      gradeFlashcard(b.getAttribute("data-grade-card"),b.getAttribute("data-remembered")==="1");};});
+}
+
 function viewHome(){
   var p=prof(),st=staminaOf(p);
   var decor=p.equipped.filter(function(id){var it=shopItem(id);return it&&it.kind==="decor"&&it.group!=="study";});
@@ -4888,6 +5424,7 @@ function viewHome(){
   h+='<span class="ae-go" style="background:'+gift.theme.color+'">去領獎 ›</span></button>';
   h+=newGuideSectionHTML(p);
   h+=studyPanelHTML(p);
+  h+=flashcardEntryHTML(p);
   h+='<div class="grid2"><div>'+petCardHTML(p)+foodBackpackHTML(p)+'</div><div>';
   h+='<div class="card"><h2 class="sec">'+esc(p.name)+"，今天想學什麼？</h2>";
   h+='<div class="kv"><span>自己的課程進度（'+gradeName(p.grade)+'）</span><b>'+done+" / "+own.length+" 堂</b></div>";
@@ -4906,7 +5443,7 @@ function viewHome(){
     h+='<span style="flex-shrink:0;background:#1e7a38;color:#fff;border-radius:999px;padding:8px 14px;font-weight:900">開始 ›</span></button></p>';
   }
   h+='<p><button type="button" class="btn blue" id="go-buffer">🌱 '+(p.grade<5?"先挑戰小五先修課程":"複習小五先修課程")+"</button></p>";
-  h+='<p class="small muted">體力每天回滿 100 點：上自己的課 -'+COST.own+'、跨年級挑戰 -'+COST.cross+'、複習 -'+COST.review+'、錯題檢討 -'+COST.wrong+'，一天最多約 10 堂子概念課。每科每週新課上限 '+WEEKLY_SUBJECT_NEW_LIMIT+' 堂（複習與錯題不計），配合 20 週每週 29 堂、每天約 5～6 堂節奏。體力用完寵物休息，家長可用 PIN 補充或解除本週上限。</p>'
+  h+='<p class="small muted">體力每天回滿 100 點：上自己的課 -'+COST.own+'、跨年級挑戰 -'+COST.cross+'、複習 -'+COST.review+'、錯題檢討 -'+COST.wrong+'、英文單字卡一輪 -'+COST.cards+'，一天最多約 10 堂子概念課。每科每週新課上限 '+WEEKLY_SUBJECT_NEW_LIMIT+' 堂（複習與錯題不計），配合 20 週每週 29 堂、每天約 5～6 堂節奏。體力用完寵物休息，家長可用 PIN 補充或解除本週上限。</p>'
     +'<p class="small muted">飽足看得見：寵物卡與食物背包都有飽足條＋數字（滿格 100，新寵物起始 70 有點餓，餵一次基本飼料 +20 到 90 接近滿格）。平日 07:00–16:00 上學中不下降，寵物休息不餓；放學後 16:00–22:00 每小時 -8，肚子開始餓；假日白天共 -50；夜間 22:00–07:00 睡覺只慢慢下降共 -10，不會自動全滿，早上醒來比前晚少約 10，記得早上餵一次，前晚沒餵早上會明顯餓。完成課程出戰寵物再 -1，只有出戰寵物會下降，收藏寵物休息凍結不下降（餵牠照樣增加，換上場才開始下降）。免費基本飼料每天基本 2 份、打卡再 +2 份，每日共 4 份上限，無餵食冷卻、可一次餵完不用等待。飽足時活潑跑跳愛心，有點餓會看食物流口水、肚子咕嚕叫，很餓趴下沒精神慢動作；選食物餵牠，基本飼料 +20、商店食物 +40～60、蛋糕全滿，餵完滿足打嗝恢復活潑。太餓不扣點數經驗、不擋學習、不降級。</p></div>';
   var other=S.profiles[S.active==="elder"?"younger":"elder"];
   h+='<div class="card"><h2 class="sec">兄弟排行榜</h2><table><tr><th>名字</th><th>年級</th><th>寵物等級</th><th>點數</th><th>完成課程</th></tr>';
@@ -4946,7 +5483,7 @@ function gatePickerModal(){
   });
 }
 function bindHome(){
-  bindPet();bindHeroPet();bindStudyPanel();bindFoodBackpack(document);
+  bindPet();bindHeroPet();bindStudyPanel();bindFoodBackpack(document);bindFlashcardEntry();
   $all("[data-open-lesson]").forEach(function(b){b.onclick=function(){openLesson(b.getAttribute("data-open-lesson"));};});
   var feedBtn=$("[data-hero-feed]"),patBtn=$("[data-hero-pat]");
   if(feedBtn)feedBtn.onclick=function(){
@@ -5019,7 +5556,14 @@ function viewCourses(){
       :"🔁 複習課程（"+gradeName(g)+"）";
     h+='<button type="button" data-grade="'+g+'" class="'+(courseFilter.grade===g?"on":"")+'">'+label+"</button>";
   });
-  h+='<input type="text" id="course-q" placeholder="搜尋課程，例如：TJ7、TJ8、MJ11、英文、分數" value="'+esc(courseFilter.q)+'" aria-label="搜尋課程"></div>';
+  h+='<input type="text" id="course-q" placeholder="搜尋課程，例如：單字卡、TJ7、TJ8、MJ11、英文、分數" value="'+esc(courseFilter.q)+'" aria-label="搜尋課程"></div>';
+  var cardSearchTerms=["單字卡","英文單字","單字","flashcard","國一先修單字","間隔重複"];
+  var cardTerms=courseFilter.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  var showCardEntry=cardTerms.length
+    ?cardTerms.some(function(term){return cardSearchTerms.some(function(k){
+        return k.indexOf(term)>=0||term.indexOf(k)>=0;});})
+    :(courseFilter.subject==="english"&&courseFilter.grade===p.grade);
+  if(showCardEntry)h+=flashcardEntryHTML(p);
   if(courseFilter.grade===5){
     h+='<div class="card" style="padding:12px 18px"><b>🌱 小五先修課程（國語、數學、自然、社會每科 5 單元拆 50 堂子概念課，共 200 堂，概念銜接、不綁版本；英文依佳音進度，弟弟先 TJ7 複習、再完整 TJ8，哥哥 MJ11 之後）</b><span class="muted">：小五教材版本選定後再對應單元。'+(p.grade<5?"先挑戰小五（體力 -"+COST.cross+"、完成點數 8＋2／答對），熟了再挑戰小六。":"複習小五先修打底（體力 -"+COST.review+"，點數比照複習 2＋1／答對）。")+"</span></div>";
   }
@@ -5041,7 +5585,7 @@ function viewCourses(){
     if(courseFilter.track!=="all"&&l.track!==courseFilter.track)return false;
     return true;
   });
-  if(!list.length)h+='<div class="card">找不到符合的課程，換個關鍵字試試。</div>';
+  if(!list.length)h+='<div class="card">'+(showCardEntry?"單字卡在上面，點進去就可以翻卡複習。":"找不到符合的課程，換個關鍵字試試。")+'</div>';
   else h+='<p class="small muted">符合 '+list.length+' 堂'+(list.length>courseLimit?"，先顯示前 "+courseLimit+" 堂":"")+'。</p>';
   h+='<div class="grid">';
   list.slice(0,courseLimit).forEach(function(l){
@@ -5081,6 +5625,7 @@ function weeklyPlanHTML(p){
     +rows+"</div>";
 }
 function bindCourses(){
+  bindFlashcardEntry();
   $all("[data-grade]").forEach(function(b){b.onclick=function(){courseFilter.grade=+b.getAttribute("data-grade");courseFilter.track="all";courseLimit=60;render();};});
   $all("[data-subj]").forEach(function(b){b.onclick=function(){courseFilter.subject=b.getAttribute("data-subj");courseLimit=60;render();};});
   $all("[data-track]").forEach(function(b){b.onclick=function(){courseFilter.track=b.getAttribute("data-track");courseLimit=60;render();};});
@@ -5633,7 +6178,8 @@ function viewParent(){
   }
   var h='<h2 class="sec">🔐 家長專區 <button type="button" class="btn ghost small" id="parent-lock">鎖定</button></h2>';
   h+='<p class="small muted" style="margin-top:0;line-height:1.8">快樂學習學院 '+APP_VERSION_LABEL+"・"+APP_VERSION_DATE
-    +' 更新：v17 弟弟英文新增「英文・TJ7複習」6 單元共 60 堂排在完整 TJ8 80 堂之前（首頁英文下一課先推 TJ7），課程共 1360 堂子概念課（136 個單元每單元拆 10 堂；弟弟小四 580 堂全康軒、英文先 TJ7 複習再完整佳音 Tales of Joy 8（TJ8）；小五先修 200 堂概念銜接不綁版本；哥哥小六 580 堂含國一先修 70 堂，數學南一、國語康軒、自然社會翰林、英文佳音 MJ11 之後）；本次只是新增課程，不重置任何進度（不重演 v15 重置）。v16 拿掉免費基本飼料餵食冷卻（每日基本 2 份＋打卡 2 份、共 4 份上限不變，可連續餵完）。每堂先學講解四步各有小問題、答對才能繼續，再做 3 題測驗附解析；舊進度自動展開到 10 堂子課，點數／經驗／寵物／商店／打卡／PIN 全部保留。體力每日 100（自己課 10、跨年級 12、複習 5、錯題檢討 3），每科每週新課上限 10 堂（複習與錯題不計，家長可解除本週上限）；完成點數自己課 4＋2／答對、跨年級 8＋2、複習 2＋1。錯題檢討四步驟（看解析→重考原題→同概念題→結果，-3 體力只扣一次、原題答對 +2 點）。只有出戰寵物飽足下降，收藏寵物休息凍結；免費基本飼料每天基本 2 份＋打卡 2 份、每日共 4 份上限、無餵食冷卻，每日打卡 +2 點。連續學習終點固定 25 天／累計 50 堂頒發每月城門。已領體力藥水紀錄已修正為減半後金額。學園音效「遊戲電子」預設啟用。</p>';
+    +' 更新：v18 新增英文單字卡（哥哥國一先修 72 張、每天新卡最多 10 張；弟弟 TJ7 複習／TJ8 程度 64 張、每天新卡最多 8 張，兩人進度與排程各自獨立；翻卡自評、間隔重複 1→3→7→14→30 天，一輪最多 10 張、體力 -5，錯題本單字不自動收集），課程共 1360 堂內容與順序不變，舊存檔自動補齊單字卡空進度，不重置任何進度、不重演 v15 重置。v17 弟弟英文新增「英文・TJ7複習」6 單元共 60 堂排在完整 TJ8 80 堂之前（首頁英文下一課先推 TJ7），課程共 1360 堂子概念課（136 個單元每單元拆 10 堂；弟弟小四 580 堂全康軒、英文先 TJ7 複習再完整佳音 Tales of Joy 8（TJ8）；小五先修 200 堂概念銜接不綁版本；哥哥小六 580 堂含國一先修 70 堂，數學南一、國語康軒、自然社會翰林、英文佳音 MJ11 之後）；本次只是新增課程，不重置任何進度（不重演 v15 重置）。v16 拿掉免費基本飼料餵食冷卻（每日基本 2 份＋打卡 2 份、共 4 份上限不變，可連續餵完）。每堂先學講解四步各有小問題、答對才能繼續，再做 3 題測驗附解析；舊進度自動展開到 10 堂子課，點數／經驗／寵物／商店／打卡／PIN 全部保留。體力每日 100（自己課 10、跨年級 12、複習 5、錯題檢討 3、英文單字卡一輪 5），每科每週新課上限 10 堂（複習與錯題不計，家長可解除本週上限）；完成點數自己課 4＋2／答對、跨年級 8＋2、複習 2＋1。錯題檢討四步驟（看解析→重考原題→同概念題→結果，-3 體力只扣一次、原題答對 +2 點）。只有出戰寵物飽足下降，收藏寵物休息凍結；免費基本飼料每天基本 2 份＋打卡 2 份、每日共 4 份上限、無餵食冷卻，每日打卡 +2 點。連續學習終點固定 25 天／累計 50 堂頒發每月城門。已領體力藥水紀錄已修正為減半後金額。學園音效「遊戲電子」預設啟用。</p>';
+  h+='<p class="small muted" style="line-height:1.8">英文單字卡（2026-12-25 新增，借 kids-learning-cards 與 Anki 間隔重複概念，內容全部自寫）：哥哥國一先修 72 張（MJ11 之後，詞根字首字尾＋易混淆提示，每天新卡最多 10 張）、弟弟 TJ7 複習／TJ8 程度 64 張（自然拼讀同音族提示，每天新卡最多 8 張），兩人卡包、進度、到期排程完全分開。翻卡自評記得／不記得，記得間隔 1→3→7→14→30 天拉長、不記得隔天重來；一輪最多 10 張（到期卡先、新卡後），體力 -5 同複習課程，完成一輪點數 2＋記得張數/3（全記得 5 點）、寵物經驗 5＋記得張數/2（全記得 10），與複習課程同量級，不改變點數／經驗平衡；單字卡不計入連續學習的每日 2 堂。英文錯題多為文法填空、不是單字，所以不自動收進卡包，先用固定卡包。首頁與課程搜尋「單字卡」都找得到入口並顯示今日到期張數。</p>';
   h+='<div class="card"><h3 style="margin-top:0">💰 經濟量化說明（家長參考）</h3>'
     +'<p class="small muted" style="line-height:1.8">商店全部商品總價約 '+SHOP.reduce(function(n,it){return n+it.price;},0)
     +' 點。照 20 週規劃上完自己的課程，弟弟、哥哥各約可得 6800 點（課程＋成就＋登入禮包＋連續學習估計），夠買大部分裝飾與食物。寵物經驗門檻 Lv.10 共 6885，照規劃約 13 週滿級。免費體力藥水每月約 +100 體力（登入禮包＋連續學習）。</p></div>';
@@ -5686,7 +6232,7 @@ function viewParent(){
     h+='<div class="kv"><span>錯題本</span><b>'+Object.keys(p.wrong).length+" 題</b></div>";
     h+='<div class="kv"><span>連續打卡 / 累計打卡</span><b>'+p.streak+" 天 / "+p.totalCheckins+" 次</b></div>";
     h+='<div class="kv"><span>今日體力</span><b>'+(st.lifted?"已解除限制":st.remaining+" / "+STAMINA_MAX+"（已用 "+st.used+(st.bonus?"，家長補充 "+st.bonus:"")+"）")+"</b></div>";
-    h+='<div class="kv"><span>體力消耗</span><b>自己課 '+COST.own+'・跨年級 '+COST.cross+'・複習 '+COST.review+'・錯題檢討 '+COST.wrong+'</b></div>';
+    h+='<div class="kv"><span>體力消耗</span><b>自己課 '+COST.own+'・跨年級 '+COST.cross+'・複習 '+COST.review+'・錯題檢討 '+COST.wrong+'・單字卡一輪 '+COST.cards+'</b></div>';
     var capInfo=weeklyCapInfo(p);
     h+='<div class="kv"><span>本週新課（每科上限 '+capInfo.limit+' 堂）</span><b>'
       +SUBJECTS.map(function(s){return s.name+" "+capInfo.counts[s.id]+"/"+capInfo.limit;}).join("・")
@@ -5709,7 +6255,7 @@ function viewParent(){
     h+='<button type="button" class="btn blue small" data-stamina="'+id+':full">補滿</button>';
     h+='<button type="button" class="btn ghost small" data-stamina="'+id+':lift">今日解除限制</button></div>';
     h+='<label class="f">改名字</label><div class="pinrow"><input type="text" id="rename-'+id+'" maxlength="12" value="'+esc(p.name)+'"><button type="button" class="btn ghost small" data-rename="'+id+'">儲存名字</button></div>';
-    h+='<p style="margin:16px 0 4px"><button type="button" class="btn ghost small" data-reset="'+id+'" style="color:var(--red)">重置'+esc(p.name)+'的進度</button> <span class="small muted">點數、課程、錯題本（含檢討進度）、寵物收藏（含飽足）、食物背包、新版講解紀錄、每週新課紀錄、商店物品、成就、禮包、圖鑑獎勵、打卡、體力全部清回零。</span></p>';
+    h+='<p style="margin:16px 0 4px"><button type="button" class="btn ghost small" data-reset="'+id+'" style="color:var(--red)">重置'+esc(p.name)+'的進度</button> <span class="small muted">點數、課程、錯題本（含檢討進度）、英文單字卡進度與排程、寵物收藏（含飽足）、食物背包、新版講解紀錄、每週新課紀錄、商店物品、成就、禮包、圖鑑獎勵、打卡、體力全部清回零。</span></p>';
     if(p.activity.length){
       h+='<h4>最近活動</h4><table><tr><th>時間</th><th>內容</th><th>點數</th></tr>';
       p.activity.slice(0,12).forEach(function(a){h+="<tr><td>"+new Date(a.t).toLocaleString("zh-TW",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})+"</td><td>"+esc(a.label)+"</td><td>"+(a.points>0?"+"+a.points:a.points)+"</td></tr>";});
@@ -5949,6 +6495,9 @@ function mergeProfile(local,cloud,localNewer,defaultName,grade,keepLocalCourse,k
   });
   acts.sort(function(x,y){return (y.t||0)-(x.t||0);});
   m.activity=acts.slice(0,120);
+  /* v18 單字卡：逐卡合併本機／雲端排程（取較新的一邊、計數取高），
+     進行中的一輪保留可免費繼續，合併不洗掉任一邊的單字卡進度。 */
+  m.flashcards=mergeFlashcards(a.flashcards,b.flashcards,localNewer);
   return normalizeProfile(m,defaultName,grade);
 }
 function mergeStates(local,cloud){
@@ -6142,7 +6691,7 @@ function cleanIndexHTML(){
 }
 function rootManifest(){return JSON.stringify({
   name:"快樂學習學院",short_name:"快樂學習學院",
-  description:"兩兄弟共用的學習學園：國語、數學、英語、自然、社會五間學院，136 個單元每單元拆 10 堂子概念課，共 "+LESSONS.length+" 堂（小四 580 堂全康軒＋英文先 TJ7 複習再完整佳音 TJ8、小五先修 200 堂概念銜接不綁版本、小六 580 堂含國一先修 70 堂，數學南一／國語康軒／自然社會翰林／英文佳音 MJ11 之後），先學講解小問題答對才能繼續、3 題測驗附解析、體力制（自己課 10、跨年級 12、複習 5、錯題檢討 3）與每科每週新課上限 10 堂、錯題檢討四步驟、只有出戰寵物飽足下降、連續學習 25 天大獎與 12 國每月限定城門、寵物收藏與進化圖鑑、成就、每月登入禮包、季節節日商店、家長專區與學園音效。免費基本飼料每日基本 2 份＋打卡 2 份、共 4 份上限，無餵食冷卻。v17 新增弟弟英文 TJ7 複習 60 堂排在 TJ8 之前，不重置進度；v16 不重置進度；v15 第一次開啟一次性重置課程進度（點數、寵物、成就、圖鑑、打卡、商店保留）。",
+  description:"兩兄弟共用的學習學園：國語、數學、英語、自然、社會五間學院，136 個單元每單元拆 10 堂子概念課，共 "+LESSONS.length+" 堂（小四 580 堂全康軒＋英文先 TJ7 複習再完整佳音 TJ8、小五先修 200 堂概念銜接不綁版本、小六 580 堂含國一先修 70 堂，數學南一／國語康軒／自然社會翰林／英文佳音 MJ11 之後），先學講解小問題答對才能繼續、3 題測驗附解析、體力制（自己課 10、跨年級 12、複習 5、錯題檢討 3、英文單字卡一輪 5）與每科每週新課上限 10 堂、錯題檢討四步驟、英文單字卡間隔重複（哥哥國一先修 72 張、弟弟 TJ7／TJ8 程度 64 張）、只有出戰寵物飽足下降、連續學習 25 天大獎與 12 國每月限定城門、寵物收藏與進化圖鑑、成就、每月登入禮包、季節節日商店、家長專區與學園音效。免費基本飼料每日基本 2 份＋打卡 2 份、共 4 份上限，無餵食冷卻。v18 新增英文單字卡（哥哥 72 張、弟弟 64 張，間隔重複 1→3→7→14→30 天，一輪最多 10 張、體力 -5），不重置進度；v17 新增弟弟英文 TJ7 複習 60 堂排在 TJ8 之前，不重置進度；v16 不重置進度；v15 第一次開啟一次性重置課程進度（點數、寵物、成就、圖鑑、打卡、商店保留）。",
   lang:"zh-Hant",start_url:".",scope:".",display:"standalone",orientation:"any",
   background_color:"#eaf7ff",theme_color:"#ff8a3d",
   icons:[{src:"icon-192.png",sizes:"192x192",type:"image/png",purpose:"any"},
@@ -6176,7 +6725,7 @@ function swCode(){return [
 function readmeText(){return [
 "# 快樂學習學院","","兩兄弟共用的學習學園 PWA：小六哥哥 + 小四弟弟，各自檔案與進度。",
 "國語、數學、英語、自然、社會五間學院，課程拆細版 136 個單元每單元拆 10 堂子概念課：弟弟小四 580 堂（全康軒、英文先 TJ7 複習 60 堂再完整佳音 Tales of Joy 8（TJ8）80 堂）＋小五先修 200 堂（概念銜接、不綁版本）＋哥哥小六 580 堂（含國一先修 70 堂；數學南一、國語康軒、自然社會翰林、英文佳音 MJ11 之後），",
-"共 "+LESSONS.length+" 堂課、"+LESSONS.reduce(function(n,l){return n+l.quiz.length;},0)+" 題測驗；弟弟先挑戰小五先修打底再上小六，哥哥複習小五先修鞏固基礎。每堂子概念課先學講解（學習目標→重點講解→範例示範→常見錯誤，四步各有小問題、答對才能繼續）再做 3 題測驗含情境應用／推理題，答題顯示解析。弟弟英文先上「英文・TJ7複習」6 個單元共 60 堂（want/wants、可數/不可數、量詞、星期、方位、雙母音與圓唇音），再接完整佳音 Tales of Joy 8（TJ8）8 個單元共 80 堂（Which A or B 與 want、交通工具、月份與季節、天氣、序數、科目與三餐食物、複數名詞與 There is/are、There is/are + V-ing 與捲舌音），不是 TJ8 之後的程度；首頁英文下一課先推 TJ7、完成後接 TJ8；哥哥英文為佳音 MJ11 之後。v15 一次性課程進度重置：第一次開啟 v15 時，一次性清除全部孩子檔案的課程完成紀錄、先學完成紀錄、錯題本與本週新課計數（課程由 130 堂細分 1300 堂，舊進度不換算，重上給新課全額點數）；點數、經驗、寵物、成就已領紀錄、圖鑑、打卡、商店物品、體力／飽足／飼料全部保留不扣。重置有一次性標記，本機與雲端（Firestore）都只重置一次，舊雲端進度不會把已清除的課程紀錄還原回來。體力制（每日 100 點，自己課 10、跨年級 12、複習 5、錯題檢討 3，一天最多約 10 堂；每科每週新課上限 10 堂，複習與錯題不計，家長 PIN 可解除本週上限；20 週每週 29 堂節奏）、完成點數（自己課 4＋2／答對、跨年級 8＋2、複習 2＋1，重上只給分數進步 +2）、",
+"共 "+LESSONS.length+" 堂課、"+LESSONS.reduce(function(n,l){return n+l.quiz.length;},0)+" 題測驗；弟弟先挑戰小五先修打底再上小六，哥哥複習小五先修鞏固基礎。每堂子概念課先學講解（學習目標→重點講解→範例示範→常見錯誤，四步各有小問題、答對才能繼續）再做 3 題測驗含情境應用／推理題，答題顯示解析。弟弟英文先上「英文・TJ7複習」6 個單元共 60 堂（want/wants、可數/不可數、量詞、星期、方位、雙母音與圓唇音），再接完整佳音 Tales of Joy 8（TJ8）8 個單元共 80 堂（Which A or B 與 want、交通工具、月份與季節、天氣、序數、科目與三餐食物、複數名詞與 There is/are、There is/are + V-ing 與捲舌音），不是 TJ8 之後的程度；首頁英文下一課先推 TJ7、完成後接 TJ8；哥哥英文為佳音 MJ11 之後。v15 一次性課程進度重置：第一次開啟 v15 時，一次性清除全部孩子檔案的課程完成紀錄、先學完成紀錄、錯題本與本週新課計數（課程由 130 堂細分 1300 堂，舊進度不換算，重上給新課全額點數）；點數、經驗、寵物、成就已領紀錄、圖鑑、打卡、商店物品、體力／飽足／飼料全部保留不扣。重置有一次性標記，本機與雲端（Firestore）都只重置一次，舊雲端進度不會把已清除的課程紀錄還原回來。體力制（每日 100 點，自己課 10、跨年級 12、複習 5、錯題檢討 3、英文單字卡一輪 5，一天最多約 10 堂；每科每週新課上限 10 堂，複習與錯題不計，家長 PIN 可解除本週上限；20 週每週 29 堂節奏）、完成點數（自己課 4＋2／答對、跨年級 8＋2、複習 2＋1，重上只給分數進步 +2）、",
 "貓／狗／恐龍寵物收藏制（各一隻、舊寵物留著、切換免費）與 10 級進化（Lv.3/6/9/10 需進化寶石，",
 "經驗門檻 Lv.10 共 6885、照 20 週規劃約 13 週滿級，複習給完整寵物經驗但不重複給點數，",
 "既有寵物等級不降級）、進化圖鑑與解鎖獎勵（Lv.10 剪影保密，",
@@ -6191,6 +6740,7 @@ function readmeText(){return [
 "點數／課程／錯題／打卡／PIN／商店全部保留。","",
 "## 使用方式","","直接開 GitHub Pages 連結即可使用；手機瀏覽器可「加入主畫面」安裝成 App，離線也能上課。",
 "家長 PIN 預設為 000000（六個 0），首次使用請家長盡快到家長專區改掉，並可改孩子名字。",
+"v18 起新增英文單字卡：哥哥國一先修 72 張（每天新卡最多 10 張）、弟弟 TJ7 複習／TJ8 程度 64 張（每天新卡最多 8 張），兩人進度與排程各自獨立；翻卡自評記得／不記得，間隔重複 1→3→7→14→30 天，一輪最多 10 張、體力 -5，錯題本單字不自動收集。課程共 1360 堂內容與順序不變，開啟新版不重置任何進度、不重演 v15 重置，舊存檔自動補齊單字卡空進度。",
 "v17 起弟弟英文新增 TJ7 複習 60 堂排在完整 TJ8 之前（課程共 1360 堂），開啟新版不重置任何進度、不重演 v15 重置，TJ7 以新課程計。",
 "v16 起免費基本飼料無餵食冷卻（每日基本 2 份＋打卡 2 份、共 4 份上限不變），開啟新版不重置任何進度，舊存檔的冷卻時間欄位會被清除、不再阻擋餵食。",
 "v15 起第一次開啟會一次性重置課程進度（課程完成／先學完成／錯題本／本週新課計數清除，點數、經驗、寵物、成就已領、圖鑑、打卡、商店保留），之後不會再重複清除。",
@@ -6210,7 +6760,7 @@ function readmeText(){return [
 "若要換成自己的 Firebase 專案：到 console.firebase.google.com 建專案、啟用 Google 登入與 Firestore，",
 "把 Web 應用程式的 firebaseConfig 換進 `FIREBASE_CONFIG`，並在 Authentication 已授權網域加入你的 GitHub Pages 網域。","",
 "Web 版 apiKey 是公開識別碼、不是密碼；不要把服務帳戶私鑰放進倉庫。","",
-"## 版本管理","","目前版本 "+APP_VERSION_LABEL+"（"+APP_VERSION_DATE+" 更新，共 "+LESSONS.length+" 堂課）。v17：弟弟英文新增「英文・TJ7複習」6 單元共 60 堂（每單元拆 10 堂子概念課、先學講解含小問題、3 題測驗附解析）排在完整 TJ8 80 堂之前，首頁英文下一課先推 TJ7；課程總數 1360 堂（136 單元；小四 580／小五先修 200／小六 580），20 週規劃弟弟每週 29 堂（英文每週 7 堂）。只是新增課程：既有進度、點數、寵物、錯題、成就、打卡、商店與家長 PIN 全部保留，不觸發也不重演 v15 一次性課程進度重置，TJ7 以新課程計、每科每週新課上限照舊。v16：唯一規則差異是拿掉免費基本飼料餵食冷卻，保留每日基本 2 份＋打卡 2 份、共 4 份上限，基本飼料 +20、當日不用完隔天歸零、不進背包，可連續餵完不用等待；商店／禮包食物與其他餵食規則不變。舊存檔若有冷卻時間欄位，開啟新版後會清除且不再阻擋餵食；不重置任何進度，課程與其他規則維持 v15（1300 堂、弟弟完整 TJ8 80 堂、v15 一次性課程進度重置遷移標記與防重複／雲端不還原邏輯保留）。v15：弟弟英文確認為完整佳音 TJ8 8 個單元共 80 堂（取代 TJ8 之後程度，更正先前說明誤寫已含完整 TJ8 的敘述；哥哥英文 MJ11 之後不變），課程總數維持 130 單元拆 1300 堂（小四 520／小五先修 200／小六 580 含國一先修 70）。全部使用者一次性重置課程進度：第一次開啟 v15 時清除全部孩子檔案的課程完成紀錄、先學完成紀錄、錯題本與本週新課計數，點數、經驗、寵物、成就已領紀錄、圖鑑、打卡、商店物品、體力／飽足／飼料保留，重上給新課全額點數；重置標記存本機並同步 Firestore，只執行一次、舊雲端進度不還原已清除紀錄。v14 課程拆細版 1300 堂子概念課（先學小問題、每科每週新課上限 10 堂與 20 週規劃、錯題檢討四步驟、只有出戰寵物飽足下降、基本飼料基本 2 份＋打卡 2 份、每日打卡 +2 點、連續學習終點固定 25 天／50 堂、已領體力藥水紀錄修正為減半後金額）。v13 課程擴充版 130 堂（小四 52／小五先修 20／小六 58 含國一先修 7，依實際教材版本每單元 1 堂、教材版本標示照手機版，舊課程合併進新單元進度保留），體力藥水獎勵減半。v12 新增學園音效「遊戲電子」（復古電玩方波，WebAudio 合成不需音檔）：答對、答錯、升級、領獎、點寵物、打卡、進化 7 個事件預設啟用，可調音量與靜音，設定只存裝置本機；既有進度不變。v11 新增寵物飽足與食物背包、每日打卡改 +5 點＋基本飼料 ×2、登入禮包／成就／連續學習／圖鑑獎勵附食物禮包、體力消耗減半（自己課 10、跨年級 12、複習 5、錯題 3）、每堂課先學頁與新版講解重上獎勵；小五緩衝英文 5 堂移除（目錄 76 堂、小五緩衝 20 堂），只刪該 5 堂進度、已賺點數與經驗保留。舊版進度自動遷移不歸零。每次改版：覆蓋檔案 → Commit（寫清楚改了什麼）→ 重要版本打 Tag（例如 v1.0.0）。",
+"## 版本管理","","目前版本 "+APP_VERSION_LABEL+"（"+APP_VERSION_DATE+" 更新，共 "+LESSONS.length+" 堂課）。v18：新增英文單字卡，哥哥國一先修牌組 72 張（MJ11 之後，詞根字首字尾＋易混淆提示，每天新卡最多 10 張）、弟弟英文單字卡 64 張（TJ7 複習／TJ8 程度，自然拼讀同音族提示，每天新卡最多 8 張），兩人卡包、進度與到期排程各自獨立，首頁與課程搜尋「單字卡」／英文學院都有入口並顯示今日到期張數。翻卡自評記得／不記得，間隔重複 1→3→7→14→30 天、不記得隔天重來；一輪最多 10 張（到期卡先、新卡後）、體力 -5 同複習課程，未翻完可免費繼續，完成一輪點數 2＋記得張數/3、寵物經驗 5＋記得張數/2；錯題本單字不自動收集。既有 1360 堂課程（小四 580／小五先修 200／小六 580，含弟弟 TJ7 複習 60 堂排在完整 TJ8 80 堂之前）內容與順序不變；單字卡進度為新增欄位，舊存檔開啟自動補齊空進度，Firebase 登入合併逐卡保留本機／雲端排程，不重置任何既有進度、不重演 v15 一次性課程進度重置。v17：弟弟英文新增「英文・TJ7複習」6 單元共 60 堂（每單元拆 10 堂子概念課、先學講解含小問題、3 題測驗附解析）排在完整 TJ8 80 堂之前，首頁英文下一課先推 TJ7；課程總數 1360 堂（136 單元；小四 580／小五先修 200／小六 580），20 週規劃弟弟每週 29 堂（英文每週 7 堂）。只是新增課程：既有進度、點數、寵物、錯題、成就、打卡、商店與家長 PIN 全部保留，不觸發也不重演 v15 一次性課程進度重置，TJ7 以新課程計、每科每週新課上限照舊。v16：唯一規則差異是拿掉免費基本飼料餵食冷卻，保留每日基本 2 份＋打卡 2 份、共 4 份上限，基本飼料 +20、當日不用完隔天歸零、不進背包，可連續餵完不用等待；商店／禮包食物與其他餵食規則不變。舊存檔若有冷卻時間欄位，開啟新版後會清除且不再阻擋餵食；不重置任何進度，課程與其他規則維持 v15（1300 堂、弟弟完整 TJ8 80 堂、v15 一次性課程進度重置遷移標記與防重複／雲端不還原邏輯保留）。v15：弟弟英文確認為完整佳音 TJ8 8 個單元共 80 堂（取代 TJ8 之後程度，更正先前說明誤寫已含完整 TJ8 的敘述；哥哥英文 MJ11 之後不變），課程總數維持 130 單元拆 1300 堂（小四 520／小五先修 200／小六 580 含國一先修 70）。全部使用者一次性重置課程進度：第一次開啟 v15 時清除全部孩子檔案的課程完成紀錄、先學完成紀錄、錯題本與本週新課計數，點數、經驗、寵物、成就已領紀錄、圖鑑、打卡、商店物品、體力／飽足／飼料保留，重上給新課全額點數；重置標記存本機並同步 Firestore，只執行一次、舊雲端進度不還原已清除紀錄。v14 課程拆細版 1300 堂子概念課（先學小問題、每科每週新課上限 10 堂與 20 週規劃、錯題檢討四步驟、只有出戰寵物飽足下降、基本飼料基本 2 份＋打卡 2 份、每日打卡 +2 點、連續學習終點固定 25 天／50 堂、已領體力藥水紀錄修正為減半後金額）。v13 課程擴充版 130 堂（小四 52／小五先修 20／小六 58 含國一先修 7，依實際教材版本每單元 1 堂、教材版本標示照手機版，舊課程合併進新單元進度保留），體力藥水獎勵減半。v12 新增學園音效「遊戲電子」（復古電玩方波，WebAudio 合成不需音檔）：答對、答錯、升級、領獎、點寵物、打卡、進化 7 個事件預設啟用，可調音量與靜音，設定只存裝置本機；既有進度不變。v11 新增寵物飽足與食物背包、每日打卡改 +5 點＋基本飼料 ×2、登入禮包／成就／連續學習／圖鑑獎勵附食物禮包、體力消耗減半（自己課 10、跨年級 12、複習 5、錯題 3）、每堂課先學頁與新版講解重上獎勵；小五緩衝英文 5 堂移除（目錄 76 堂、小五緩衝 20 堂），只刪該 5 堂進度、已賺點數與經驗保留。舊版進度自動遷移不歸零。每次改版：覆蓋檔案 → Commit（寫清楚改了什麼）→ 重要版本打 Tag（例如 v1.0.0）。",
 "改版時同步提高 `sw.js` 的 VERSION 與 `index.html` 的 APP_VERSION，使用者下次開啟自動更新。12 張城門圖內嵌於 `index.html`（data URI），不需另外上傳城門圖檔案，`sw.js` 預快取只含 `./`、`index.html`、`manifest.json`、`academy.webp` 與三個 icon；改版只更新 `index.html`／`sw.js`／`README.md` 即可，ZIP 內含全部 11 個檔案、不含城門圖檔案。","",
 "## 授權","","MIT License，自由使用與修改，保留授權聲明即可。",""].join("\n");}
 function licenseText(){return [
@@ -6246,7 +6796,7 @@ function viewGuide(){
   var h='<div class="card"><h2 class="sec" style="font-size:25px">🚀 上架 GitHub（分享版 PWA）</h2>';
   h+='<p>這頁是給學園主人的上架手冊：下載檔案包、放上 GitHub Pages、開啟固定連結，別人就能安裝成 App 使用；每個家庭各自設定孩子名字與家長 PIN（預設六個 0，請提醒家長盡快改掉），進度互不干擾。</p>';
   h+='<p class="muted">目前模式：<b>'+esc(fb.syncState)+'</b>；Firebase 設定：'+(cfg?"已設定完成（專案 "+esc(cfg.projectId||"")+"，Google 登入已啟用、授權網域 coguly71.github.io 已加入）":"尚未填入，先用本機模式")+"</p>";
-  h+='<p class="muted">目前版本：<b>'+APP_VERSION_LABEL+'</b>（'+APP_VERSION_DATE+' 更新）・共 '+LESSONS.length+' 堂子概念課、'+LESSONS.reduce(function(n,l){return n+l.quiz.length;},0)+' 題測驗（小四 580 堂含英文 TJ7 複習 60 堂＋完整 TJ8 80 堂、小五先修 200 堂、小六 580 堂含國一先修 70 堂）。v17：弟弟英文新增 TJ7 複習 60 堂排在 TJ8 之前，首頁英文下一課先推 TJ7；只是新增課程，不重置任何進度、不重演 v15 重置。v16：拿掉免費基本飼料餵食冷卻，保留每日基本 2 份＋打卡 2 份、共 4 份上限，可連續餵完；不重置任何進度，舊存檔冷卻時間欄位清除後不再阻擋餵食。v15：弟弟英文為完整佳音 TJ8 8 個單元共 80 堂（不是 TJ8 之後），全部使用者第一次開啟時一次性重置課程進度——清除全部孩子檔案的課程完成／先學完成／錯題本／本週新課計數，點數、經驗、寵物、成就已領、圖鑑、打卡、商店、體力／飽足／飼料保留，重上給新課全額點數；重置標記存本機並同步 Firestore，只執行一次、舊雲端進度不還原。v14 課程拆細版 130 單元每單元拆 10 堂（先學小問題、每科每週新課上限 10 堂、錯題檢討四步驟、只有出戰寵物飽足下降、連續學習終點固定 25 天／50 堂）、v13 課程擴充版 130 堂、v12 學園音效「遊戲電子」、v11 寵物飽足與食物背包為先前版本。</p>';
+  h+='<p class="muted">目前版本：<b>'+APP_VERSION_LABEL+'</b>（'+APP_VERSION_DATE+' 更新）・共 '+LESSONS.length+' 堂子概念課、'+LESSONS.reduce(function(n,l){return n+l.quiz.length;},0)+' 題測驗（小四 580 堂含英文 TJ7 複習 60 堂＋完整 TJ8 80 堂、小五先修 200 堂、小六 580 堂含國一先修 70 堂）。v18：新增英文單字卡（哥哥國一先修 72 張、每天新卡最多 10 張；弟弟 TJ7 複習／TJ8 程度 64 張、每天新卡最多 8 張，兩人進度與排程各自獨立；翻卡自評、間隔重複 1→3→7→14→30 天，一輪最多 10 張、體力 -5，錯題本單字不自動收集），課程共 1360 堂內容與順序不變，舊存檔自動補齊單字卡空進度，不重置任何進度、不重演 v15 重置。v17：弟弟英文新增 TJ7 複習 60 堂排在 TJ8 之前，首頁英文下一課先推 TJ7；只是新增課程，不重置任何進度、不重演 v15 重置。v16：拿掉免費基本飼料餵食冷卻，保留每日基本 2 份＋打卡 2 份、共 4 份上限，可連續餵完；不重置任何進度，舊存檔冷卻時間欄位清除後不再阻擋餵食。v15：弟弟英文為完整佳音 TJ8 8 個單元共 80 堂（不是 TJ8 之後），全部使用者第一次開啟時一次性重置課程進度——清除全部孩子檔案的課程完成／先學完成／錯題本／本週新課計數，點數、經驗、寵物、成就已領、圖鑑、打卡、商店、體力／飽足／飼料保留，重上給新課全額點數；重置標記存本機並同步 Firestore，只執行一次、舊雲端進度不還原。v14 課程拆細版 130 單元每單元拆 10 堂（先學小問題、每科每週新課上限 10 堂、錯題檢討四步驟、只有出戰寵物飽足下降、連續學習終點固定 25 天／50 堂）、v13 課程擴充版 130 堂、v12 學園音效「遊戲電子」、v11 寵物飽足與食物背包為先前版本。</p>';
   h+='<div class="pinrow"><button type="button" class="btn blue" id="btn-login">'+(fb.user?"已用 Google 登入綁定":"用 Google 登入綁定進度")+'</button>';
   if(fb.user)h+='<button type="button" class="btn ghost" id="btn-logout">登出</button>';
   h+='<button type="button" class="btn green hidden" id="btn-install">安裝成 App</button></div>';
@@ -6286,8 +6836,8 @@ function viewGuide(){
   h+="<li>先在手機版改好、試用確認，再同步到這個分享版（去個人化、提高版本號，目前 v"+APP_VERSION+"）。</li>";
   h+="<li>在上面第一步按「一鍵下載完整 ZIP 檔案包」，解壓縮（版本號已提高）。</li>";
   h+="<li>手機開 GitHub 倉庫 → Add file → Upload files → 逐個（或多選）選解壓出的平放檔案，覆蓋同名檔案 → Commit changes，訊息寫清楚這次改了什麼（例如「改無資料夾版，v"+APP_VERSION+"」）。12 張城門圖已內嵌於 <code>index.html</code>，不需另外上傳城門圖檔案，GitHub 改版可只更新 <code>index.html</code>／<code>sw.js</code>／<code>README.md</code>（首次上架或要完整備份時才需全部 11 個檔案；ZIP 不含城門圖檔案）。倉庫裡若還留著舊版的 <code>assets</code> 資料夾或舊城門圖檔案，不影響使用，之後有空再刪即可。</li>";
-  h+="<li>等 1–2 分鐘 Pages 部署完成，開固定連結確認：課程總數（目前 "+LESSONS.length+" 堂）與新課程都有出現。</li>";
-  h+="<li>使用者下次開啟會自動更新到新版（舊快取自動清除），不用重裝。v17 新增弟弟英文 TJ7 複習 60 堂（共 1360 堂）、不重置任何進度；v16 只拿掉餵食冷卻、不重置任何進度；v15 第一次開啟會一次性重置課程進度（課程完成／先學完成／錯題本／本週新課計數清除；點數、經驗、寵物、成就已領、圖鑑、打卡、商店與家長 PIN 保留），只執行一次，之後改版進度照常保留。</li></ol>";
+  h+="<li>等 1–2 分鐘 Pages 部署完成，開固定連結確認：課程總數（目前 "+LESSONS.length+" 堂）、首頁單字卡入口（哥哥 72 張／弟弟 64 張）都有出現。</li>";
+  h+="<li>使用者下次開啟會自動更新到新版（舊快取自動清除），不用重裝。v18 新增英文單字卡（哥哥 72 張、弟弟 64 張，間隔重複、一輪最多 10 張、體力 -5）、課程共 1360 堂不變、不重置任何進度；v17 新增弟弟英文 TJ7 複習 60 堂（共 1360 堂）、不重置任何進度；v16 只拿掉餵食冷卻、不重置任何進度；v15 第一次開啟會一次性重置課程進度（課程完成／先學完成／錯題本／本週新課計數清除；點數、經驗、寵物、成就已領、圖鑑、打卡、商店與家長 PIN 保留），只執行一次，之後改版進度照常保留。</li></ol>";
   h+='<p class="small muted">首次上架才需要建倉庫與開啟 Pages（第二步）；之後每次改版下載 ZIP 解壓覆蓋即可，固定連結不變，已安裝的 PWA 會自動更新。</p></div>';
   h+='<div class="card"><h2 class="sec">存檔備份</h2><p class="muted">已用 Google 登入綁定的人，進度在雲端、換裝置登入即可；未登入的人，清除瀏覽器資料前先匯出存檔，換裝置可匯入接續。</p>';
   h+='<div class="pinrow"><button type="button" class="btn ghost small" id="export-save">匯出存檔 JSON</button>';
@@ -6333,6 +6883,7 @@ function render(){
   else if(view==="quiz"){body=viewQuiz();bind=bindQuiz;}
   else if(view==="result"){body=viewResult();bind=bindResult;}
   else if(view==="wrong"){body=viewWrong();bind=bindWrong;}
+  else if(view==="cards"){body=viewCards();bind=bindCards;}
   else if(view==="shop"){body=viewShop();bind=bindShop;}
   else if(view==="awards"){body=viewAwards();bind=bindAwards;}
   else if(view==="dex"){if(!parentUnlocked)dexStateUI.parentPreview=false;body=viewDex();bind=bindDex;}
